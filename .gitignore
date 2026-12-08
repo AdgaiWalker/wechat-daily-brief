@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+sources/
+distilled/
+*.db
+*.db-*
+*-keys.json
+*.png
+latest.html
+20??-??-??.html
+20??-??-??.md

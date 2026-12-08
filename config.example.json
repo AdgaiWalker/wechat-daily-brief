@@ -1,0 +1,18 @@
+{
+  "cutoff_hour": 3,
+  "cutoff_minute": 30,
+  "output_dir": "~/Documents/wechat-daily-brief",
+  "desktop_export_dir": "~/Desktop/wechat-daily-brief",
+  "generate_share_png": true,
+  "vault_skill_dir": "~/.agents/skills/yichen-wechat-local-vault",
+  "pending_since": "48h",
+  "pending_days": 7,
+  "max_messages_per_signal_group": 120,
+  "schedule_groups": [
+    "示例通知群"
+  ],
+  "signal_groups": [
+    "示例AI技术群",
+    "示例干货交流群"
+  ]
+}
