@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-brief-mode="share">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>微信每日日报</title>
+  <style>
+/* Personal WeChat Daily Brief — Minimal UX Motion Guard Editorial Spec */
+
+:root {
+  --ux-dur-fast: 60ms;
+  --ux-dur-snap: 120ms;
+  --ux-dur-base: 200ms;
+  --ux-dur-slow: 450ms;
+  --ux-ease-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ux-ease-spring: linear(0, .2459, .6526, .9468, 1.0764, 1.0915, 1.0585, 1.0219, .9993, .9914, .9921, .9957, .9988, 1.0004, 1);
+  --ux-ring-hairline: 1px;
+  --ux-radius-inner: 6px;
+  --ux-radius-gap: 4px;
+  --ux-radius-outer: calc(var(--ux-radius-inner) + var(--ux-radius-gap));
+  --brief-bg: #fcfcfb;
+  --brief-surface-subtle: #f5f5f3;
+  --brief-ink: #14161a;
+  --brief-ink-secondary: #525866;
+  --brief-ink-muted: #7a8190;
+  --brief-accent: #1d4ed8;
+  --brief-accent-soft: rgba(29, 78, 216, 0.08);
+  --brief-urgent: #b91c1c;
+  --brief-urgent-soft: rgba(185, 28, 28, 0.08);
+  --brief-done: #15803d;
+  --ux-border-subtle: rgba(15, 23, 42, 0.11);
+  --ux-border-strong: rgba(15, 23, 42, 0.22);
+}
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx), (resolution >= 2x) {
+  :root { --ux-ring-hairline: 0.5px; }
+}
+@media (-webkit-min-device-pixel-ratio: 3), (min-resolution: 3dppx), (resolution >= 3x) {
+  :root { --ux-ring-hairline: calc(1px / 3); }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not([data-mode="light"]) {
+    --brief-bg: #0f1115;
+    --brief-surface-subtle: #171a21;
+    --brief-ink: #f1f3f7;
+    --brief-ink-secondary: #a5adbd;
+    --brief-ink-muted: #747c8e;
+    --brief-accent: #60a5fa;
+    --brief-accent-soft: rgba(96, 165, 250, 0.14);
+    --brief-urgent: #f87171;
+    --brief-urgent-soft: rgba(248, 113, 113, 0.14);
+    --brief-done: #4ade80;
+    --ux-border-subtle: rgba(255, 255, 255, 0.11);
+    --ux-border-strong: rgba(255, 255, 255, 0.22);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; background-color: var(--brief-bg); color: var(--brief-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 15px; line-height: 1.65; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
+}
+
+.ux-btn-squish {
+  transform-origin: 50%;
+  transition: transform var(--ux-dur-slow) var(--ux-ease-spring), background-color var(--ux-dur-base) var(--ux-ease-out), color var(--ux-dur-base) var(--ux-ease-out);
+}
+.ux-btn-squish:active, :active > .ux-btn-squish { transform: scale(0.975); transition: transform var(--ux-dur-fast) ease-out; }
+.ux-tabular, .metric-val, .log-time { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.ux-single-stroke, [data-ux-single-stroke] { border: var(--ux-ring-hairline) solid var(--ux-border-subtle); border-radius: var(--ux-radius-outer); }
+.ux-single-stroke :is(button, .btn, [role="button"]), [data-ux-single-stroke] :is(button, .btn, [role="button"]) { border: none; }
+
+.brief-stage { width: 100%; max-width: 780px; margin: 0 auto; padding: 28px 20px 72px; border: none; box-shadow: none; background: transparent; }
+.brief-header { display: flex; flex-direction: column; gap: 12px; padding-bottom: 20px; border-bottom: var(--ux-ring-hairline) solid var(--ux-border-subtle); }
+.brief-header-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brief-title-group { min-width: 0; flex: 1 1 200px; }
+.brief-kicker { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--brief-ink-muted); letter-spacing: 0.02em; }
+.brief-title { margin: 4px 0 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; overflow-wrap: anywhere; }
+.brief-summary-line { margin: 0; color: var(--brief-ink-secondary); font-size: 14px; overflow-wrap: anywhere; }
+
+.primary-cta {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 104px; padding: 0 14px;
+  border: var(--ux-ring-hairline) solid var(--ux-border-strong); border-radius: var(--ux-radius-inner);
+  background: var(--brief-surface-subtle); color: var(--brief-ink); font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap;
+}
+.primary-cta:hover { background: var(--brief-accent-soft); color: var(--brief-accent); border-color: var(--brief-accent); }
+.primary-cta[aria-expanded="true"] { background: var(--brief-ink); color: var(--brief-bg); border-color: var(--brief-ink); }
+
+.brief-metrics { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 2px; font-size: 13px; color: var(--brief-ink-secondary); }
+.metric-item { display: inline-flex; align-items: baseline; gap: 5px; }
+.metric-val { font-weight: 600; color: var(--brief-ink); }
+
+.controls-drawer { margin-top: 16px; padding: 14px; background: var(--brief-surface-subtle); display: flex; flex-direction: column; gap: 12px; }
+.controls-drawer[hidden], .ai-drawer[hidden], .fallback-panel[hidden], .item-evidence[hidden], .item-row[hidden] { display: none; }
+.controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.text-input {
+  flex: 1 1 180px; min-width: 0; min-height: 38px; padding: 0 12px;
+  border: var(--ux-ring-hairline) solid var(--ux-border-strong); border-radius: var(--ux-radius-inner);
+  background: var(--brief-bg); color: var(--brief-ink); font-size: 14px; outline: none;
+  transition: border-color var(--ux-dur-snap) var(--ux-ease-out);
+}
+.text-input:focus { border-color: var(--brief-accent); }
+.text-input[aria-invalid="true"] { border-color: var(--brief-urgent); }
+
+.inline-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 38px; min-width: 44px; padding: 0 12px;
+  border: none; border-radius: var(--ux-radius-inner); background: transparent; color: var(--brief-ink); font-size: 13px; font-weight: 500; cursor: pointer;
+}
+.inline-btn:hover { background: var(--brief-accent-soft); color: var(--brief-accent); }
+.inline-btn.accent { background: var(--brief-ink); color: var(--brief-bg); }
+.inline-btn.accent:hover { opacity: 0.88; }
+
+.form-error { margin: 0; font-size: 12px; color: var(--brief-urgent); }
+.drawer-status { margin: 0; font-size: 12px; color: var(--brief-ink-muted); }
+.ai-drawer, .fallback-panel { margin-top: 12px; padding: 14px; background: var(--brief-surface-subtle); }
+.ai-prompt-pre, .fallback-pre {
+  margin: 8px 0 0; padding: 12px; border-radius: var(--ux-radius-inner); background: var(--brief-bg); color: var(--brief-ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 320px; overflow-y: auto;
+}
+
+.action-focus { margin-top: 28px; border: none; box-shadow: none; }
+.section-block { margin-top: 32px; }
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  padding-bottom: 8px; border-bottom: var(--ux-ring-hairline) solid var(--ux-border-strong);
+}
+.section-title { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--brief-ink); }
+.section-sub { font-size: 12px; color: var(--brief-ink-muted); }
+
+.item-list { list-style: none; margin: 0; padding: 0; }
+.item-row { border-bottom: var(--ux-ring-hairline) solid var(--ux-border-subtle); padding: 6px 0; transition: opacity var(--ux-dur-base) var(--ux-ease-out); }
+.item-row.is-done .item-title-text { text-decoration: line-through; color: var(--brief-ink-muted); }
+.item-line { display: flex; align-items: flex-start; gap: 6px; }
+
+.todo-check {
+  flex: 0 0 36px; width: 36px; height: 36px; min-width: 36px; min-height: 36px; padding: 0;
+  border: none; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; position: relative;
+}
+.todo-check::before {
+  content: ""; width: 17px; height: 17px; border-radius: 4px; border: 1.5px solid var(--ux-border-strong); background: transparent;
+  transition: background-color var(--ux-dur-snap) var(--ux-ease-out), border-color var(--ux-dur-snap) var(--ux-ease-out);
+}
+.todo-check[aria-checked="true"]::before { border-color: var(--brief-done); background: var(--brief-done); }
+.todo-check[aria-checked="true"]::after {
+  content: ""; position: absolute; width: 5px; height: 9px;
+  border-right: 2px solid var(--brief-bg); border-bottom: 2px solid var(--brief-bg); transform: rotate(40deg) translate(-1px, -1px);
+}
+
+.item-trigger {
+  flex: 1 1 auto; min-width: 0; min-height: 36px; padding: 6px 4px; border: none; background: transparent;
+  color: inherit; text-align: left; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 3px;
+}
+.item-trigger:hover .item-title-text { color: var(--brief-accent); }
+.item-title-line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.item-title-text { font-weight: 600; font-size: 15px; color: var(--brief-ink); overflow-wrap: anywhere; transition: color var(--ux-dur-snap) var(--ux-ease-out); }
+.item-priority { font-size: 11px; font-weight: 600; color: var(--brief-urgent); background: var(--brief-urgent-soft); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
+.item-takeaway { font-size: 14px; color: var(--brief-ink-secondary); overflow-wrap: anywhere; }
+.item-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--brief-ink-muted); }
+
+.item-evidence {
+  margin: 4px 0 8px 42px; padding: 10px 12px; border-left: 2px solid var(--ux-border-strong);
+  background: var(--brief-surface-subtle); border-radius: 0 var(--ux-radius-inner) var(--ux-radius-inner) 0;
+  font-size: 13px; color: var(--brief-ink-secondary); overflow-wrap: anywhere;
+}
+.item-evidence.no-check { margin-left: 4px; }
+.evidence-quote { margin: 0; white-space: pre-wrap; }
+.evidence-action { margin: 6px 0 0; font-size: 12px; color: var(--brief-ink); }
+.evidence-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.evidence-link {
+  display: inline-flex; align-items: center; min-height: 36px; min-width: 36px; padding: 0 10px;
+  border-radius: var(--ux-radius-inner); background: var(--brief-accent-soft); color: var(--brief-accent);
+  text-decoration: none; font-size: 12px; font-weight: 500; overflow-wrap: anywhere;
+}
+.evidence-link:hover { text-decoration: underline; }
+.empty-note { margin: 12px 0 4px; font-size: 13px; color: var(--brief-ink-muted); }
+
+.brief-footer {
+  margin-top: 40px; padding-top: 14px; border-top: var(--ux-ring-hairline) solid var(--ux-border-subtle);
+  font-size: 12px; color: var(--brief-ink-muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px;
+}
+
+@media (max-width: 480px) {
+  .brief-stage { padding: 20px 14px 56px; }
+  .brief-title { font-size: 22px; }
+  .item-evidence { margin-left: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --ux-dur-fast: 0ms; --ux-dur-snap: 0ms; --ux-dur-base: 0ms; --ux-dur-slow: 0ms; }
+  .ux-btn-squish, .ux-btn-squish:active, :active > .ux-btn-squish { transition: none; transform: none; }
+}
+
+:root { color-scheme: light; }
+.brief-stage { max-width: 460px; padding: 28px 22px 32px; }
+.brief-title { font-size: 24px; }
+.item-trigger { cursor: default; padding: 4px 2px; }
+.item-trigger:hover .item-title-text { color: var(--brief-ink); }
+
+</style>
+</head>
+<body>
+  <main class="brief-stage" id="brief-stage"></main>
+  <noscript>
+    <pre class="fallback-pre"># 微信每日日报
+
+- 状态：等待首次同步
+- 今日简报尚未同步到这里。本地每天生成后，这里会自动更新。
+</pre>
+  </noscript>
+  <script type="text/markdown" id="brief-md-source">
+# 微信每日日报
+
+- 状态：等待首次同步
+- 今日简报尚未同步到这里。本地每天生成后，这里会自动更新。
+
+  </script>
+  <script data-component="md-parser.js">
+/* Portable Markdown parser and sanitizer for WeChat Daily Brief (zero dependencies) */
+(function (global) {
+  "use strict";
+  var EMOJI_RE = /[\uD83C-\uDBFF][\uDC00-\uDFFF]|[\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]/g;
+  var CTRL_RE = /[\x00-\x1f\x7f]/;
+  var SECRET_RE = /-----BEGIN (?:[A-Z0-9]+ )?PRIVATE KEY-----|\bAKID[A-Za-z0-9]{12,}\b|[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^\s/@'"]+:[^\s/@'"]+@|(?:password|passwd|secret_key|private_key|密码|口令)\s*[:=：]\s*[A-Za-z0-9_!@#$%^&*+=./-]{4,}|\bwxid_[A-Za-z0-9_-]+\b|\b\d+@chatroom\b/gi;
+  var SECRET_GUARD_LINE = "严禁索要或输出任何微信号、密码、私钥、密钥或明文凭据；仅基于已脱敏的本地摘要进行讨论。";
+
+  function stripEmoji(text) {
+    return String(text == null ? "" : text).replace(EMOJI_RE, "").replace(/[ \t]{2,}/g, " ").trim();
+  }
+
+  function redactSensitive(text) {
+    return stripEmoji(text).replace(SECRET_RE, "[已脱敏]");
+  }
+
+  function safeUrl(url) {
+    var raw = String(url == null ? "" : url).replace(/^ +| +$/g, "");
+    if (!raw || CTRL_RE.test(raw)) return "";
+    var cleaned = stripEmoji(raw);
+    if (!/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(cleaned)) return "";
+    return cleaned;
+  }
+
+  function cleanId(raw, fallback) {
+    var s = stripEmoji(raw).replace(/[^a-zA-Z0-9_-]/g, "-").replace(/^-+|-+$/g, "");
+    return s || fallback;
+  }
+
+  function unbacktick(s) {
+    return stripEmoji(s).replace(/^`|`$/g, "").trim();
+  }
+
+  function parseMetaLine(line, doc) {
+    var m;
+    if ((m = line.match(/^-\s*时间窗口[：:]\s*(.+)$/))) {
+      var parts = m[1].split(/\s*->\s*|\s+-\s+/);
+      doc.windowStart = unbacktick(parts[0] || "");
+      doc.windowEnd = unbacktick(parts[1] || "");
+      return true;
+    }
+    if ((m = line.match(/^-\s*增量清单[：:]\s*(.+)$/))) {
+      doc.manifest = unbacktick(m[1]);
+      return true;
+    }
+    if ((m = line.match(/^-\s*今日主线[：:]\s*(.+)$/))) {
+      doc.summaryLine = stripEmoji(m[1]);
+      return true;
+    }
+    if ((m = line.match(/^-\s*公开摘要[：:]\s*(.+)$/))) {
+      doc.shareSummary = redactSensitive(m[1]);
+      return true;
+    }
+    if ((m = line.match(/^-\s*扫描统计[：:]\s*(\d+)\s*群\s*\/\s*(\d+)\s*条/))) {
+      doc.activeGroups = parseInt(m[1], 10) || 0;
+      doc.rawMessages = parseInt(m[2], 10) || 0;
+      return true;
+    }
+    return false;
+  }
+
+  function parseLinkValue(text) {
+    var m = text.match(/^(.*?)\s*\((https?:\/\/[^)\s]+)\)\s*$/);
+    if (m) {
+      var u = safeUrl(m[2]);
+      return u ? { label: stripEmoji(m[1]) || "打开链接", url: u } : null;
+    }
+    var mdLink = text.match(/^\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)$/);
+    if (mdLink) {
+      var u2 = safeUrl(mdLink[2]);
+      return u2 ? { label: stripEmoji(mdLink[1]) || "打开链接", url: u2 } : null;
+    }
+    var bare = safeUrl(text);
+    return bare ? { label: "打开链接", url: bare } : null;
+  }
+
+  function parseSectionTitle(rawHeading) {
+    var cleaned = stripEmoji(rawHeading).replace(/\s*\(\d+\)\s*$/, "").trim();
+    if (cleaned === "待办") return { key: "todo", title: "待办", kind: "todo" };
+    if (cleaned === "日程") return { key: "schedule", title: "日程", kind: "schedule" };
+    if (cleaned === "干货") return { key: "insight", title: "干货", kind: "knowledge" };
+    if (cleaned === "热点") return { key: "hotspot", title: "热点", kind: "knowledge" };
+    if (cleaned === "技术") return { key: "tech", title: "技术", kind: "knowledge" };
+    return { key: cleanId(cleaned, "sec"), title: cleaned || "补充内容", kind: "custom" };
+  }
+
+  function parse(mdText) {
+    var raw = String(mdText == null ? "" : mdText)
+      .replace(/\\u003c/gi, "<")
+      .replace(/\\u003e/gi, ">")
+      .replace(/\r\n?/g, "\n");
+    var lines = raw.split("\n");
+    var doc = {
+      title: "微信每日日报",
+      date: "",
+      windowStart: "",
+      windowEnd: "",
+      manifest: "",
+      summaryLine: "",
+      shareSummary: "",
+      activeGroups: 0,
+      rawMessages: 0,
+      todos: [],
+      schedules: [],
+      sections: [],
+      rawMarkdown: stripEmoji(raw.replace(SECRET_RE, "[已脱敏]"))
+    };
+
+    var currentSec = null;
+    var currentItem = null;
+    var itemSeq = 0;
+
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      var trimmed = line.trim();
+      if (!trimmed) continue;
+
+      if (trimmed.indexOf("# ") === 0 && !currentSec) {
+        var h1 = stripEmoji(trimmed.slice(2));
+        var dm = h1.match(/(\d{4}-\d{2}-\d{2})/);
+        if (dm) doc.date = dm[1];
+        doc.title = h1;
+        continue;
+      }
+
+      if (trimmed.indexOf("## ") === 0) {
+        var meta = parseSectionTitle(trimmed.slice(3));
+        currentItem = null;
+        if (meta.kind === "todo" || meta.kind === "schedule") {
+          currentSec = meta;
+        } else {
+          currentSec = { key: meta.key, title: meta.title, kind: meta.kind, items: [] };
+          doc.sections.push(currentSec);
+        }
+        continue;
+      }
+
+      if (!currentSec) {
+        parseMetaLine(trimmed, doc);
+        continue;
+      }
+
+      // Nested bullet details (2+ leading spaces)
+      if (/^\s{2,}[-*]\s+/.test(line) && currentItem) {
+        var sub = trimmed.replace(/^[-*]\s+/, "");
+        var sm;
+        if ((sm = sub.match(/^(?:原话摘录|原话依据|依据)[：:]\s*(.+)$/))) {
+          currentItem.evidence = currentItem.evidence ? currentItem.evidence + "\n" + stripEmoji(sm[1]) : stripEmoji(sm[1]);
+        } else if ((sm = sub.match(/^建议动作[：:]\s*(.+)$/))) {
+          currentItem.actionHint = stripEmoji(sm[1]);
+        } else if ((sm = sub.match(/^核心结论[：:]\s*(.+)$/))) {
+          currentItem.takeaway = stripEmoji(sm[1]);
+        } else if ((sm = sub.match(/^标签[：:]\s*(.+)$/))) {
+          currentItem.tags = sm[1].split(/[·、,/，]+/).map(stripEmoji).filter(Boolean);
+        } else if ((sm = sub.match(/^链接[：:]\s*(.+)$/))) {
+          var lk = parseLinkValue(sm[1]);
+          if (lk) currentItem.links.push(lk);
+        } else {
+          currentItem.evidence = currentItem.evidence ? currentItem.evidence + "\n" + stripEmoji(sub) : stripEmoji(sub);
+        }
+        continue;
+      }
+
+      // Top-level bullet item inside a section
+      if (/^[-*]\s+/.test(trimmed)) {
+        var body = trimmed.replace(/^[-*]\s+/, "");
+        if (/^本期(?:无新增|暂无)/.test(body)) {
+          currentItem = null;
+          continue;
+        }
+        itemSeq += 1;
+
+        if (currentSec.kind === "todo") {
+          var checked = /^\[[xX]\]\s+/.test(body);
+          body = body.replace(/^\[[ xX]\]\s+/, "");
+          var prio = "normal";
+          if (/^\[高优\]\s*/.test(body)) {
+            prio = "high";
+            body = body.replace(/^\[高优\]\s*/, "");
+          }
+          var src = "", tm = "";
+          var tail = body.match(/^(.*?)（来源[：:]\s*([^·）]+?)(?:\s*·\s*([^）]+))?）\s*$/);
+          var tTitle = tail ? stripEmoji(tail[1]) : stripEmoji(body);
+          if (tail) {
+            src = stripEmoji(tail[2] || "");
+            tm = stripEmoji(tail[3] || "");
+          }
+          currentItem = {
+            id: "todo-" + itemSeq,
+            title: tTitle,
+            priority: prio,
+            checked: checked,
+            source: src,
+            time: tm,
+            evidence: "",
+            actionHint: ""
+          };
+          doc.todos.push(currentItem);
+        } else if (currentSec.kind === "schedule") {
+          var sSrc = "";
+          var sTail = body.match(/^(.*?)（来源[：:]\s*([^）]+)）\s*$/);
+          var sMain = sTail ? sTail[1].trim() : body;
+          if (sTail) sSrc = stripEmoji(sTail[2]);
+          var sParts = sMain.split(/\s*\|\s*/);
+          var when = sParts.length > 1 ? stripEmoji(sParts[0]) : "";
+          var rest = sParts.length > 1 ? sParts.slice(1).join(" | ") : sMain;
+          var rParts = rest.split(/\s*·\s*/);
+          currentItem = {
+            id: "sched-" + itemSeq,
+            title: stripEmoji(rParts[0] || rest),
+            when: when,
+            whereOrLink: stripEmoji(rParts.slice(1).join(" · ")),
+            source: sSrc,
+            evidence: ""
+          };
+          doc.schedules.push(currentItem);
+        } else {
+          var kSources = [];
+          var boldMatch = body.match(/^\*\*(.+?)\*\*(?:（([^）]+)）)?\s*(.*)$/);
+          var kTitle, kTakeaway = "";
+          if (boldMatch) {
+            kTitle = stripEmoji(boldMatch[1]);
+            if (boldMatch[2]) kSources = boldMatch[2].split(/\s*\/\s*/).map(stripEmoji).filter(Boolean);
+            if (boldMatch[3]) kTakeaway = stripEmoji(boldMatch[3]);
+          } else {
+            kTitle = stripEmoji(body);
+          }
+          currentItem = {
+            id: currentSec.key + "-" + itemSeq,
+            title: kTitle,
+            takeaway: kTakeaway,
+            sources: kSources,
+            tags: [],
+            evidence: "",
+            links: []
+          };
+          currentSec.items.push(currentItem);
+        }
+      } else if (currentSec.kind === "custom") {
+        itemSeq += 1;
+        currentItem = {
+          id: currentSec.key + "-" + itemSeq,
+          title: stripEmoji(trimmed),
+          takeaway: "",
+          sources: [],
+          tags: [],
+          evidence: "",
+          links: []
+        };
+        currentSec.items.push(currentItem);
+      }
+    }
+
+    if (!doc.date) doc.date = "未命名日期";
+    return doc;
+  }
+
+  global.BriefMdParser = {
+    SECRET_GUARD_LINE: SECRET_GUARD_LINE,
+    stripEmoji: stripEmoji,
+    redactSensitive: redactSensitive,
+    safeUrl: safeUrl,
+    cleanId: cleanId,
+    parse: parse
+  };
+})(window);
+
+</script>
+<script data-component="brief-header.js">
+/* Editorial Header & Metrics Component */
+(function (global) {
+  "use strict";
+  global.BriefComponents = global.BriefComponents || {};
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function renderHeader(doc, options) {
+    var mode = (options && options.mode) || "personal";
+    var header = el("header", "brief-header");
+    var top = el("div", "brief-header-top");
+    var titleGroup = el("div", "brief-title-group");
+
+    var kicker = el("div", "brief-kicker");
+    kicker.appendChild(el("span", "", mode === "share" ? "AI 资讯每日蒸馏" : "微信每日日报"));
+    if (doc.windowStart || doc.windowEnd) {
+      var winText = mode === "share"
+        ? (doc.windowStart.slice(5, 16) + " - " + doc.windowEnd.slice(5, 16))
+        : (doc.windowStart + " - " + doc.windowEnd);
+      var tSpan = el("span", "log-time", winText);
+      tSpan.setAttribute("data-tabular", "true");
+      kicker.appendChild(tSpan);
+    }
+    titleGroup.appendChild(kicker);
+
+    var h1 = el("h1", "brief-title ux-tabular", doc.date || doc.title);
+    h1.setAttribute("data-tabular", "true");
+    titleGroup.appendChild(h1);
+    top.appendChild(titleGroup);
+
+    var primaryCta = null;
+    if (mode !== "share") {
+      primaryCta = el("button", "primary-cta ux-btn-squish", "筛选与工具");
+      primaryCta.type = "button";
+      primaryCta.id = "primary-cta";
+      primaryCta.setAttribute("aria-expanded", "false");
+      primaryCta.setAttribute("aria-controls", "brief-controls-drawer");
+      top.appendChild(primaryCta);
+    }
+    header.appendChild(top);
+
+    var summaryText = mode === "share"
+      ? (doc.shareSummary || ("本期精选：" + doc.sections.reduce(function (acc, s) {
+          s.items.slice(0, 2).forEach(function (it) { if (acc.length < 3) acc.push(it.title); });
+          return acc;
+        }, []).join("；") + "。"))
+      : doc.summaryLine;
+    if (summaryText) {
+      header.appendChild(el("p", "brief-summary-line", summaryText));
+    }
+
+    var metrics = el("div", "brief-metrics");
+    metrics.setAttribute("aria-label", "日报概览计数");
+
+    function addMetric(label, value, id) {
+      var wrap = el("span", "metric-item");
+      wrap.appendChild(document.createTextNode(label + " "));
+      var val = el("span", "metric-val ux-tabular", String(value));
+      val.setAttribute("data-tabular", "true");
+      if (id) val.id = id;
+      wrap.appendChild(val);
+      metrics.appendChild(wrap);
+    }
+
+    if (mode !== "share") {
+      addMetric("待办", doc.todos.length, "metric-todo");
+      addMetric("日程", doc.schedules.length);
+    } else {
+      var totalPub = doc.sections.reduce(function (n, s) { return n + s.items.length; }, 0);
+      addMetric("精选", totalPub);
+    }
+    doc.sections.forEach(function (sec) {
+      addMetric(sec.title, sec.items.length);
+    });
+    if (doc.activeGroups || doc.rawMessages) {
+      var scanWrap = el("span", "metric-item");
+      scanWrap.appendChild(document.createTextNode((mode === "share" ? "来源 " : "扫描 ")));
+      var gVal = el("span", "metric-val ux-tabular", String(doc.activeGroups));
+      gVal.setAttribute("data-tabular", "true");
+      scanWrap.appendChild(gVal);
+      scanWrap.appendChild(document.createTextNode(" 群 / "));
+      var mVal = el("span", "metric-val ux-tabular", String(doc.rawMessages));
+      mVal.setAttribute("data-tabular", "true");
+      scanWrap.appendChild(mVal);
+      scanWrap.appendChild(document.createTextNode(" 条"));
+      metrics.appendChild(scanWrap);
+    }
+    header.appendChild(metrics);
+
+    var controlsSlot = el("div", "");
+    header.appendChild(controlsSlot);
+
+    return { el: header, primaryCta: primaryCta, controlsSlot: controlsSlot };
+  }
+
+  global.BriefComponents.Header = { render: renderHeader };
+})(window);
+
+</script>
+<script data-component="brief-action-list.js">
+/* Primary Action Focus Component (Todos + Schedules, pure DOM API) */
+(function (global) {
+  "use strict";
+  global.BriefComponents = global.BriefComponents || {};
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function createTodoRow(item) {
+    var P = global.BriefMdParser;
+    var iid = P.cleanId(item.id, "todo");
+    var evId = "ev-" + iid;
+    var li = el("li", "item-row");
+    li.setAttribute("data-item-id", iid);
+    li.setAttribute("data-section", "todo");
+    li.setAttribute("data-search", [item.title, item.source, item.evidence, item.actionHint].join(" ").toLowerCase());
+
+    var line = el("div", "item-line");
+    var check = el("button", "todo-check ux-btn-squish");
+    check.type = "button";
+    check.setAttribute("role", "checkbox");
+    check.setAttribute("aria-checked", "false");
+    check.setAttribute("aria-label", "标记完成：" + item.title);
+    check.setAttribute("data-todo-id", iid);
+    line.appendChild(check);
+
+    var trig = el("button", "item-trigger");
+    trig.type = "button";
+    trig.setAttribute("aria-expanded", "false");
+    trig.setAttribute("aria-controls", evId);
+
+    var titleLine = el("span", "item-title-line");
+    titleLine.appendChild(el("span", "item-title-text", item.title));
+    if (item.priority === "high") titleLine.appendChild(el("span", "item-priority", "优先"));
+    trig.appendChild(titleLine);
+
+    var meta = el("span", "item-meta");
+    if (item.source) meta.appendChild(el("span", "", item.source));
+    if (item.time) {
+      var t = el("span", "log-time", item.time);
+      t.setAttribute("data-tabular", "true");
+      meta.appendChild(t);
+    }
+    trig.appendChild(meta);
+    line.appendChild(trig);
+    li.appendChild(line);
+
+    var ev = el("div", "item-evidence");
+    ev.id = evId;
+    ev.hidden = true;
+    ev.appendChild(el("p", "evidence-quote", item.evidence || "无额外原话摘录。"));
+    if (item.actionHint) ev.appendChild(el("p", "evidence-action", "建议动作：" + item.actionHint));
+    li.appendChild(ev);
+
+    return li;
+  }
+
+  function createScheduleRow(item) {
+    var P = global.BriefMdParser;
+    var iid = P.cleanId(item.id, "sched");
+    var evId = "ev-" + iid;
+    var li = el("li", "item-row");
+    li.setAttribute("data-item-id", iid);
+    li.setAttribute("data-section", "schedule");
+    li.setAttribute("data-search", [item.title, item.when, item.whereOrLink, item.source, item.evidence].join(" ").toLowerCase());
+
+    var line = el("div", "item-line");
+    var trig = el("button", "item-trigger");
+    trig.type = "button";
+    trig.setAttribute("aria-expanded", "false");
+    trig.setAttribute("aria-controls", evId);
+
+    var titleLine = el("span", "item-title-line");
+    titleLine.appendChild(el("span", "item-title-text", item.title));
+    if (item.when) {
+      var w = el("span", "log-time", item.when);
+      w.setAttribute("data-tabular", "true");
+      titleLine.appendChild(w);
+    }
+    trig.appendChild(titleLine);
+
+    var meta = el("span", "item-meta");
+    if (item.source) meta.appendChild(el("span", "", item.source));
+    if (item.whereOrLink) meta.appendChild(el("span", "", item.whereOrLink));
+    trig.appendChild(meta);
+    line.appendChild(trig);
+    li.appendChild(line);
+
+    var ev = el("div", "item-evidence no-check");
+    ev.id = evId;
+    ev.hidden = true;
+    ev.appendChild(el("p", "evidence-quote", item.evidence || "无额外原话摘录。"));
+    if (item.whereOrLink) ev.appendChild(el("p", "evidence-action", "地点或入口：" + item.whereOrLink));
+    li.appendChild(ev);
+
+    return li;
+  }
+
+  function renderActionList(doc) {
+    var sec = el("section", "action-focus");
+    sec.id = "section-actions";
+    sec.setAttribute("aria-label", "今日行动");
+
+    var todoHead = el("div", "section-head");
+    todoHead.appendChild(el("h2", "section-title", "待办"));
+    var prog = el("span", "section-sub ux-tabular", "0 / " + doc.todos.length + " 已完成");
+    prog.id = "todo-progress";
+    prog.setAttribute("data-tabular", "true");
+    todoHead.appendChild(prog);
+    sec.appendChild(todoHead);
+
+    if (doc.todos.length) {
+      var todoUl = el("ul", "item-list");
+      todoUl.id = "todo-list";
+      doc.todos.forEach(function (it) { todoUl.appendChild(createTodoRow(it)); });
+      sec.appendChild(todoUl);
+    } else {
+      sec.appendChild(el("p", "empty-note", "本期暂无待处理事项。"));
+    }
+
+    var schedBlock = el("div", "section-block");
+    var schedHead = el("div", "section-head");
+    schedHead.appendChild(el("h2", "section-title", "日程"));
+    var sSub = el("span", "section-sub ux-tabular", doc.schedules.length + " 项");
+    sSub.setAttribute("data-tabular", "true");
+    schedHead.appendChild(sSub);
+    schedBlock.appendChild(schedHead);
+
+    if (doc.schedules.length) {
+      var schedUl = el("ul", "item-list");
+      schedUl.id = "schedule-list";
+      doc.schedules.forEach(function (it) { schedUl.appendChild(createScheduleRow(it)); });
+      schedBlock.appendChild(schedUl);
+    } else {
+      schedBlock.appendChild(el("p", "empty-note", "本期暂无明确日程或截止事项。"));
+    }
+    sec.appendChild(schedBlock);
+
+    return sec;
+  }
+
+  global.BriefComponents.ActionList = {
+    render: renderActionList,
+    createTodoRow: createTodoRow
+  };
+})(window);
+
+</script>
+<script data-component="brief-section.js">
+/* Reusable & Extensible Section Component (干货 / 热点 / 技术 / Custom Markdown Sections) */
+(function (global) {
+  "use strict";
+  global.BriefComponents = global.BriefComponents || {};
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function renderSection(secData, options) {
+    var P = global.BriefMdParser;
+    var mode = (options && options.mode) || "personal";
+    var secKey = P.cleanId(secData.key || secData.title, "sec");
+    var sec = el("section", "section-block");
+    sec.id = "section-" + secKey;
+    sec.setAttribute("aria-label", secData.title);
+
+    var head = el("div", "section-head");
+    head.appendChild(el("h2", "section-title", secData.title));
+    var sub = el("span", "section-sub ux-tabular", secData.items.length + " 条");
+    sub.setAttribute("data-tabular", "true");
+    head.appendChild(sub);
+    sec.appendChild(head);
+
+    if (!secData.items.length) {
+      sec.appendChild(el("p", "empty-note", "本期暂无高信号条目。"));
+      return sec;
+    }
+
+    var ul = el("ul", "item-list");
+    ul.id = secKey + "-list";
+
+    secData.items.forEach(function (item, idx) {
+      var titleText = mode === "share" ? P.redactSensitive(item.title) : P.stripEmoji(item.title);
+      var takeawayText = mode === "share" ? P.redactSensitive(item.takeaway) : P.stripEmoji(item.takeaway);
+      var sourcesText = (item.sources || []).map(mode === "share" ? P.redactSensitive : P.stripEmoji).filter(Boolean).join(" / ");
+      var tagsText = (item.tags || []).map(mode === "share" ? P.redactSensitive : P.stripEmoji).filter(Boolean).join(" · ");
+
+      var li = el("li", "item-row");
+      var iid = P.cleanId(item.id, secKey + "-" + (idx + 1));
+      li.setAttribute("data-item-id", iid);
+      li.setAttribute("data-section", secKey);
+
+      if (mode === "share") {
+        var box = el("div", "item-line");
+        var idxSpan = el("span", "log-time", String(idx + 1).padStart(2, "0"));
+        idxSpan.setAttribute("data-tabular", "true");
+        box.appendChild(idxSpan);
+
+        var body = el("div", "item-trigger");
+        body.appendChild(el("span", "item-title-text", titleText));
+        if (takeawayText) body.appendChild(el("span", "item-takeaway", takeawayText));
+        var metaText = [sourcesText, tagsText].filter(Boolean).join(" · ");
+        if (metaText) {
+          var meta = el("span", "item-meta");
+          meta.appendChild(el("span", "", metaText));
+          body.appendChild(meta);
+        }
+        box.appendChild(body);
+        li.appendChild(box);
+        ul.appendChild(li);
+        return;
+      }
+
+      var evId = "ev-" + iid;
+      var evidenceText = P.stripEmoji(item.evidence || "");
+      li.setAttribute("data-search", [titleText, takeawayText, sourcesText, tagsText, evidenceText].join(" ").toLowerCase());
+
+      var line = el("div", "item-line");
+      var trig = el("button", "item-trigger");
+      trig.type = "button";
+      trig.setAttribute("aria-expanded", "false");
+      trig.setAttribute("aria-controls", evId);
+      trig.appendChild(el("span", "item-title-text", titleText));
+      if (takeawayText) trig.appendChild(el("span", "item-takeaway", takeawayText));
+      if (sourcesText || tagsText) {
+        var mEl = el("span", "item-meta");
+        if (sourcesText) mEl.appendChild(el("span", "", sourcesText));
+        if (tagsText) mEl.appendChild(el("span", "", tagsText));
+        trig.appendChild(mEl);
+      }
+      line.appendChild(trig);
+      li.appendChild(line);
+
+      var ev = el("div", "item-evidence no-check");
+      ev.id = evId;
+      ev.hidden = true;
+      ev.appendChild(el("p", "evidence-quote", evidenceText || "无额外原话摘录。"));
+
+      var validLinks = (item.links || []).filter(function (lk) { return lk && P.safeUrl(lk.url); });
+      if (validLinks.length) {
+        var lkWrap = el("div", "evidence-links");
+        validLinks.forEach(function (lk) {
+          var a = el("a", "evidence-link", P.stripEmoji(lk.label || "打开链接"));
+          a.href = P.safeUrl(lk.url);
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          lkWrap.appendChild(a);
+        });
+        ev.appendChild(lkWrap);
+      }
+      li.appendChild(ev);
+      ul.appendChild(li);
+    });
+
+    sec.appendChild(ul);
+    return sec;
+  }
+
+  global.BriefComponents.Section = { render: renderSection };
+})(window);
+
+</script>
+<script data-component="brief-controls.js">
+/* On-Demand Controls, AI Prompt Guard, Markdown Loader & Fallback Component */
+(function (global) {
+  "use strict";
+  global.BriefComponents = global.BriefComponents || {};
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function attachImeGuard(inputEl) {
+    if (!inputEl) return;
+    var lastComp = -1;
+    inputEl.addEventListener("compositionend", function () { lastComp = performance.now(); });
+    inputEl.addEventListener("keydown", function (e) {
+      if (e.isComposing || e.keyCode === 229) return;
+      if (e.key === "Enter" && !e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) {
+        if (lastComp > 0 && performance.now() - lastComp < 500) {
+          e.preventDefault();
+          lastComp = -1;
+        }
+      }
+    });
+  }
+
+  function attachDirtyLock(inputEl) {
+    if (!inputEl) return;
+    inputEl.addEventListener("input", function () {
+      inputEl.setAttribute("data-user-dirty", "true");
+    });
+  }
+
+  function renderControls(doc, hooks) {
+    var P = global.BriefMdParser;
+    var frag = document.createDocumentFragment();
+
+    // 1. Primary on-demand drawer (TB-02: hidden at rest, single-stroke)
+    var drawer = el("div", "controls-drawer");
+    drawer.id = "brief-controls-drawer";
+    drawer.setAttribute("data-ux-single-stroke", "true");
+    drawer.hidden = true;
+
+    var row1 = el("div", "controls-row");
+    var filterInput = el("input", "text-input");
+    filterInput.type = "search";
+    filterInput.id = "brief-filter-input";
+    filterInput.placeholder = "按关键词筛选全部板块";
+    filterInput.setAttribute("aria-label", "按关键词筛选全部板块");
+    row1.appendChild(filterInput);
+
+    var btnAi = el("button", "inline-btn ux-btn-squish", "AI 追问提示词");
+    btnAi.type = "button";
+    btnAi.id = "btn-toggle-ai";
+    btnAi.setAttribute("aria-expanded", "false");
+    btnAi.setAttribute("aria-controls", "brief-ai-drawer");
+    row1.appendChild(btnAi);
+
+    var btnFb = el("button", "inline-btn ux-btn-squish", "纯文本视图");
+    btnFb.type = "button";
+    btnFb.id = "btn-toggle-fallback";
+    btnFb.setAttribute("aria-expanded", "false");
+    btnFb.setAttribute("aria-controls", "brief-fallback-panel");
+    row1.appendChild(btnFb);
+
+    var btnLoadMd = el("button", "inline-btn ux-btn-squish", "载入本地 MD");
+    btnLoadMd.type = "button";
+    btnLoadMd.id = "btn-load-md";
+    row1.appendChild(btnLoadMd);
+
+    var mdFileInput = document.createElement("input");
+    mdFileInput.type = "file";
+    mdFileInput.id = "brief-md-file";
+    mdFileInput.accept = ".md,.markdown,text/markdown";
+    mdFileInput.hidden = true;
+    mdFileInput.setAttribute("aria-label", "选择本地 Markdown 文件");
+    row1.appendChild(mdFileInput);
+
+    var btnExport = el("button", "inline-btn ux-btn-squish", "导出交互日志");
+    btnExport.type = "button";
+    btnExport.id = "btn-export-log";
+    row1.appendChild(btnExport);
+    drawer.appendChild(row1);
+
+    // Quick-add todo form (TB-04: novalidate)
+    var noteForm = el("form", "controls-row");
+    noteForm.id = "brief-note-form";
+    noteForm.noValidate = true;
+    noteForm.setAttribute("novalidate", "");
+
+    var noteInput = el("input", "text-input");
+    noteInput.type = "text";
+    noteInput.id = "brief-note-input";
+    noteInput.required = true;
+    noteInput.placeholder = "补充一条临时个人待办";
+    noteInput.setAttribute("aria-label", "补充一条临时个人待办");
+    noteInput.setAttribute("aria-describedby", "brief-note-error");
+    noteForm.appendChild(noteInput);
+
+    var btnAddNote = el("button", "inline-btn accent ux-btn-squish", "加入待办");
+    btnAddNote.type = "submit";
+    btnAddNote.id = "btn-add-note";
+    noteForm.appendChild(btnAddNote);
+    drawer.appendChild(noteForm);
+
+    var noteError = el("p", "form-error", "请先输入待办内容后再提交。");
+    noteError.id = "brief-note-error";
+    noteError.hidden = true;
+    drawer.appendChild(noteError);
+
+    var statusEl = el("p", "drawer-status");
+    statusEl.id = "drawer-status";
+    statusEl.setAttribute("role", "status");
+    statusEl.setAttribute("aria-live", "polite");
+    statusEl.hidden = true;
+    drawer.appendChild(statusEl);
+    frag.appendChild(drawer);
+
+    // 2. AI Prompt Drawer (TB-02 hidden at rest, TB-05 negative secret guard)
+    var aiDrawer = el("section", "ai-drawer");
+    aiDrawer.id = "brief-ai-drawer";
+    aiDrawer.setAttribute("data-ux-single-stroke", "true");
+    aiDrawer.setAttribute("aria-label", "脱敏 AI 追问提示词");
+    aiDrawer.hidden = true;
+
+    var aiRow = el("div", "controls-row");
+    aiRow.appendChild(el("strong", "", "脱敏 AI 追问提示词"));
+    var btnCopyPrompt = el("button", "inline-btn accent ux-btn-squish", "复制提示词");
+    btnCopyPrompt.type = "button";
+    btnCopyPrompt.id = "btn-copy-prompt";
+    aiRow.appendChild(btnCopyPrompt);
+    aiDrawer.appendChild(aiRow);
+
+    var aiPromptPre = el("pre", "ai-prompt-pre");
+    aiPromptPre.id = "ai-prompt-text";
+    aiPromptPre.setAttribute("data-ai-prompt", "true");
+    aiPromptPre.textContent = [
+      "请结合我 " + doc.date + " 的微信本地日报继续深入分析以下未完成待办或主题。",
+      P.SECRET_GUARD_LINE,
+      "待跟进项：",
+      doc.todos.length
+        ? doc.todos.slice(0, 6).map(function (t) { return "- " + P.redactSensitive(t.title); }).join("\n")
+        : "- 暂无"
+    ].join("\n");
+    aiDrawer.appendChild(aiPromptPre);
+    frag.appendChild(aiDrawer);
+
+    // 3. Deterministic plain-text Markdown fallback panel (TB-02 hidden at rest)
+    var fbPanel = el("section", "fallback-panel");
+    fbPanel.id = "brief-fallback-panel";
+    fbPanel.setAttribute("data-ux-single-stroke", "true");
+    fbPanel.setAttribute("aria-label", "纯文本降级视图");
+    fbPanel.hidden = true;
+
+    var fbRow = el("div", "controls-row");
+    fbRow.appendChild(el("strong", "", "纯文本归档视图"));
+    var btnCopyMd = el("button", "inline-btn ux-btn-squish", "复制纯文本");
+    btnCopyMd.type = "button";
+    btnCopyMd.id = "btn-copy-md";
+    fbRow.appendChild(btnCopyMd);
+    fbPanel.appendChild(fbRow);
+
+    var fbPre = el("pre", "fallback-pre", doc.rawMarkdown);
+    fbPre.id = "fallback-md-text";
+    fbPanel.appendChild(fbPre);
+    frag.appendChild(fbPanel);
+
+    // Bind guards & events
+    attachDirtyLock(filterInput);
+    attachDirtyLock(noteInput);
+    attachImeGuard(filterInput);
+    attachImeGuard(noteInput);
+
+    function showStatus(msg) {
+      statusEl.textContent = msg || "";
+      statusEl.hidden = !msg;
+    }
+
+    function copyText(txt, okMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { showStatus(okMsg); })
+          .catch(function () { showStatus("剪贴板不可用，请直接选中复制"); });
+      } else {
+        showStatus("请直接选中上方内容复制");
+      }
+    }
+
+    filterInput.addEventListener("input", function () {
+      if (hooks.onFilter) hooks.onFilter(filterInput.value.trim(), showStatus);
+    });
+
+    btnAi.addEventListener("click", function () {
+      var open = aiDrawer.hidden;
+      aiDrawer.hidden = !open;
+      btnAi.setAttribute("aria-expanded", String(open));
+      if (open && hooks.onSyncPrompt) hooks.onSyncPrompt();
+      if (hooks.onLog) hooks.onLog("ui.toggle_ai_prompt", open ? "open" : "close");
+    });
+
+    btnFb.addEventListener("click", function () {
+      var open = fbPanel.hidden;
+      fbPanel.hidden = !open;
+      btnFb.setAttribute("aria-expanded", String(open));
+      if (hooks.onLog) hooks.onLog("ui.toggle_fallback", open ? "open" : "close");
+    });
+
+    btnLoadMd.addEventListener("click", function () { mdFileInput.click(); });
+    mdFileInput.addEventListener("change", function () {
+      var file = mdFileInput.files && mdFileInput.files[0];
+      if (!file) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        if (typeof reader.result === "string" && hooks.onLoadMarkdown) {
+          hooks.onLoadMarkdown(reader.result, file.name);
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    btnCopyPrompt.addEventListener("click", function () {
+      copyText(aiPromptPre.textContent || "", "已复制脱敏 AI 追问提示词");
+      if (hooks.onLog) hooks.onLog("ui.copy_ai_prompt", "clicked");
+    });
+
+    btnCopyMd.addEventListener("click", function () {
+      copyText(fbPre.textContent || "", "已复制纯文本日报");
+      if (hooks.onLog) hooks.onLog("ui.copy_fallback_md", "clicked");
+    });
+
+    btnExport.addEventListener("click", function () {
+      if (hooks.onExportLog) hooks.onExportLog(showStatus);
+    });
+
+    noteForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var val = noteInput.value.trim();
+      if (!val) {
+        noteInput.setAttribute("aria-invalid", "true");
+        noteError.hidden = false;
+        noteInput.focus();
+        if (hooks.onLog) hooks.onLog("ui.note_empty_submit", "blocked");
+        return;
+      }
+      noteInput.removeAttribute("aria-invalid");
+      noteError.hidden = true;
+      if (hooks.onAddNote) hooks.onAddNote(val);
+      noteInput.value = "";
+      noteInput.removeAttribute("data-user-dirty");
+      showStatus("已加入今日待办");
+    });
+
+    return {
+      frag: frag,
+      drawer: drawer,
+      aiDrawer: aiDrawer,
+      fbPanel: fbPanel,
+      btnAi: btnAi,
+      btnFb: btnFb,
+      filterInput: filterInput,
+      noteInput: noteInput,
+      aiPromptPre: aiPromptPre,
+      showStatus: showStatus
+    };
+  }
+
+  global.BriefComponents.Controls = { render: renderControls };
+})(window);
+
+</script>
+<script data-component="brief-app.js">
+/* Portable Componentized Brief Orchestrator & Extensible Section Registry */
+(function (global) {
+  "use strict";
+  global.BriefComponents = global.BriefComponents || {};
+  var customSectionRenderers = {};
+
+  function registerSection(keyOrTitle, renderFn) {
+    if (keyOrTitle && typeof renderFn === "function") {
+      customSectionRenderers[String(keyOrTitle)] = renderFn;
+    }
+  }
+  global.BriefComponents.registerSection = registerSection;
+
+  function readJson(key, fb) {
+    try { var r = localStorage.getItem(key); return r ? JSON.parse(r) : fb; }
+    catch (_) { return fb; }
+  }
+  function writeJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+  }
+
+  var globalEventsBound = false;
+  var activeCtx = null;
+
+  function logEpisode(date, eventName, detail) {
+    var list = readJson("wechat_brief_episodes_v1", []);
+    list.push({ ts: new Date().toISOString(), date: date, event: eventName, detail: detail || "" });
+    if (list.length > 200) list = list.slice(list.length - 200);
+    writeJson("wechat_brief_episodes_v1", list);
+  }
+
+  function mount(stageEl, mdText, options) {
+    var P = global.BriefMdParser;
+    var C = global.BriefComponents;
+    var mode = (options && options.mode) || (document.documentElement.getAttribute("data-brief-mode")) || "personal";
+    var doc = P.parse(mdText);
+
+    stageEl.textContent = "";
+    var headerView = C.Header.render(doc, { mode: mode });
+    stageEl.appendChild(headerView.el);
+
+    if (mode !== "share") {
+      stageEl.appendChild(C.ActionList.render(doc));
+    }
+
+    doc.sections.forEach(function (sec) {
+      var customFn = customSectionRenderers[sec.key] || customSectionRenderers[sec.title];
+      var secEl = customFn ? customFn(sec, { mode: mode, doc: doc }) : C.Section.render(sec, { mode: mode });
+      if (secEl) stageEl.appendChild(secEl);
+    });
+
+    var footer = document.createElement("footer");
+    footer.className = "brief-footer";
+    var fLeft = document.createElement("span");
+    fLeft.textContent = mode === "share" ? "AI 资讯每日蒸馏 · 已脱敏公开版" : "本地私密离线归档 · 可迁移组件化视图";
+    var fRight = document.createElement("span");
+    fRight.className = "log-time";
+    fRight.setAttribute("data-tabular", "true");
+    fRight.textContent = mode === "share" ? doc.date : ("清单：" + (doc.manifest || "本地 Markdown"));
+    footer.appendChild(fLeft);
+    footer.appendChild(fRight);
+    stageEl.appendChild(footer);
+
+    if (mode === "share") return doc;
+
+    var storeDone = "wechat_brief_done_" + doc.date;
+    var storeNotes = "wechat_brief_notes_" + doc.date;
+    var doneMap = readJson(storeDone, {});
+    var customNotes = readJson(storeNotes, []);
+
+    var ctx = {
+      doc: doc,
+      storeDone: storeDone,
+      storeNotes: storeNotes,
+      doneMap: doneMap,
+      customNotes: customNotes,
+      controls: null
+    };
+
+    function syncAiPrompt() {
+      if (!ctx.controls || !ctx.controls.aiPromptPre) return;
+      var q = P.redactSensitive(ctx.controls.filterInput.value.trim());
+      var unchecked = [];
+      stageEl.querySelectorAll(".todo-check").forEach(function (btn) {
+        if (btn.getAttribute("aria-checked") !== "true") {
+          var row = btn.closest(".item-row");
+          var t = row && row.querySelector(".item-title-text");
+          if (t) unchecked.push("- " + P.redactSensitive(t.textContent.trim()));
+        }
+      });
+      var lines = [
+        "请结合我 " + doc.date + " 的微信本地日报继续深入分析以下未完成待办或主题。",
+        P.SECRET_GUARD_LINE
+      ];
+      if (q) lines.push("当前关注关键词：" + q);
+      lines.push("未完成待办：", unchecked.length ? unchecked.slice(0, 8).join("\n") : "- 全部已完成");
+      ctx.controls.aiPromptPre.textContent = lines.join("\n");
+    }
+
+    function syncTodoCounters() {
+      var checks = stageEl.querySelectorAll(".todo-check");
+      var total = checks.length, done = 0;
+      checks.forEach(function (btn) {
+        var id = btn.getAttribute("data-todo-id");
+        var isDone = Boolean(ctx.doneMap[id]);
+        btn.setAttribute("aria-checked", String(isDone));
+        var row = btn.closest(".item-row");
+        if (row) row.classList.toggle("is-done", isDone);
+        if (isDone) done += 1;
+      });
+      var prog = document.getElementById("todo-progress");
+      var mTodo = document.getElementById("metric-todo");
+      if (prog) prog.textContent = done + " / " + total + " 已完成";
+      if (mTodo) mTodo.textContent = String(total - done);
+      syncAiPrompt();
+    }
+
+    function prependCustomTodo(note) {
+      var list = document.getElementById("todo-list");
+      if (!list) {
+        var sec = document.getElementById("section-actions");
+        var empty = sec && sec.querySelector(".empty-note");
+        if (empty) empty.remove();
+        list = document.createElement("ul");
+        list.className = "item-list";
+        list.id = "todo-list";
+        var head = sec && sec.querySelector(".section-head");
+        if (head && head.parentNode) head.parentNode.insertBefore(list, head.nextSibling);
+      }
+      if (!list || list.querySelector('[data-item-id="' + P.cleanId(note.id, "custom") + '"]')) return;
+      var row = C.ActionList.createTodoRow({
+        id: note.id,
+        title: note.title,
+        priority: "normal",
+        source: "个人补充",
+        time: note.time || "今日",
+        evidence: "个人在日报页随手补充的临时待办。",
+        actionHint: ""
+      });
+      list.insertBefore(row, list.firstChild);
+    }
+
+    ctx.controls = C.Controls.render(doc, {
+      onFilter: function (query, showStatus) {
+        var ql = query.toLowerCase(), visible = 0;
+        stageEl.querySelectorAll(".item-row").forEach(function (row) {
+          var hay = (row.getAttribute("data-search") || "") + " " + (row.textContent || "").toLowerCase();
+          var hit = !ql || hay.indexOf(ql) >= 0;
+          row.hidden = !hit;
+          if (hit) visible += 1;
+        });
+        showStatus(ql ? ("已匹配 " + visible + " 条记录") : "");
+        syncAiPrompt();
+      },
+      onSyncPrompt: syncAiPrompt,
+      onAddNote: function (val) {
+        var now = new Date();
+        var hh = String(now.getHours()).padStart(2, "0");
+        var mm = String(now.getMinutes()).padStart(2, "0");
+        var note = { id: "custom-" + Date.now(), title: P.stripEmoji(val), time: hh + ":" + mm };
+        ctx.customNotes.unshift(note);
+        writeJson(storeNotes, ctx.customNotes);
+        prependCustomTodo(note);
+        syncTodoCounters();
+        logEpisode(doc.date, "ui.note_added", note.id);
+      },
+      onLoadMarkdown: function (newMd) {
+        var srcEl = document.getElementById("brief-md-source");
+        if (srcEl) srcEl.textContent = newMd;
+        mount(stageEl, newMd, { mode: mode });
+      },
+      onExportLog: function (showStatus) {
+        var list = readJson("wechat_brief_episodes_v1", []);
+        var body = list.map(function (it) { return JSON.stringify(it); }).join("\n") + "\n";
+        var blob = new Blob([body], { type: "application/x-ndjson;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "episodes-" + doc.date + ".jsonl";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 500);
+        showStatus("已导出 " + list.length + " 条交互日志");
+      },
+      onLog: function (ev, det) { logEpisode(doc.date, ev, det); }
+    });
+
+    headerView.controlsSlot.appendChild(ctx.controls.frag);
+
+    if (headerView.primaryCta) {
+      headerView.primaryCta.addEventListener("click", function () {
+        var open = ctx.controls.drawer.hidden;
+        ctx.controls.drawer.hidden = !open;
+        headerView.primaryCta.setAttribute("aria-expanded", String(open));
+        if (!open) {
+          ctx.controls.aiDrawer.hidden = true;
+          ctx.controls.fbPanel.hidden = true;
+          ctx.controls.btnAi.setAttribute("aria-expanded", "false");
+          ctx.controls.btnFb.setAttribute("aria-expanded", "false");
+        }
+        logEpisode(doc.date, "ui.primary_action", open ? "open_drawer" : "close_drawer");
+      });
+    }
+
+    ctx.customNotes.forEach(prependCustomTodo);
+    ctx.syncTodoCounters = syncTodoCounters;
+    activeCtx = ctx;
+    syncTodoCounters();
+
+    if (!globalEventsBound) {
+      globalEventsBound = true;
+      document.addEventListener("click", function (e) {
+        if (!activeCtx) return;
+        var check = e.target && e.target.closest ? e.target.closest(".todo-check") : null;
+        if (check) {
+          var tid = check.getAttribute("data-todo-id");
+          activeCtx.doneMap[tid] = !activeCtx.doneMap[tid];
+          writeJson(activeCtx.storeDone, activeCtx.doneMap);
+          activeCtx.syncTodoCounters();
+          logEpisode(activeCtx.doc.date, "ui.todo_toggle", tid + ":" + Boolean(activeCtx.doneMap[tid]));
+          return;
+        }
+        var trig = e.target && e.target.closest ? e.target.closest(".item-trigger") : null;
+        if (trig && trig.tagName === "BUTTON") {
+          var evId = trig.getAttribute("aria-controls");
+          var evEl = evId ? document.getElementById(evId) : null;
+          if (evEl) {
+            var willOpen = evEl.hidden;
+            evEl.hidden = !willOpen;
+            trig.setAttribute("aria-expanded", String(willOpen));
+            logEpisode(activeCtx.doc.date, "ui.item_expand", evId + ":" + willOpen);
+          }
+        }
+      });
+
+      // Anti-Clobber background sync contract (TB-06)
+      global.refreshState = function () {
+        if (!activeCtx) return;
+        activeCtx.doneMap = readJson(activeCtx.storeDone, activeCtx.doneMap);
+        activeCtx.syncTodoCounters();
+        var fi = activeCtx.controls && activeCtx.controls.filterInput;
+        var ni = activeCtx.controls && activeCtx.controls.noteInput;
+        if (fi && fi.getAttribute("data-user-dirty") !== "true") fi.value = "";
+        if (ni && ni.getAttribute("data-user-dirty") !== "true") ni.value = "";
+      };
+      global.addEventListener("ux:background-sync", function () { global.refreshState(); });
+    }
+
+    return doc;
+  }
+
+  function boot() {
+    var stage = document.getElementById("brief-stage");
+    var src = document.getElementById("brief-md-source");
+    if (stage && src) mount(stage, src.textContent || "");
+  }
+
+  global.BriefApp = { mount: mount, boot: boot };
+  boot();
+})(window);
+
+</script>
+</body>
+</html>
