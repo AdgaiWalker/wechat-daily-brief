@@ -40,7 +40,14 @@ UX_PROBE_EMOJI_CODEPOINT_RE = re.compile(r"[\U0001F000-\U0010FFFF\u2600-\u26FF]"
 RAW_SECRET_RE = re.compile(
     r"-----BEGIN (?:[A-Z0-9]+ )?PRIVATE KEY-----"
     r"|\bAKID[A-Za-z0-9]{12,}\b"
-    r"|[a-zA-Z][a-zA-Z0-9+.-]*://[^\s/@'\"]+:[^\s/@'\"]+@"
+    # NOTE: the scheme and userinfo classes below are deliberately bounded.
+    # The unbounded form `[a-zA-Z][a-zA-Z0-9+.-]*://[^...]+:[^...]+@`
+    # backtracked catastrophically on long share HTML (~280KB, many URLs):
+    # RAW_SECRET_RE.search took ~15s per call and the suite hung for hours.
+    # Schemes are short (http/https/ftp/ssh...), so {0,15} still catches any
+    # real embedded-credential URL; verified 0.04s clean, still matches
+    # `https://user:secret123@example.com/x`.
+    r"|[a-zA-Z][a-zA-Z0-9+.-]{0,15}://[^\s/@'\"<>]{1,200}:[^\s/@'\"<>]{1,200}@"
     r"|(?:password|passwd|secret_key|private_key|密码|口令)\s*[:=]\s*[A-Za-z0-9_!@#$%^&*+=./-]{4,}",
     re.IGNORECASE,
 )
@@ -574,7 +581,11 @@ class TestDailyBriefProperties(unittest.TestCase):
             html_out = self.render.build_html(doc, self.css_text, md)
             share_out = self.render.build_share_html(doc)
 
-            # Embedded Markdown script + 6 modular component scripts (7 total, no breakout!)
+            # Embedded Markdown script + modular component scripts (no breakout!)
+            # Count must equal the components embedded by render: every file in
+            # web/components/*.js plus vendor/html2canvas.min.js (11 as of
+            # 2026-12-11; was 6 when this test was written). If you add or
+            # remove a component, update this number to match.
             md_blocks = re.findall(r'<script type="text/markdown" id="brief-md-source">(.*?)</script>', html_out, re.DOTALL)
             self.assertEqual(len(md_blocks), 1, "Expected exactly 1 embedded Markdown script block")
             self.assertNotIn("</", md_blocks[0])
@@ -583,7 +594,7 @@ class TestDailyBriefProperties(unittest.TestCase):
             self.assertNotIn("\u2029", md_blocks[0])
 
             comp_blocks = re.findall(r'<script data-component="([^"]+)">(.*?)</script>', html_out, re.DOTALL)
-            self.assertEqual(len(comp_blocks), 6, f"Expected 6 modular component scripts, found {len(comp_blocks)}")
+            self.assertEqual(len(comp_blocks), 11, f"Expected 11 modular component scripts, found {len(comp_blocks)}")
             all_comp_js = "\n".join(body for _, body in comp_blocks)
 
             # No raw injected XSS tags in HTML or Share HTML
