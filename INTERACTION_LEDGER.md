@@ -81,3 +81,4 @@ flowchart TD
 - 手机/平板档触控目标 ≥44px：`#primary-cta`、`.inline-btn`、`.todo-check`、`.item-trigger`、`a.item-title-text`、`.evidence-link`、入职选项、文本输入框。
 - 手机抽屉底部弹出：`≤480px` 时 `#primary-cta` 打开的工具/筛选抽屉与 AI 追问/降级面板改为底部弹出（圆角顶边 + 把手 + 遮罩）；点遮罩/下滑/关闭按钮/ Esc 均可关；打开时锁住背后滚动，关闭后恢复。平板仍为页内展开。墓碑与 L0–L4 边界不变。
 - 截长图一键分享：生成 PNG 后优先 `navigator.share({files})`（先 `canShare` 判）；支持则走系统分享面板（选“存储图像”进相册，或发微信/X），不支持或用户取消回落到现有 PNG 下载。网页无 API 可直写 iOS 相册，分享面板是唯一合规一键路径。
+- 入职刷新自动恢复（2026-12-11 纠偏）：页面加载时读 `localStorage`（`brief_onboard_profile_v1`），已有画像即在原有 `#onboard-panel` 位置自动渲染画像 top-3 + 首份日报（≤8 条），不重答、不弹窗、不滚动、不新增常驻区块；样式与点入职入口展开的卡片一致，首屏唯一入口仍是 `#primary-cta`。墓碑与 L0–L4 边界不变。

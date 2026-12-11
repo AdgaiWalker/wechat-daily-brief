@@ -254,7 +254,22 @@
     logEpisode("ui.onboard_open", "");
   }
 
+  /* Refresh restore (acceptance item 9): on page load, if a profile already
+     exists in localStorage, render the profile + first brief in place inside
+     the existing #onboard-panel — no re-answer, no popup, no scrolling, no
+     new block; same card and style as the entry-point flow. */
+  function restoreOnLoad() {
+    var panel = $("onboard-panel");
+    if (!panel) return;
+    var existing = readProfile();
+    if (!existing || !existing.top || !existing.top.length) return;
+    if (!global.BriefMdParser || !$("brief-md-source")) return;
+    panel.hidden = false;
+    renderFirstBrief(panel, existing);
+  }
+
   var btn = $("btn-onboard");
   if (btn) btn.addEventListener("click", open);
+  restoreOnLoad();
   global.BriefOnboard = { open: open, QUESTIONS: QUESTIONS, buildProfile: buildProfile, buildFirstBrief: buildFirstBrief, PROFILE_KEY: PROFILE_KEY };
 })(window);
