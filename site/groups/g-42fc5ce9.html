@@ -312,6 +312,20 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
     return "";
   }
 
+  // Inline Markdown links inside a title/takeaway, e.g. "……——[头条](https://...)".
+  // Rendered titles must never show raw "[label](url)" syntax: keep the label
+  // as plain text and carry the URL as a real link (title anchor in share
+  // mode, evidence link otherwise).
+  function extractInlineLinks(text, links) {
+    var out = String(text == null ? "" : text);
+    out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, label, url) {
+      var u = safeUrl(url);
+      if (u) links.push({ label: stripEmoji(label) || "打开链接", url: u });
+      return stripEmoji(label);
+    });
+    return out;
+  }
+
   function cleanId(raw, fallback) {
     var s = stripEmoji(raw).replace(/[^a-zA-Z0-9_-]/g, "-").replace(/^-+|-+$/g, "");
     return s || fallback;
@@ -526,8 +540,8 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
           }
           currentItem = {
             id: currentSec.key + "-" + itemSeq,
-            title: kTitle,
-            takeaway: kTakeaway,
+            title: extractInlineLinks(kTitle, kLinks),
+            takeaway: kTakeaway ? extractInlineLinks(kTakeaway, kLinks) : "",
             sources: kSources,
             tags: [],
             evidence: "",
