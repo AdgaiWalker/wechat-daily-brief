@@ -20,6 +20,7 @@ WEB_DIR = SKILL_DIR / "web"
 TEMPLATE_PATH = WEB_DIR / "template.html"
 COMPONENT_FILES = (
     "md-parser.js",
+    "brief-sheet.js",
     "brief-header.js",
     "brief-action-list.js",
     "brief-section.js",
@@ -250,13 +251,18 @@ def render_from_markdown(
     css = css_text if css_text is not None else CSS_PATH.read_text(encoding="utf-8")
     share_override = (
         "\n:root { color-scheme: light; }\n"
-        ".brief-stage { padding: 28px 22px 32px; }\n"
-        # Desktop: content column 60-70% of the viewport (15-20% margin each
-        # side); below 1024px the base fluid layout applies (no squeeze).
-        "@media (min-width: 1024px) {\n"
-        "  .brief-stage, .brief-tools, .onboard-panel { width: 68%; max-width: 1200px; }\n"
+        # Desktop share keeps the documented 780px / ~61% column: the old
+        # 68%/1200px rule widened the share page to ~870px at 1280px, which
+        # contradicted the desktop spec. The padding/title rules below are
+        # scoped so they never override the phone (<=480px) 16px margins /
+        # 22px title or the tablet (481-1024px) 24px margins in
+        # brief-motion.css (this override is appended after the base CSS).
+        "@media (min-width: 1025px) {\n"
+        "  .brief-stage { padding: 28px 22px 32px; }\n"
         "}\n"
-        ".brief-title { font-size: 24px; }\n"
+        "@media (min-width: 481px) {\n"
+        "  .brief-title { font-size: 24px; }\n"
+        "}\n"
         ".item-trigger { cursor: default; padding: 4px 2px; }\n"
         ".item-trigger:hover .item-title-text { color: var(--brief-ink); }\n"
     ) if is_share else ""

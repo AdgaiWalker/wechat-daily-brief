@@ -240,6 +240,9 @@
   function open() {
     var panel = $("onboard-panel");
     if (!panel) return;
+    // On phones the tools/controls drawer is a bottom sheet with an overlay:
+    // dismiss it first, or the panel underneath stays untappable.
+    if (global.BriefSheet) global.BriefSheet.closeCurrent();
     panel.hidden = false;
     panel.scrollIntoView({ behavior: "smooth", block: "start" });
     var existing = readProfile();

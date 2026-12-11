@@ -195,14 +195,96 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
 }
 
 @media (max-width: 480px) {
-  .brief-stage { padding: 20px 14px 56px; }
+  .brief-stage { padding: 20px 16px 56px; }
   .brief-title { font-size: 22px; }
   .item-evidence { margin-left: 8px; }
+  .brief-tools { padding: 16px 16px 0; }
+  .onboard-panel { padding: 0 16px; }
+}
+
+/* Tablet transition (481-1024px): narrower column, 24px side margins. */
+@media (min-width: 481px) and (max-width: 1024px) {
+  .brief-stage { max-width: 680px; padding: 24px 24px 64px; }
+  .brief-tools { max-width: 680px; padding: 16px 24px 0; }
+  .onboard-panel { max-width: 680px; padding: 0 24px; }
+  .item-evidence { margin-left: 50px; }
+}
+
+/* Touch targets >= 44px on phone + tablet (desktop keeps its values). */
+@media (max-width: 1024px) {
+  .primary-cta { min-height: 44px; }
+  .inline-btn { min-height: 44px; }
+  .text-input { min-height: 44px; }
+  .todo-check { flex: 0 0 44px; width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  .item-trigger { min-height: 44px; }
+  a.item-title-text { min-height: 44px; }
+  .evidence-link { min-height: 44px; }
+  .onboard-opt { min-height: 44px; }
+  .onboard-panel a { min-height: 44px; }
+}
+
+/* Overflow guards: long titles/links/group names never widen the page. */
+.brief-stage img, .brief-stage pre, .brief-stage table { max-width: 100%; }
+.brief-kicker, .item-meta, .section-sub, .section-title, .brief-summary-title { overflow-wrap: anywhere; }
+
+/* Bottom-sheet drawers on phones (<=480px): fixed sheet + overlay + handle
+   + close button, driven by brief-sheet.js. Desktop/tablet keep the inline
+   drawer. The overlay/handle/close button are hidden outside sheet mode. */
+.sheet-overlay { display: none; }
+.sheet-handle { display: none; }
+.sheet-close { display: none; }
+@media (max-width: 480px) {
+  .sheet-overlay:not([hidden]) {
+    display: block; position: fixed; inset: 0; z-index: 55;
+    background: rgba(15, 23, 42, 0.45);
+  }
+  .tools-drawer:not([hidden]), .controls-drawer:not([hidden]),
+  .ai-drawer:not([hidden]), .fallback-panel:not([hidden]) {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+    max-height: 85vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    margin-top: 0; border-radius: 16px 16px 0 0;
+    padding: 14px 14px 20px;
+    box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.18);
+    animation: sheet-up var(--ux-dur-base) var(--ux-ease-out);
+  }
+  .tools-drawer:not([hidden]) .sheet-handle {
+    display: block; flex: 1 0 100%; height: 12px; position: relative;
+  }
+  .controls-drawer:not([hidden]) .sheet-handle {
+    display: block; flex: 0 0 12px; width: 100%; height: 12px; position: relative;
+  }
+  .ai-drawer:not([hidden]) .sheet-handle,
+  .fallback-panel:not([hidden]) .sheet-handle {
+    display: block; height: 12px; position: relative;
+  }
+  .tools-drawer:not([hidden]) .sheet-handle::after,
+  .controls-drawer:not([hidden]) .sheet-handle::after,
+  .ai-drawer:not([hidden]) .sheet-handle::after,
+  .fallback-panel:not([hidden]) .sheet-handle::after {
+    content: ""; position: absolute; left: 50%; top: 4px;
+    transform: translateX(-50%); width: 36px; height: 4px;
+    border-radius: 2px; background: var(--ux-border-strong);
+  }
+  .tools-drawer:not([hidden]) .sheet-close,
+  .controls-drawer:not([hidden]) .sheet-close,
+  .ai-drawer:not([hidden]) .sheet-close,
+  .fallback-panel:not([hidden]) .sheet-close {
+    display: inline-flex; width: 100%; justify-content: center;
+    min-height: 44px; margin-top: 4px;
+  }
+  .tools-drawer:not([hidden]) .sheet-close { flex: 1 0 100%; }
+  /* Scroll lock while a sheet is open (set by brief-sheet.js). */
+  html.sheet-open, html.sheet-open body { overflow: hidden; }
+}
+@keyframes sheet-up {
+  from { transform: translateY(12px); }
+  to { transform: translateY(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root { --ux-dur-fast: 0ms; --ux-dur-snap: 0ms; --ux-dur-base: 0ms; --ux-dur-slow: 0ms; }
   .ux-btn-squish, .ux-btn-squish:active, :active > .ux-btn-squish { transition: none; transform: none; }
+  .tools-drawer, .controls-drawer, .ai-drawer, .fallback-panel { animation: none; }
 }
 
 /* Single-entry tools hub (Mode A): resting page shows only #primary-cta;

@@ -74,3 +74,10 @@ flowchart TD
 | `HYP-04` | 复制 AI 追问提示词后无需二次编辑即可衔接对话 | AI 代办后纯交互放弃率 `ai_abandon_rate` | `< 0.50` 或复制 `< 4` | `ai_abandon_rate >= 0.50 (min_ai_copied=4)` |
 | `HYP-05` | 取消卡片壳与排行榜后所有点击均命中有效交互控件 | 无效死点次数 `dead_click_count` | `< 2` 或样本 `< 5` | `dead_click_count >= 2 (min_episodes=5)` |
 | `HYP-06` | 对外页单入口工具抽屉（假设读者一点核心入口即找到截长图/入职/登录） | 核心入口点开工具抽屉率 `tools_hub_open_rate` | `< 0.50` 或样本 `< 5` | `tools_hub_open_rate >= 0.50 (min_episodes=5)` |
+
+## 6. 多端适配备注（2026-12-11）
+
+- 三档断点：手机 `≤480px` 单列（`.brief-stage` 左右 16px 固定边距——对“桌面 15%–20% 边距”原则的可读性取舍，桌面仍约 61% 宽）、平板 `481–1024px` 过渡（`max-width: 680px`、侧边距 24px）、桌面 `>1024px` 不动（分享页与内部页统一 `max-width: 780px`，旧分享页 `68%/1200px` 加宽规则已删）。
+- 手机/平板档触控目标 ≥44px：`#primary-cta`、`.inline-btn`、`.todo-check`、`.item-trigger`、`a.item-title-text`、`.evidence-link`、入职选项、文本输入框。
+- 手机抽屉底部弹出：`≤480px` 时 `#primary-cta` 打开的工具/筛选抽屉与 AI 追问/降级面板改为底部弹出（圆角顶边 + 把手 + 遮罩）；点遮罩/下滑/关闭按钮/ Esc 均可关；打开时锁住背后滚动，关闭后恢复。平板仍为页内展开。墓碑与 L0–L4 边界不变。
+- 截长图一键分享：生成 PNG 后优先 `navigator.share({files})`（先 `canShare` 判）；支持则走系统分享面板（选“存储图像”进相册，或发微信/X），不支持或用户取消回落到现有 PNG 下载。网页无 API 可直写 iOS 相册，分享面板是唯一合规一键路径。

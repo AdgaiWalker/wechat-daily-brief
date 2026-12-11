@@ -212,6 +212,7 @@
       var open = aiDrawer.hidden;
       aiDrawer.hidden = !open;
       btnAi.setAttribute("aria-expanded", String(open));
+      if (global.BriefSheet) global.BriefSheet.afterToggle(aiDrawer, open);
       if (open && hooks.onSyncPrompt) hooks.onSyncPrompt();
       if (hooks.onLog) hooks.onLog("ui.toggle_ai_prompt", open ? "open" : "close");
     });
@@ -220,6 +221,7 @@
       var open = fbPanel.hidden;
       fbPanel.hidden = !open;
       btnFb.setAttribute("aria-expanded", String(open));
+      if (global.BriefSheet) global.BriefSheet.afterToggle(fbPanel, open);
       if (hooks.onLog) hooks.onLog("ui.toggle_fallback", open ? "open" : "close");
     });
 

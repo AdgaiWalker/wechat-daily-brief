@@ -21,10 +21,14 @@
   var cta = $("primary-cta");
   var drawer = $("brief-tools-drawer");
   if (cta && drawer) {
+    if (global.BriefSheet) {
+      global.BriefSheet.enhance(drawer, function () { cta.click(); });
+    }
     cta.addEventListener("click", function () {
       var open = drawer.hidden;
       drawer.hidden = !open;
       cta.setAttribute("aria-expanded", String(open));
+      if (global.BriefSheet) global.BriefSheet.afterToggle(drawer, open);
       logEpisode("ui.primary_action", open ? "open_tools" : "close_tools");
     });
   }

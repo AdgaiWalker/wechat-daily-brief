@@ -189,15 +189,25 @@
     headerView.controlsSlot.appendChild(ctx.controls.frag);
 
     if (headerView.primaryCta) {
+      if (global.BriefSheet) {
+        global.BriefSheet.enhance(ctx.controls.drawer, function () { headerView.primaryCta.click(); });
+        global.BriefSheet.enhance(ctx.controls.aiDrawer, function () { ctx.controls.btnAi.click(); });
+        global.BriefSheet.enhance(ctx.controls.fbPanel, function () { ctx.controls.btnFb.click(); });
+      }
       headerView.primaryCta.addEventListener("click", function () {
         var open = ctx.controls.drawer.hidden;
         ctx.controls.drawer.hidden = !open;
         headerView.primaryCta.setAttribute("aria-expanded", String(open));
+        if (global.BriefSheet) global.BriefSheet.afterToggle(ctx.controls.drawer, open);
         if (!open) {
           ctx.controls.aiDrawer.hidden = true;
           ctx.controls.fbPanel.hidden = true;
           ctx.controls.btnAi.setAttribute("aria-expanded", "false");
           ctx.controls.btnFb.setAttribute("aria-expanded", "false");
+          if (global.BriefSheet) {
+            global.BriefSheet.afterToggle(ctx.controls.aiDrawer, false);
+            global.BriefSheet.afterToggle(ctx.controls.fbPanel, false);
+          }
         }
         logEpisode(doc.date, "ui.primary_action", open ? "open_drawer" : "close_drawer");
       });
