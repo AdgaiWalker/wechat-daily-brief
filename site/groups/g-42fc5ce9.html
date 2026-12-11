@@ -15,7 +15,7 @@
   --ux-ease-out: cubic-bezier(0.165, 0.84, 0.44, 1);
   --ux-ease-spring: linear(0, .2459, .6526, .9468, 1.0764, 1.0915, 1.0585, 1.0219, .9993, .9914, .9921, .9957, .9988, 1.0004, 1);
   --ux-ring-hairline: 1px;
-  --ux-radius-inner: 6px;
+  --ux-radius-inner: 8px;
   --ux-radius-gap: 4px;
   --ux-radius-outer: calc(var(--ux-radius-inner) + var(--ux-radius-gap));
   --brief-bg: #fcfcfb;
@@ -28,7 +28,7 @@
   --brief-urgent: #b91c1c;
   --brief-urgent-soft: rgba(185, 28, 28, 0.08);
   --brief-done: #15803d;
-  --ux-border-subtle: rgba(15, 23, 42, 0.11);
+  --ux-border-subtle: rgba(15, 23, 42, 0.10);
   --ux-border-strong: rgba(15, 23, 42, 0.22);
 }
 
@@ -51,7 +51,7 @@
     --brief-urgent: #f87171;
     --brief-urgent-soft: rgba(248, 113, 113, 0.14);
     --brief-done: #4ade80;
-    --ux-border-subtle: rgba(255, 255, 255, 0.11);
+    --ux-border-subtle: rgba(255, 255, 255, 0.10);
     --ux-border-strong: rgba(255, 255, 255, 0.22);
   }
 }
@@ -157,6 +157,7 @@ html, body {
 .item-trigger:hover .item-title-text { color: var(--brief-accent); }
 .item-title-line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .item-title-text { font-weight: 600; font-size: 15px; color: var(--brief-ink); overflow-wrap: anywhere; transition: color var(--ux-dur-snap) var(--ux-ease-out); }
+a.item-title-text { display: inline-flex; align-items: center; min-height: 36px; text-decoration: underline; text-underline-offset: 2px; }
 .item-priority { font-size: 11px; font-weight: 600; color: var(--brief-urgent); background: var(--brief-urgent-soft); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
 .item-takeaway { font-size: 14px; color: var(--brief-ink-secondary); overflow-wrap: anywhere; }
 .item-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--brief-ink-muted); }
@@ -194,10 +195,15 @@ html, body {
   .ux-btn-squish, .ux-btn-squish:active, :active > .ux-btn-squish { transition: none; transform: none; }
 }
 
-/* Feature toolbar (screenshot / onboarding / internal login) + onboarding panel */
-.brief-toolbar { width: 100%; max-width: 780px; margin: 0 auto; padding: 16px 20px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* Single-entry tools hub (Mode A): resting page shows only #primary-cta;
+   the three tools live in the hidden drawer, one click away. */
+.brief-tools { width: 100%; max-width: 780px; margin: 0 auto; padding: 16px 20px 0; }
+.tools-drawer { margin-top: 12px; padding: 12px; background: var(--brief-surface-subtle); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tools-drawer[hidden] { display: none; }
 .onboard-panel { width: 100%; max-width: 780px; margin: 12px auto 0; padding: 0 20px; }
-.onboard-card { border: var(--ux-ring-hairline) solid var(--ux-border-subtle); border-radius: var(--ux-radius-outer); padding: 16px; background: var(--brief-surface-subtle); }
+/* De-shelled onboarding card (TB-01): pure canvas + whitespace, no border or tinted background. */
+.onboard-card { border: none; background: transparent; padding: 16px 0; box-shadow: none; }
+.onboard-panel a { display: inline-flex; align-items: center; min-height: 36px; }
 .onboard-card h3 { margin: 6px 0 10px; font-size: 17px; line-height: 1.4; }
 .onboard-opt { display: block; width: 100%; text-align: left; margin-top: 8px; }
 .onboard-panel .item-list { list-style: none; margin: 10px 0 0; padding: 0; }
@@ -209,7 +215,7 @@ html, body {
 
 :root { color-scheme: light; }
 .brief-stage { max-width: 460px; padding: 28px 22px 32px; }
-.brief-toolbar { max-width: 460px; }
+.brief-tools { max-width: 460px; }
 .onboard-panel { max-width: 460px; }
 .brief-title { font-size: 24px; }
 .item-trigger { cursor: default; padding: 4px 2px; }
@@ -218,12 +224,15 @@ html, body {
 </style>
 </head>
 <body>
-  <div class="brief-toolbar" id="brief-toolbar">
+  <div class="brief-tools" id="brief-tools">
+  <button id="primary-cta" class="primary-cta ux-btn-squish" type="button" aria-expanded="false" aria-controls="brief-tools-drawer">筛选与工具</button>
+  <div id="brief-tools-drawer" class="tools-drawer" data-ux-single-stroke="true" hidden>
     <button id="btn-shot" class="inline-btn ux-btn-squish" type="button">截长图</button>
     <button id="btn-onboard" class="inline-btn ux-btn-squish" type="button">搭你自己的日报</button>
     <button id="btn-auth" class="inline-btn ux-btn-squish" type="button">内部登录</button>
     <span id="toolbar-status" class="drawer-status" role="status" aria-live="polite" hidden></span>
   </div>
+</div>
   <section id="onboard-panel" class="onboard-panel" hidden></section>
   <main class="brief-stage" id="brief-stage"></main>
   <noscript>
@@ -289,6 +298,18 @@ html, body {
     var cleaned = stripEmoji(raw);
     if (!/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(cleaned)) return "";
     return cleaned;
+  }
+
+  // Same-site relative links, e.g. the per-group daily pages (groups/g-<id>.html).
+  // safeUrl deliberately stays http(s)-only; this is the narrow allowance for
+  // index links that point at pages on this same site.
+  function safeSiteUrl(url) {
+    var raw = String(url == null ? "" : url).replace(/^ +| +$/g, "");
+    if (!raw || CTRL_RE.test(raw)) return "";
+    var cleaned = stripEmoji(raw);
+    if (/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(cleaned)) return cleaned;
+    if (/^groups\/g-[a-z0-9]+\.html$/.test(cleaned)) return cleaned;
+    return "";
   }
 
   function cleanId(raw, fallback) {
@@ -486,13 +507,22 @@ html, body {
         } else {
           var kSources = [];
           var boldMatch = body.match(/^\*\*(.+?)\*\*(?:（([^）]+)）)?\s*(.*)$/);
-          var kTitle, kTakeaway = "";
+          var kTitle, kTakeaway = "", kLinks = [];
           if (boldMatch) {
             kTitle = stripEmoji(boldMatch[1]);
             if (boldMatch[2]) kSources = boldMatch[2].split(/\s*\/\s*/).map(stripEmoji).filter(Boolean);
             if (boldMatch[3]) kTakeaway = stripEmoji(boldMatch[3]);
           } else {
-            kTitle = stripEmoji(body);
+            // Whole-line Markdown link, e.g. the per-group index:
+            // [群名 · 今日 N 件事](groups/g-<id>.html)
+            var mdLink = body.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+            var siteUrl = mdLink ? safeSiteUrl(mdLink[2]) : "";
+            if (mdLink && siteUrl) {
+              kTitle = stripEmoji(mdLink[1]) || "打开链接";
+              kLinks = [{ label: kTitle, url: siteUrl }];
+            } else {
+              kTitle = stripEmoji(body);
+            }
           }
           currentItem = {
             id: currentSec.key + "-" + itemSeq,
@@ -501,7 +531,7 @@ html, body {
             sources: kSources,
             tags: [],
             evidence: "",
-            links: []
+            links: kLinks
           };
           currentSec.items.push(currentItem);
         }
@@ -529,6 +559,7 @@ html, body {
     stripEmoji: stripEmoji,
     redactSensitive: redactSensitive,
     safeUrl: safeUrl,
+    safeSiteUrl: safeSiteUrl,
     cleanId: cleanId,
     parse: parse
   };
@@ -847,7 +878,14 @@ html, body {
         box.appendChild(idxSpan);
 
         var body = el("div", "item-trigger");
-        body.appendChild(el("span", "item-title-text", titleText));
+        var siteLinks = (item.links || []).filter(function (lk) { return lk && P.safeSiteUrl(lk.url); });
+        if (siteLinks.length) {
+          var titleLink = el("a", "item-title-text", titleText);
+          titleLink.href = P.safeSiteUrl(siteLinks[0].url);
+          body.appendChild(titleLink);
+        } else {
+          body.appendChild(el("span", "item-title-text", titleText));
+        }
         if (takeawayText) body.appendChild(el("span", "item-takeaway", takeawayText));
         var metaText = [sourcesText, tagsText].filter(Boolean).join(" · ");
         if (metaText) {
@@ -954,6 +992,24 @@ html, body {
     drawer.id = "brief-controls-drawer";
     drawer.setAttribute("data-ux-single-stroke", "true");
     drawer.hidden = true;
+
+    // Tools row (Mode A): the three former toolbar buttons live here, one
+    // click from #primary-cta. Same ids, so brief-shot / brief-onboarding /
+    // brief-auth keep binding by id at load time.
+    var toolsRow = el("div", "controls-row");
+    var btnShot = el("button", "inline-btn ux-btn-squish", "截长图");
+    btnShot.type = "button";
+    btnShot.id = "btn-shot";
+    toolsRow.appendChild(btnShot);
+    var btnOnboard = el("button", "inline-btn ux-btn-squish", "搭你自己的日报");
+    btnOnboard.type = "button";
+    btnOnboard.id = "btn-onboard";
+    toolsRow.appendChild(btnOnboard);
+    var btnAuth = el("button", "inline-btn ux-btn-squish", "内部登录");
+    btnAuth.type = "button";
+    btnAuth.id = "btn-auth";
+    toolsRow.appendChild(btnAuth);
+    drawer.appendChild(toolsRow);
 
     var row1 = el("div", "controls-row");
     var filterInput = el("input", "text-input");
@@ -1442,6 +1498,44 @@ html, body {
 
   global.BriefApp = { mount: mount, boot: boot };
   boot();
+})(window);
+
+</script>
+<script data-component="brief-tools-hub.js">
+/* Share-mode single-entry tools hub (Mode A): #primary-cta toggles the
+   hidden tools drawer (TB-02/TB-03). Personal mode has no #brief-tools-drawer
+   (its tools live inside the controls drawer), so this binds nothing there
+   and the header's #primary-cta keeps owning the controls drawer. */
+(function (global) {
+  "use strict";
+
+  function $(id) { return document.getElementById(id); }
+
+  function logEpisode(ev, det) {
+    try {
+      var key = "wechat_brief_episodes_v1";
+      var list = JSON.parse(localStorage.getItem(key) || "[]");
+      var date = document.documentElement.getAttribute("data-brief-date") || "";
+      list.push({ ts: new Date().toISOString(), date: date, event: ev, detail: det || "" });
+      if (list.length > 200) list = list.slice(list.length - 200);
+      localStorage.setItem(key, JSON.stringify(list));
+    } catch (_) {}
+  }
+
+  var cta = $("primary-cta");
+  var drawer = $("brief-tools-drawer");
+  if (cta && drawer) {
+    cta.addEventListener("click", function () {
+      var open = drawer.hidden;
+      drawer.hidden = !open;
+      cta.setAttribute("aria-expanded", String(open));
+      logEpisode("ui.primary_action", open ? "open_tools" : "close_tools");
+    });
+  }
+
+  global.BriefToolsHub = {
+    toggle: function () { if (cta) cta.click(); }
+  };
 })(window);
 
 </script>
