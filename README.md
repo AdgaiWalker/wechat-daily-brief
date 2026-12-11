@@ -1,62 +1,170 @@
-# wechat-daily-brief
+# 属于你自己的 AI 情报系统
 
-个人微信每日日报工具（待办 / 日程 / 干货 / 热点 / 技术），采用强解耦三段式架构：
+> **一句话：让任何一个想追 AI 资讯的人，用这套模式，2 小时内搭出属于自己的情报系统，每天一份围绕他自己的日报。**
+>
+> 不是又一个聚合器。源、兴趣、判断都是你自己的——系统属于你，不是你属于系统。
 
-1. **脚本只读归档（0 Token，零微信内存注入）**：`scripts/collect_daily_brief.py` 仅只读 `yichen-wechat-local-vault` 的已解密本地 SQLite vault，按 `03:30` 逻辑日切分与分层群白名单进行本地降噪，严禁任何 Frida / 进程附加 / 内存注入 / 拉起微信操作。
-2. **模型语义分析**：由模型读取私有素材包，跨群去重提炼为标准 Markdown（`YYYY-MM-DD.md`）。
-3. **可复用可扩展组件化 HTML + 一步生成脱敏分享长图**：`scripts/render_daily_brief.py` 将 Markdown 嵌入 `web/template.html` 与 6 个零依赖前端组件（`web/components/*.js`），产出离线单文件交互 HTML、Markdown 归档，以及自动剥离个人待办/日程/私聊的 `460px @ 2x` Retina 脱敏分享长图。
+![状态：模板 P1 准备中](https://img.shields.io/badge/状态-模板P1准备中-yellow) ![栏目上限：11](https://img.shields.io/badge/栏目上限-11-blue)
 
-## 目录结构
+**在线示例：** https://report.goodloop.si/ —— 这是 Thompson 用这套模式跑出来的、他自己的日报（分享版）。你的那份长得一样，但内容全是你自己的。
+
+---
+
+## ⚠️ 先读这段：来源与署名（不可删）
+
+这个仓库的微信采集能力，来自 **Yichen（逸尘）** 的开源作品
+**[`yichen-wechat-local-vault`](https://github.com/mcncarl/yichen-skills/tree/main/yichen-wechat-local-vault)**（`mcncarl/yichen-skills` 的一部分）。
+它是整个“微信本地解密 → 只读归档”链路的来源与依赖，**不是 Thompson 写的，也不是这个仓库原创的**。
+
+- 用这个模板，就等于在用 Yichen 的作品：请保留这段署名与链接，不要删、不要改成自己的名字。
+- 模板里所有用到 vault 的地方（`scripts/collect_daily_brief.py`、`config.example.json` 里的 `vault_skill_dir`），依赖的都是 Yichen 的这个技能。
+- 微信源是**可选项**：没有 Mac、不用微信，也能跑出第一份日报（只用公开源，见 [SETUP.md](SETUP.md)）。但如果你要用微信源，请按 Yichen 原项目的说明安装，不要绕过它。
+
+---
+
+## 给谁 / 不给谁
+
+**给谁：**
+
+- 追 AI、做自媒体或做产品的人
+- 每天被信息流淹没、想知道“今天发生了什么、跟我有什么关系、我该做什么”的人
+- 愿意花 2 小时搭系统、愿意告诉系统自己关心什么的人
+
+**不给谁：**
+
+- 只想随便刷刷的人
+- 不愿花 2 小时搭系统的人
+- 不愿告诉系统自己关心什么的人（没有兴趣画像，就没有“围绕你自己的”日报）
+
+---
+
+## 它解决什么问题
+
+当你想知道“今天 AI 圈发生了什么、跟我有什么关系、我该做什么”时，现有的聚合器给你一堆**别人的热门**，这个系统给你一份**围绕你自己的答案**。
+
+## 核心循环：产品的全部，就是这五步
+
+```
+1. 定源 → 2. 定兴趣 → 3. 日报 → 4. 决策 → 5. 反馈
+   ↑                                        │
+   └────────────── 越用越懂你 ────────────────┘
+```
+
+| 步骤 | 你做什么 | 系统做什么 |
+|---|---|---|
+| **1. 定源** | 选你自己的源：AI HOT、X、微信群、B 站、YouTube、小红书、抖音、公众号…… | 只从你定的源里取，不加“全网热门” |
+| **2. 定兴趣** | 回答 5–8 道案例选择题（站内“搭你自己的日报”入口，`web/components/brief-onboarding.js`），说出你关心什么 | 生成你的第一版兴趣画像 |
+| **3. 日报** | 每天打开看 | 每天一份，**11 栏以内**，必读 + 值得做；每条都能点回原文 |
+| **4. 决策** | 看“值得做”一节，挑一条动手 | 每条“值得做”都带证据、难度、价值和变现归属（自媒体广告／小产品／FDE），不多于 5 条，不凑数 |
+| **5. 反馈** | 收藏你觉得有用的，忽略你不要的；做了“值得做”就回来记一笔结果 | 收藏和忽略是训练信号，系统据此调整；你的点击与收藏决定哪些内容进重点 |
+
+**11 栏（上限，不扩）：** 全球重大、AI 算力、模型与发布、AI 数据、AI 教育、Web3、自媒体广告、小产品、FDE、AI 会员优惠、基建优惠。
+每栏每天有固定条数上限，全站正文每天不超过 29 条——少，是设计，不是缺货。
+
+## 2 小时搭好第一份日报
+
+```text
+0:00–0:20  Fork 仓库，一键部署到 Cloudflare Pages（见 DEPLOY.md）
+0:20–0:50  填你的源和兴趣：改 config，答 5–8 道入职题
+0:50–1:30  跑一次采集 + 生成（公开源先行；微信源可选，见 SETUP.md）
+1:30–2:00  打开你的站，核对第一份日报：每条能点回原文
+```
+
+完整分步说明见 **[SETUP.md](SETUP.md)**。2 小时的定义是：**从没见过这个系统的人，零帮助，跑出第一份属于他自己的日报**——这是本产品的验收标准，不是口号。
+
+## 这个仓库里有什么
 
 ```text
 .
-├── SKILL.md                          # Agent Skill 定义与三段式流程
-├── INTERACTION_LEDGER.md             # minimal-ux-motion-guard 单文件活账本
-├── INVARIANTS.md                     # 10 条形式化不变量与证明（含零内存注入边界）
-├── config.example.json               # 分层群白名单配置示例
+├── README.md                          # 本文件：产品说明（你正在读的）
+├── DEPLOY.md                          # 一键部署路径（Cloudflare Pages）
+├── SETUP.md                           # 从零到第一份日报的分步搭建指南
+├── STRANGER-TEST.md                   # 陌生人测试检查表（2 小时复刻标准）
+├── P0-VALIDATION-KIT.md               # P0 真人验证材料：访谈提纲、测试脚本、beta 清单
+├── VERIFICATION-GAPS.md               # 还没验证的事（诚实清单，先读它再动手）
+├── SKILL.md                           # Agent Skill 定义与三段式流程
+├── INTERACTION_LEDGER.md              # 界面交互活账本
+├── INVARIANTS.md                      # 10 条形式化不变量与证明（含零内存注入边界）
+├── config.example.json                # 分层群白名单配置示例（复制后填你自己的）
 ├── assets/
-│   └── brief-motion.css              # 零外部依赖极简光学与物理动效样式
+│   └── brief-motion.css               # 零外部依赖极简动效样式
 ├── web/
-│   ├── template.html                 # 可迁移 HTML 外壳（内嵌 text/markdown 源）
-│   └── components/
-│       ├── md-parser.js              # Markdown 解析、去 Emoji、脱敏与 URL 校验
-│       ├── brief-header.js           # 顶栏、等宽数字指标与主入口
-│       ├── brief-action-list.js      # 待办勾选持久化与日程组件
-│       ├── brief-section.js          # 干货/热点/技术及任意自定义板块组件
-│       ├── brief-controls.js         # 按需抽屉（筛选、手记待办、载入本地 MD、AI 追问）
-│       └── brief-app.js              # 编排器与 BriefComponents.registerSection 扩展点
+│   ├── template.html                  # 可迁移 HTML 外壳（内嵌 text/markdown 源）
+│   └── components/                    # 零依赖前端组件：解析、顶栏、待办、板块、
+│       │                             # 抽屉、长图、入职问答（brief-onboarding.js）、
+│       │                             # 内外视图（brief-auth.js）等
+│       └── vendor/html2canvas.min.js  # 一键截长图
 ├── scripts/
-│   ├── collect_daily_brief.py        # 0-Token 本地只读归档与降噪脚本
-│   └── render_daily_brief.py         # Markdown/JSON -> 组件化 HTML + 脱敏分享长图
+│   ├── collect_daily_brief.py         # 0-Token 本地只读归档与降噪（只读 Yichen vault，
+│   │                                  # 03:30 逻辑日切分；严禁内存注入 / Frida / 拉起微信）
+│   ├── render_daily_brief.py          # Markdown/JSON → 组件化 HTML + 脱敏分享长图
+│   └── sync_daily_brief.sh            # 同步脚本
+├── site/
+│   ├── index.html                     # 当日日报（静态站入口，部署输出目录就是它）
+│   ├── 404.html
+│   └── groups/                        # 按群日报页（只给白名单里的群出，主日报只留索引）
 └── tests/
     └── test_daily_brief_properties.py # 12 项随机属性测试与零内存注入静态守卫
 ```
 
-## 快速开始
+## 三段式架构（技术上一句话）
 
-1. 复制示例配置到本机私有目录并按需填入自己的群名（请勿提交真实群名或密钥）：
+1. **脚本只读归档（0 Token）**：`collect_daily_brief.py` 只读 Yichen vault 的已解密本地 SQLite，按 `03:30` 逻辑日切分、分层群白名单降噪；**严禁任何 Frida / 进程附加 / 内存注入 / 拉起微信**。
+2. **模型语义分析**：模型读私有素材包，跨群去重提炼为标准 Markdown（`YYYY-MM-DD.md`）。
+3. **组件化 HTML + 脱敏分享长图**：`render_daily_brief.py` 把 Markdown 嵌进 `web/template.html` 与前端组件，产出离线单文件交互 HTML 和自动剥离待办／日程／私聊的 `460px @ 2x` Retina 分享长图。
+
+## 诚实限制（先读，再决定用不用）
+
+这些是**现在就知道的短板**，不是以后才发现的惊喜。完整清单见 [VERIFICATION-GAPS.md](VERIFICATION-GAPS.md)。
+
+- **每日自动刷新目前不在仓库里。** Thompson 自己的站靠 Muse 的定时任务（08:20 刷新、08:39 发布、04:03 兜底）+ 一台 Mac 上的采集 cron 跑起来；仓库里没有 GitHub Action 或等价调度。你搭好站之后，**每天的日报不会自己出现**，除非你按 [SETUP.md](SETUP.md) 第 5 步自备调度。这是 P1 已知最大的缺口。
+- **刷新链路还不稳。** 2026-12-10 与 2026-12-11 各出现过一次刷新超时（08:20 刷新、“值得做”分析各超时一次）。复刻之前先修稳，再谈产品——目前状态以 `VERIFICATION-GAPS.md` 为准。
+- **每用户每天的成本还没算清。** token 数、耗时、费用没有实测账本，定价无从谈起；模板阶段请先自己跑一周记账。
+- **三路搜索已验证可用（2026-12-11，Muse 电脑上实测），但要你自己的账号。** 小红书站内搜“AI产品经理”首屏 20 条、抖音 27 条、公众号搜狗微信搜索 40 条且免登录——三路都通。但那是 Thompson 的账号在 Muse 电脑上跑通的；**你用模板，要用你自己的手机号＋短信验证码登录你自己的账号**，账号密码只存在你自己的密码箱／浏览器里，绝不进仓库。见 [SETUP.md](SETUP.md)。
+- **隐私边界是硬的：** 私聊（1:1 对话）与学校群内容永远不对外；公开站只发脱敏分享版。素材、归档与成品只存私有目录（`~/Documents/wechat-daily-brief/`，权限 `0700/0600`）；严禁输出 wxid、微信号、数据库密钥、salt 或原始 XML。明文库（含完整微信隐私）不要同步、分享或复制到项目目录。
+- **失败时不拿旧内容顶。** 刷新失败，当天页面如实写“今日未生成”，不把旧日报顶着今天的日期发出去。
+
+## 不做清单
+
+- 不加栏目：11 栏是上限。
+- 不做通用聚合：不做“给所有人的热门”。
+- 不做社交：不做关注、评论、转发。
+- 不承诺自动涨粉、自动变现。
+
+## 可复刻的定义（这个产品成不成的数字标准）
+
+1. **陌生人测试：** 3 个从没见过系统的人，零帮助，2 小时内各跑出第一份日报。
+2. **留存：** 5 个 beta 用户，7 天后至少 3 人还在读，30 天后至少 2 人还在读。
+3. **闭环：** 30 天内至少 3 条“值得做”被用户采纳并反馈结果。
+4. **成本：** 每用户每天成本算清，低于定价。
+5. **可审计：** 抽查 20 条，全部能点回原文，0 死链。
+
+其中 2、3、4 目前还是 0——P0 验证还没跑。验证材料在 [P0-VALIDATION-KIT.md](P0-VALIDATION-KIT.md)，**只准备、不执行**：不要联系任何真人。
+
+## 快速开始（给已经读完上面的人）
 
 ```bash
+# 1. 复制示例配置到本机私有目录，填你自己的群名（别提交真实群名或密钥）
 cp config.example.json ~/.config/wechat-daily-brief.json
 chmod 600 ~/.config/wechat-daily-brief.json
-```
 
-2. 本地只读采集逻辑日素材包（`前一日 03:30 -> 当日 03:30`，加 `--until-now` 可顺延至当前时间）：
-
-```bash
+# 2. 本地只读采集逻辑日素材包（前一日 03:30 -> 当日 03:30，加 --until-now 可顺延至当前时间）
 python3 scripts/collect_daily_brief.py --date 2026-12-07 --until-now
-```
 
-3. 由模型读取 `~/Documents/wechat-daily-brief/sources/2026-12-07-pack.md` 并生成 `~/Documents/wechat-daily-brief/2026-12-07.md`。
+# 3. 由模型读取 ~/Documents/wechat-daily-brief/sources/2026-12-07-pack.md
+#    生成 ~/Documents/wechat-daily-brief/2026-12-07.md
 
-4. 一步渲染组件化离线 HTML、Markdown 与脱敏分享长图 PNG：
-
-```bash
+# 4. 一步渲染组件化离线 HTML、Markdown 与脱敏分享长图 PNG
 python3 scripts/render_daily_brief.py --md ~/Documents/wechat-daily-brief/2026-12-07.md
-```
 
-## 运行测试
-
-```bash
+# 5. 跑测试
 python3 -m unittest discover -s tests -v
 ```
+
+部署到线上见 [DEPLOY.md](DEPLOY.md)；从零到第一份日报的完整步骤见 [SETUP.md](SETUP.md)。
+
+## 许可证与致谢
+
+- 本仓库模板部分：使用即表示你同意保留顶部的 Yichen 署名。
+- 微信本地解密能力：**Yichen（逸尘）**，[`yichen-wechat-local-vault`](https://github.com/mcncarl/yichen-skills/tree/main/yichen-wechat-local-vault)，上游项目 [`mcncarl/yichen-skills`](https://github.com/mcncarl/yichen-skills)。
+- 界面动效规范：仓库内 `minimal-ux-motion-guard` 思路（见 `INTERACTION_LEDGER.md`）。
