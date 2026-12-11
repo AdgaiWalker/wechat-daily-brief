@@ -83,8 +83,12 @@
         // One headline per line, three lines max — never one dense paragraph.
         var summaryTitles = pickSummaryTitles(doc);
         if (summaryTitles.length) {
+          var sumHead = el("h2", "brief-summary-title", "本期精选");
+          sumHead.id = "brief-summary-title";
+          header.appendChild(sumHead);
           var sumList = el("ul", "brief-summary-list");
           sumList.setAttribute("aria-label", "本期精选");
+          sumList.setAttribute("aria-labelledby", "brief-summary-title");
           summaryTitles.forEach(function (t) {
             sumList.appendChild(el("li", "brief-summary-item", t));
           });
