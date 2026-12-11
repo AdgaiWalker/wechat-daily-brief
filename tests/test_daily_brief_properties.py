@@ -583,7 +583,7 @@ class TestDailyBriefProperties(unittest.TestCase):
 
             # Embedded Markdown script + modular component scripts (no breakout!)
             # Count must equal the components embedded by render: every file in
-            # web/components/*.js plus vendor/html2canvas.min.js (11 as of
+            # web/components/*.js plus vendor/html2canvas.min.js (12 as of
             # 2026-12-11; was 6 when this test was written). If you add or
             # remove a component, update this number to match.
             md_blocks = re.findall(r'<script type="text/markdown" id="brief-md-source">(.*?)</script>', html_out, re.DOTALL)
@@ -594,8 +594,7 @@ class TestDailyBriefProperties(unittest.TestCase):
             self.assertNotIn("\u2029", md_blocks[0])
 
             comp_blocks = re.findall(r'<script data-component="([^"]+)">(.*?)</script>', html_out, re.DOTALL)
-            self.assertEqual(len(comp_blocks), 11, f"Expected 11 modular component scripts, found {len(comp_blocks)}")
-            all_comp_js = "\n".join(body for _, body in comp_blocks)
+            self.assertEqual(len(comp_blocks), 12, f"Expected 12 modular component scripts, found {len(comp_blocks)}")
 
             # No raw injected XSS tags in HTML or Share HTML
             for rendered in (html_out, share_out):
@@ -613,8 +612,21 @@ class TestDailyBriefProperties(unittest.TestCase):
             self.assertNotIn("data:text/html", md.lower())
             self.assertNotIn("vbscript:", md.lower())
 
-            # Zero innerHTML usage across all modular JS components
-            self.assertNotIn("innerHTML", all_comp_js)
+            # Zero innerHTML usage in FIRST-PARTY components only.
+            # Security boundary: first-party code must contain zero
+            # "innerHTML" (brief-header.js builds its static Lucide SVGs
+            # with DOMParser, never with innerHTML, and no user data ever
+            # flows into markup). The vendor bundle
+            # "vendor/html2canvas.min.js" is excluded by name: its single
+            # "innerHTML" is html2canvas's SUPPORT_WORD_BREAKING capability
+            # probe, which writes a static string (an emoji entity, or "")
+            # into a temporary probe element and removes it after measuring
+            # -- no user data, not a sink for injected content.
+            first_party_js = "\n".join(
+                body for name, body in comp_blocks
+                if not name.startswith("vendor/")
+            )
+            self.assertNotIn("innerHTML", first_party_js)
 
     # ------------------------------------------------------------------
     # Property 8: Private File Permissions (0700 dir / 0600 file)

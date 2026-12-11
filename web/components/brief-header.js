@@ -21,9 +21,11 @@
   };
 
   function lucideIcon(name) {
-    var holder = document.createElement("span");
-    holder.innerHTML = '<svg class="metric-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + LUCIDE_ICONS[name] + "</svg>";
-    return holder.firstChild;
+    // First-party code never assigns HTML strings into the DOM: the static
+    // Lucide SVG (bundled icon paths only, never user data) is parsed with
+    // DOMParser instead, and the parsed <svg> element is returned directly.
+    var markup = '<svg class="metric-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + LUCIDE_ICONS[name] + "</svg>";
+    return new DOMParser().parseFromString(markup, "image/svg+xml").documentElement;
   }
 
   // Meta/index sections never supply summary headlines: the first two used
