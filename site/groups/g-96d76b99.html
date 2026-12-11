@@ -80,6 +80,10 @@ html, body {
 .brief-title { margin: 4px 0 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; overflow-wrap: anywhere; }
 .brief-summary-line { margin: 0; color: var(--brief-ink-secondary); font-size: 14px; overflow-wrap: anywhere; }
 
+/* Share summary as one headline per line (never one dense paragraph). */
+.brief-summary-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; color: var(--brief-ink-secondary); font-size: 14px; }
+.brief-summary-item { overflow-wrap: anywhere; line-height: 1.6; }
+
 .primary-cta {
   display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 104px; padding: 0 14px;
   border: var(--ux-ring-hairline) solid var(--ux-border-strong); border-radius: var(--ux-radius-inner);
@@ -91,6 +95,16 @@ html, body {
 .brief-metrics { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 2px; font-size: 13px; color: var(--brief-ink-secondary); }
 .metric-item { display: inline-flex; align-items: baseline; gap: 5px; }
 .metric-val { font-weight: 600; color: var(--brief-ink); }
+
+/* Share metrics: two tiers, no tag cloud. Primary number is big; the
+   secondary row is quiet. Lucide icons replace text labels. */
+.brief-metrics-share { flex-direction: column; align-items: flex-start; gap: 6px; }
+.metric-primary { display: inline-flex; align-items: center; gap: 8px; color: var(--brief-ink); }
+.metric-primary-val { font-size: 28px; font-weight: 700; line-height: 1.1; }
+.metric-secondary { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--brief-ink-muted); }
+.metric-secondary .metric-val { color: var(--brief-ink-secondary); }
+.metric-icon { width: 16px; height: 16px; flex: 0 0 auto; }
+.metric-primary .metric-icon { width: 20px; height: 20px; }
 
 .controls-drawer { margin-top: 16px; padding: 14px; background: var(--brief-surface-subtle); display: flex; flex-direction: column; gap: 12px; }
 .controls-drawer[hidden], .ai-drawer[hidden], .fallback-panel[hidden], .item-evidence[hidden], .item-row[hidden] { display: none; }
@@ -214,9 +228,10 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
 .onboard-panel .item-meta { margin-top: 4px; font-size: 12px; color: var(--brief-ink-secondary); }
 
 :root { color-scheme: light; }
-.brief-stage { max-width: 460px; padding: 28px 22px 32px; }
-.brief-tools { max-width: 460px; }
-.onboard-panel { max-width: 460px; }
+.brief-stage { padding: 28px 22px 32px; }
+@media (min-width: 1024px) {
+  .brief-stage, .brief-tools, .onboard-panel { width: 68%; max-width: 1200px; }
+}
 .brief-title { font-size: 24px; }
 .item-trigger { cursor: default; padding: 4px 2px; }
 .item-trigger:hover .item-title-text { color: var(--brief-ink); }
@@ -530,12 +545,29 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
           doc.schedules.push(currentItem);
         } else {
           var kSources = [];
-          var boldMatch = body.match(/^\*\*(.+?)\*\*(?:（([^）]+)）)?\s*(.*)$/);
+          var boldMatch = body.match(/^\*\*(.+?)\*\*(.*)$/);
           var kTitle, kTakeaway = "", kLinks = [];
           if (boldMatch) {
             kTitle = stripEmoji(boldMatch[1]);
-            if (boldMatch[2]) kSources = boldMatch[2].split(/\s*\/\s*/).map(stripEmoji).filter(Boolean);
-            if (boldMatch[3]) kTakeaway = stripEmoji(boldMatch[3]);
+            var rest = (boldMatch[2] || "").trim();
+            if (rest.charAt(0) === "（") {
+              // Source block runs from the first "（" to the LAST "）":
+              // sources may contain nested full-width parens, e.g.
+              // "TechCrunch：AI（RSS） · 已核验原文 · 重要度 4 · 12-10".
+              // The old (?:（([^）]+)）) regex stopped at the inner "）"
+              // and leaked the tail ("· 重要度 4 · 12-10）") into the
+              // takeaway, leaving an unmatched "）" on the rendered page.
+              var lastClose = rest.lastIndexOf("）");
+              if (lastClose > 0) {
+                kSources = rest.slice(1, lastClose).split(/\s*\/\s*/).map(stripEmoji).filter(Boolean);
+                var tail = rest.slice(lastClose + 1).trim();
+                if (tail) kTakeaway = stripEmoji(tail);
+              } else {
+                kTakeaway = stripEmoji(rest);
+              }
+            } else if (rest) {
+              kTakeaway = stripEmoji(rest);
+            }
           } else {
             // Whole-line Markdown link, e.g. the per-group index:
             // [群名 · 今日 N 件事](groups/g-<id>.html)
@@ -603,6 +635,38 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
     return node;
   }
 
+  // Lucide icons (ISC, https://lucide.dev) inlined as SVG: the icon carries
+  // the meaning so a text label is not needed. Only the three icons the
+  // metrics block uses are bundled here; add more only when a new metric
+  // needs one.
+  var LUCIDE_ICONS = {
+    star: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" />',
+    "message-square": '<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />'
+  };
+
+  function lucideIcon(name) {
+    var holder = document.createElement("span");
+    holder.innerHTML = '<svg class="metric-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + LUCIDE_ICONS[name] + "</svg>";
+    return holder.firstChild;
+  }
+
+  // Meta/index sections never supply summary headlines: the first two used
+  // to leak "今日无单一主线" and the ~400-char 公开摘要 paragraph into a
+  // single dense "本期精选" line.
+  var META_SUMMARY_SECTIONS = ["今日主线", "公开摘要", "按群日报", "热榜信号", "待办", "日程"];
+
+  function pickSummaryTitles(doc) {
+    var out = [];
+    doc.sections.forEach(function (s) {
+      if (META_SUMMARY_SECTIONS.indexOf(s.title) >= 0) return;
+      s.items.forEach(function (it) {
+        if (out.length < 3 && it.title) out.push(it.title);
+      });
+    });
+    return out;
+  }
+
   function renderHeader(doc, options) {
     var mode = (options && options.mode) || "personal";
     var header = el("header", "brief-header");
@@ -637,14 +701,23 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
     }
     header.appendChild(top);
 
-    var summaryText = mode === "share"
-      ? (doc.shareSummary || ("本期精选：" + doc.sections.reduce(function (acc, s) {
-          s.items.slice(0, 2).forEach(function (it) { if (acc.length < 3) acc.push(it.title); });
-          return acc;
-        }, []).join("；") + "。"))
-      : doc.summaryLine;
-    if (summaryText) {
-      header.appendChild(el("p", "brief-summary-line", summaryText));
+    if (mode === "share") {
+      if (doc.shareSummary) {
+        header.appendChild(el("p", "brief-summary-line", doc.shareSummary));
+      } else {
+        // One headline per line, three lines max — never one dense paragraph.
+        var summaryTitles = pickSummaryTitles(doc);
+        if (summaryTitles.length) {
+          var sumList = el("ul", "brief-summary-list");
+          sumList.setAttribute("aria-label", "本期精选");
+          summaryTitles.forEach(function (t) {
+            sumList.appendChild(el("li", "brief-summary-item", t));
+          });
+          header.appendChild(sumList);
+        }
+      }
+    } else if (doc.summaryLine) {
+      header.appendChild(el("p", "brief-summary-line", doc.summaryLine));
     }
 
     var metrics = el("div", "brief-metrics");
@@ -660,28 +733,48 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
       metrics.appendChild(wrap);
     }
 
-    if (mode !== "share") {
+    if (mode === "share") {
+      // Two tiers, no tag cloud: one big primary number (精选 total, Lucide
+      // star icon) + one quiet secondary row (来源, Lucide icons). The old
+      // block duplicated every section count here (24 items); each section
+      // head already shows its own "N 条", so the duplicates only made a
+      // cloud and are dropped. Text labels are replaced by icons; the
+      // aria-label keeps the meaning for assistive tech.
+      metrics.classList.add("brief-metrics-share");
+      var totalPub = doc.sections.reduce(function (n, s) { return n + s.items.length; }, 0);
+      var primary = el("div", "metric-primary");
+      primary.appendChild(lucideIcon("star"));
+      primary.appendChild(el("span", "metric-primary-val ux-tabular", String(totalPub)));
+      primary.setAttribute("aria-label", "精选 " + totalPub + " 条");
+      metrics.appendChild(primary);
+      if (doc.activeGroups || doc.rawMessages) {
+        var scan = el("div", "metric-secondary");
+        scan.appendChild(lucideIcon("users"));
+        scan.appendChild(el("span", "metric-val ux-tabular", String(doc.activeGroups)));
+        scan.appendChild(lucideIcon("message-square"));
+        scan.appendChild(el("span", "metric-val ux-tabular", String(doc.rawMessages)));
+        scan.setAttribute("aria-label", "来源 " + doc.activeGroups + " 群 " + doc.rawMessages + " 条");
+        metrics.appendChild(scan);
+      }
+    } else {
       addMetric("待办", doc.todos.length, "metric-todo");
       addMetric("日程", doc.schedules.length);
-    } else {
-      var totalPub = doc.sections.reduce(function (n, s) { return n + s.items.length; }, 0);
-      addMetric("精选", totalPub);
-    }
-    doc.sections.forEach(function (sec) {
-      addMetric(sec.title, sec.items.length);
-    });
-    if (doc.activeGroups || doc.rawMessages) {
-      var scanWrap = el("span", "metric-item");
-      scanWrap.appendChild(document.createTextNode((mode === "share" ? "来源 " : "扫描 ")));
-      var gVal = el("span", "metric-val ux-tabular", String(doc.activeGroups));
-      gVal.setAttribute("data-tabular", "true");
-      scanWrap.appendChild(gVal);
-      scanWrap.appendChild(document.createTextNode(" 群 / "));
-      var mVal = el("span", "metric-val ux-tabular", String(doc.rawMessages));
-      mVal.setAttribute("data-tabular", "true");
-      scanWrap.appendChild(mVal);
-      scanWrap.appendChild(document.createTextNode(" 条"));
-      metrics.appendChild(scanWrap);
+      doc.sections.forEach(function (sec) {
+        addMetric(sec.title, sec.items.length);
+      });
+      if (doc.activeGroups || doc.rawMessages) {
+        var scanWrap = el("span", "metric-item");
+        scanWrap.appendChild(document.createTextNode((mode === "share" ? "来源 " : "扫描 ")));
+        var gVal = el("span", "metric-val ux-tabular", String(doc.activeGroups));
+        gVal.setAttribute("data-tabular", "true");
+        scanWrap.appendChild(gVal);
+        scanWrap.appendChild(document.createTextNode(" 群 / "));
+        var mVal = el("span", "metric-val ux-tabular", String(doc.rawMessages));
+        mVal.setAttribute("data-tabular", "true");
+        scanWrap.appendChild(mVal);
+        scanWrap.appendChild(document.createTextNode(" 条"));
+        metrics.appendChild(scanWrap);
+      }
     }
     header.appendChild(metrics);
 
