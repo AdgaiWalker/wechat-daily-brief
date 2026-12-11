@@ -42,6 +42,24 @@
     drawer.setAttribute("data-ux-single-stroke", "true");
     drawer.hidden = true;
 
+    // Tools row (Mode A): the three former toolbar buttons live here, one
+    // click from #primary-cta. Same ids, so brief-shot / brief-onboarding /
+    // brief-auth keep binding by id at load time.
+    var toolsRow = el("div", "controls-row");
+    var btnShot = el("button", "inline-btn ux-btn-squish", "截长图");
+    btnShot.type = "button";
+    btnShot.id = "btn-shot";
+    toolsRow.appendChild(btnShot);
+    var btnOnboard = el("button", "inline-btn ux-btn-squish", "搭你自己的日报");
+    btnOnboard.type = "button";
+    btnOnboard.id = "btn-onboard";
+    toolsRow.appendChild(btnOnboard);
+    var btnAuth = el("button", "inline-btn ux-btn-squish", "内部登录");
+    btnAuth.type = "button";
+    btnAuth.id = "btn-auth";
+    toolsRow.appendChild(btnAuth);
+    drawer.appendChild(toolsRow);
+
     var row1 = el("div", "controls-row");
     var filterInput = el("input", "text-input");
     filterInput.type = "search";

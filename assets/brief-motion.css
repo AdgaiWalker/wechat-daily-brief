@@ -8,7 +8,7 @@
   --ux-ease-out: cubic-bezier(0.165, 0.84, 0.44, 1);
   --ux-ease-spring: linear(0, .2459, .6526, .9468, 1.0764, 1.0915, 1.0585, 1.0219, .9993, .9914, .9921, .9957, .9988, 1.0004, 1);
   --ux-ring-hairline: 1px;
-  --ux-radius-inner: 6px;
+  --ux-radius-inner: 8px;
   --ux-radius-gap: 4px;
   --ux-radius-outer: calc(var(--ux-radius-inner) + var(--ux-radius-gap));
   --brief-bg: #fcfcfb;
@@ -21,7 +21,7 @@
   --brief-urgent: #b91c1c;
   --brief-urgent-soft: rgba(185, 28, 28, 0.08);
   --brief-done: #15803d;
-  --ux-border-subtle: rgba(15, 23, 42, 0.11);
+  --ux-border-subtle: rgba(15, 23, 42, 0.10);
   --ux-border-strong: rgba(15, 23, 42, 0.22);
 }
 
@@ -44,7 +44,7 @@
     --brief-urgent: #f87171;
     --brief-urgent-soft: rgba(248, 113, 113, 0.14);
     --brief-done: #4ade80;
-    --ux-border-subtle: rgba(255, 255, 255, 0.11);
+    --ux-border-subtle: rgba(255, 255, 255, 0.10);
     --ux-border-strong: rgba(255, 255, 255, 0.22);
   }
 }
@@ -150,6 +150,7 @@ html, body {
 .item-trigger:hover .item-title-text { color: var(--brief-accent); }
 .item-title-line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .item-title-text { font-weight: 600; font-size: 15px; color: var(--brief-ink); overflow-wrap: anywhere; transition: color var(--ux-dur-snap) var(--ux-ease-out); }
+a.item-title-text { display: inline-flex; align-items: center; min-height: 36px; text-decoration: underline; text-underline-offset: 2px; }
 .item-priority { font-size: 11px; font-weight: 600; color: var(--brief-urgent); background: var(--brief-urgent-soft); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
 .item-takeaway { font-size: 14px; color: var(--brief-ink-secondary); overflow-wrap: anywhere; }
 .item-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--brief-ink-muted); }
@@ -186,3 +187,21 @@ html, body {
   :root { --ux-dur-fast: 0ms; --ux-dur-snap: 0ms; --ux-dur-base: 0ms; --ux-dur-slow: 0ms; }
   .ux-btn-squish, .ux-btn-squish:active, :active > .ux-btn-squish { transition: none; transform: none; }
 }
+
+/* Single-entry tools hub (Mode A): resting page shows only #primary-cta;
+   the three tools live in the hidden drawer, one click away. */
+.brief-tools { width: 100%; max-width: 780px; margin: 0 auto; padding: 16px 20px 0; }
+.tools-drawer { margin-top: 12px; padding: 12px; background: var(--brief-surface-subtle); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tools-drawer[hidden] { display: none; }
+.onboard-panel { width: 100%; max-width: 780px; margin: 12px auto 0; padding: 0 20px; }
+/* De-shelled onboarding card (TB-01): pure canvas + whitespace, no border or tinted background. */
+.onboard-card { border: none; background: transparent; padding: 16px 0; box-shadow: none; }
+.onboard-panel a { display: inline-flex; align-items: center; min-height: 36px; }
+.onboard-card h3 { margin: 6px 0 10px; font-size: 17px; line-height: 1.4; }
+.onboard-opt { display: block; width: 100%; text-align: left; margin-top: 8px; }
+.onboard-panel .item-list { list-style: none; margin: 10px 0 0; padding: 0; }
+.onboard-panel .item-row { padding: 10px 0; border-bottom: var(--ux-ring-hairline) solid var(--ux-border-subtle); }
+.onboard-panel .item-head { display: flex; gap: 8px; align-items: baseline; }
+.onboard-panel .item-index { font-size: 11px; font-weight: 600; color: var(--brief-ink-muted); }
+.onboard-panel .item-title-text { font-weight: 600; }
+.onboard-panel .item-meta { margin-top: 4px; font-size: 12px; color: var(--brief-ink-secondary); }

@@ -8,6 +8,7 @@
 | :--- | :--- | :--- | :--- | :--- |
 | 浏览与勾选今日行动 | 打开页面直接点击待办复选按钮或点击任意条目标题 | 静息态零教程、零筛选栏常驻；本地 `0 Token` 读取 `localStorage` 恢复勾选态，仅在点击条目时原地展开原话出处与链接 | 勾选态按日期与条目 ID 持久化，刷新页面绝不丢失；再次点击即收起详情 | 纯本地读/写 `localStorage`（L0） · `ui.todo_toggle` / `ui.item_expand` |
 | 按需筛选、手记待办与 AI 追问 | 点击右上唯一主入口 `#primary-cta`（筛选与工具） | 仅在点击后按需显现 `#brief-controls-drawer`；点击“AI 追问提示词”时 `0 Token` 本地注入当前未勾选待办与筛选词，并自动附带禁明文负向护栏 | `#brief-filter-input` 与 `#brief-note-input` 启用 `data-user-dirty` 硬锁防止后台刷新覆写，内置 WebKit `500ms` IME 回车守卫 | 复制给外部 AI 前显式展示脱敏预览与负向护栏（L2） · `ui.primary_action` |
+| 对外页单入口工具 | 点击首屏唯一主入口 `#primary-cta`（筛选与工具） | 仅在点击后按需显现 `#brief-tools-drawer`，内含截长图 / 搭你自己的日报 / 内部登录；静息态三按钮全部收起 | 点入口即展开，再点即收起；截长图与入职一点即达，不藏深 | 点开即授权当次只读/下载（L1） · `ui.primary_action` |
 | 确定性降级与交互日志审计 | 在工具抽屉内点击“纯文本视图”或“导出交互日志” | 本地 `0 Token` 展开纯文本归档稿，或导出封顶 200 条的脱敏 `episodes.jsonl` 供 `ux_e2e.py log` 对账 | 零外部网络依赖，随时关闭抽屉回到主阅读画布 | 导出文件仅写用户本地下载目录，不含任何私聊明文凭据（L1/L4） · `ui.export_log` |
 
 ## 2. Harness 内外动作与 L0–L4 授权边界全量盘点
@@ -59,6 +60,7 @@ flowchart TD
 | `TB-04` | 快速记待办表单漏写 `novalidate` | 浏览器原生气泡截胡提交事件，破坏自定义就地纠错 | `form_novalidate:#brief-note-form` |
 | `TB-05` | AI 追问提示词缺失禁明文凭据负向护栏或混入敏感凭据 | 无负向边界会诱导在外部对话窗口粘贴敏感信息 | `prompt_guard:#ai-prompt-text` |
 | `TB-06` | 后台刷新信号强行覆写用户正在输入的筛选词或临时待办 | 用户手改输入被静默冲掉，剥夺直接操控权 | `dirty_input_pinned:#brief-filter-input,#brief-note-input` |
+| `TB-07` | 首屏常驻多入口工具栏（截长图 / 入职 / 登录三按钮并排常驻） | 静息态出现三个并列入口，3 秒盲看无法锁定唯一核心行为 | `rest_hidden:.brief-toolbar` |
 
 ## 5. 体验假设与数据翻案阈值（Hypotheses & Thresholds）
 
@@ -71,3 +73,4 @@ flowchart TD
 | `HYP-03` | 空提交快速待办时就地聚焦提示而不弹窗 | 触发后纯交互放弃率 `ui_abandon_rate` | `< 0.40` 或触发 `< 4` | `ui_abandon_rate >= 0.40 (min_triggers=4)` |
 | `HYP-04` | 复制 AI 追问提示词后无需二次编辑即可衔接对话 | AI 代办后纯交互放弃率 `ai_abandon_rate` | `< 0.50` 或复制 `< 4` | `ai_abandon_rate >= 0.50 (min_ai_copied=4)` |
 | `HYP-05` | 取消卡片壳与排行榜后所有点击均命中有效交互控件 | 无效死点次数 `dead_click_count` | `< 2` 或样本 `< 5` | `dead_click_count >= 2 (min_episodes=5)` |
+| `HYP-06` | 对外页单入口工具抽屉（假设读者一点核心入口即找到截长图/入职/登录） | 核心入口点开工具抽屉率 `tools_hub_open_rate` | `< 0.50` 或样本 `< 5` | `tools_hub_open_rate >= 0.50 (min_episodes=5)` |

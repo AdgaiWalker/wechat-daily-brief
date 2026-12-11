@@ -25,6 +25,11 @@ COMPONENT_FILES = (
     "brief-section.js",
     "brief-controls.js",
     "brief-app.js",
+    "brief-tools-hub.js",
+    "vendor/html2canvas.min.js",
+    "brief-shot.js",
+    "brief-auth.js",
+    "brief-onboarding.js",
 )
 DEFAULT_OUTPUT_DIR = Path("~/Documents/wechat-daily-brief").expanduser()
 DEFAULT_CONFIG_PATH = Path("~/.config/wechat-daily-brief.json").expanduser()
@@ -207,6 +212,25 @@ def _load_component_bundle() -> str:
     return "\n".join(blocks)
 
 
+# Share-mode single-entry tools hub (Mode A): the resting page shows only
+# #primary-cta; the three tools (screenshot / onboarding / internal login)
+# live inside the hidden drawer, one click away. Personal mode renders an
+# empty hub: its #primary-cta comes from the header and the same three tools
+# sit inside the controls drawer (brief-controls.js), so the id stays unique.
+SHARE_TOOLS_HUB = (
+    '<div class="brief-tools" id="brief-tools">\n'
+    '  <button id="primary-cta" class="primary-cta ux-btn-squish" type="button"'
+    ' aria-expanded="false" aria-controls="brief-tools-drawer">筛选与工具</button>\n'
+    '  <div id="brief-tools-drawer" class="tools-drawer" data-ux-single-stroke="true" hidden>\n'
+    '    <button id="btn-shot" class="inline-btn ux-btn-squish" type="button">截长图</button>\n'
+    '    <button id="btn-onboard" class="inline-btn ux-btn-squish" type="button">搭你自己的日报</button>\n'
+    '    <button id="btn-auth" class="inline-btn ux-btn-squish" type="button">内部登录</button>\n'
+    '    <span id="toolbar-status" class="drawer-status" role="status" aria-live="polite" hidden></span>\n'
+    '  </div>\n'
+    '</div>'
+)
+
+
 def render_from_markdown(
     md_text: str,
     *,
@@ -227,15 +251,22 @@ def render_from_markdown(
     share_override = (
         "\n:root { color-scheme: light; }\n"
         ".brief-stage { max-width: 460px; padding: 28px 22px 32px; }\n"
+        ".brief-tools { max-width: 460px; }\n"
+        ".onboard-panel { max-width: 460px; }\n"
         ".brief-title { font-size: 24px; }\n"
         ".item-trigger { cursor: default; padding: 4px 2px; }\n"
         ".item-trigger:hover .item-title-text { color: var(--brief-ink); }\n"
     ) if is_share else ""
 
+    date_m = re.search(r"(\d{4}-\d{2}-\d{2})", clean_md)
+    date_str = date_m.group(1) if date_m else ""
+
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
     return (
         template.replace("__BRIEF_MODE__", "share" if is_share else "personal")
+        .replace("__BRIEF_DATE__", date_str)
         .replace("__PAGE_TITLE__", esc(page_title))
+        .replace("__TOOLS_HUB__", SHARE_TOOLS_HUB if is_share else "")
         .replace("__STYLE_BLOCK__", f"<style>\n{css}{share_override}\n</style>")
         .replace("__NOSCRIPT_MD__", html.escape(clean_md, quote=False))
         .replace("__EMBEDDED_MD__", _escape_script_md(clean_md))
