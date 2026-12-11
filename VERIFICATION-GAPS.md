@@ -16,7 +16,6 @@
 | G6 | 陌生人测试 0 人跑过 | 可复刻标准第 1 条（3 人 2 小时）还是 0 | 先跑访谈（P0-VALIDATION-KIT），再跑陌生人测试 | ⏳ 未验证 |
 | G7 | Beta 用户 0 人，留存 0 | 可复刻标准第 2、3 条无数据 | 访谈 → 陌生人测试通过后，礼宾式跑 3–5 人两周 | ⏳ 未验证 |
 | G8 | 抽查 20 条 0 死链未执行 | 可审计标准第 5 条无证据 | 在陌生人测试 D2（5 条抽查）通过后，对 Thompson 自己的日报另做一次 20 条抽查 | ✅ 已验证（见 V10） |
-| G12 | 测试套件曾无限挂起；另有 1 项断言过期 | README 让陌生人跑 `python3 -m unittest discover -s tests -v`，但套件在第 2 个测试上无限挂起；修完挂起后仍有 1 项失败 | 挂起已修（见 V11）；剩余 1 项失败（`innerHTML` 断言）不要擅自改安全断言，等纠偏轮定夺 | ⏳ 部分解决 |
 | G9 | 苏格拉底入职（5–8 道题）未经验收 | 入职题量、题面是否真是“案例选择”、答完是否有画像、首份日报能否当天出，均未核对 | 按 brief-features 验收方案逐项核对一次 | ⏳ 未验证 |
 | G10 | 内外视图分界未实测 | “他打开是完整版、别人是分享版，登录一次记住”已上线，但分界是否学得对（点击／收藏行为）未验证 | 实测：未登录打开＝分享版；登录后＝完整版；连续 7 天行为日志有记录 | ⏳ 未验证 |
 | G11 | 按群日报隐私边界未全量核对 | 公开站上曾有焦外述影社团技术交流群的群页（已按 2026-12-11 规则下掉）；其余 9 个群页是否都符合“信号群可对外、学校群永不对外”需逐页核对 | 逐页核对 `site/groups/` 9 个群页＋slugs.json，对照 5 个学校群黑名单 | ⏳ 未验证 |
@@ -36,8 +35,9 @@
 | V9 | 仓库公开前已检查无隐私内容 | 仅脱敏分享 HTML、脚本与文档进公开仓库；内部版只存本地、不进 GitHub | 2026-12-11 |
 | V10 | 抽查 20 条日报外链 0 死链 | 2026-12-11 日报（`site/index.html`，main 分支 HEAD）内嵌 Markdown 的前 20 条去重外链，curl 跟随跳转实测全部 HTTP 200（TechCrunch、DeepMind、OpenAI、Google 博客、X 帖子等）；只验证了“链接能打开”，未逐条核对标题与原文是否一致 | 2026-12-11 |
 | V11 | 测试套件挂起已修，80 秒跑完 | `RAW_SECRET_RE` 的 URL 分支无界回溯，在 280KB 分享 HTML 上单次搜索约 15 秒，套件无限挂起；把 scheme 限为 `{0,15}` 后单次搜索 0.04 秒且仍能检出 `https://user:secret123@example.com/x` 这类嵌凭证 URL；组件数断言 6→11（与 `web/components/*.js`＋vendor 实际一致）。修后套件 12 项跑完 80 秒，11 通过、1 失败 | 2026-12-11 |
+| V12 | 测试套件 12/12 通过，innerHTML 断言已收窄为第一方 | 纠偏轮独立重跑 `python3 -m unittest discover -s tests -v`：12 项全部通过（87 秒）；`brief-header.js` 改用 DOMParser 解析静态 Lucide SVG，第一方组件 0 处 `innerHTML`；vendor 唯一 1 处为 html2canvas `SUPPORT_WORD_BREAKING` 静态探测（断言按名排除 vendor，安全边界见测试注释）；组件数断言 11→12（`98ea85a` 时 `COMPONENT_FILES` 已是 12 项，`brief-sheet.js` 系 `b86d7f0` 新增）；正则独立重测：366,444 字节真实渲染页上新正则中位 0.076 秒、旧无界正则中位 14.95 秒（约 197 倍），仍能检出 `https://user:secret123@example.com/x` 这类嵌凭证 URL，干净文本无误报 | 2026-12-11 |
 
-> 注意：V11 修完仍有 1 项失败（`test_xss_script_breakout_and_safe_url` 的“零 innerHTML”断言）：`web/components/brief-header.js:25` 用 `innerHTML` 插静态 Lucide 图标 SVG（无用户数据），且第三方 `vendor/html2canvas.min.js` 内含 `innerHTML`——断言是组件只有 6 个时写的 blanket 禁令，现已过期。这是安全断言，**不要擅自放宽**，等纠偏轮决定是改断言还是改组件实现。
+> 注意：V11 修完曾剩 1 项失败（`test_xss_script_breakout_and_safe_url` 的“零 innerHTML”断言），纠偏轮已定夺并修完，见 V12：组件实现改用 DOMParser（静态 Lucide SVG，无用户数据），断言收窄为第一方、按名排除 vendor（其唯一 1 处 `innerHTML` 为静态能力探测，非注入口）。套件现 12/12 通过。
 
 > 注意：产品方案原文里的“小红书／抖音／公众号三路还没通”已经过时，以上 V1–V3 为准。模板里不再写“三路还没通”。但 V1–V3 是在 Thompson 的账号、Muse 的电脑上验证的——**陌生人用自己的账号跑通，仍需陌生人测试验证（G1/G6）**，不能直接把 V1–V3 当成“陌生人也一定能跑通”。
 
