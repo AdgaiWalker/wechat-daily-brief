@@ -242,12 +242,29 @@
           doc.schedules.push(currentItem);
         } else {
           var kSources = [];
-          var boldMatch = body.match(/^\*\*(.+?)\*\*(?:（([^）]+)）)?\s*(.*)$/);
+          var boldMatch = body.match(/^\*\*(.+?)\*\*(.*)$/);
           var kTitle, kTakeaway = "", kLinks = [];
           if (boldMatch) {
             kTitle = stripEmoji(boldMatch[1]);
-            if (boldMatch[2]) kSources = boldMatch[2].split(/\s*\/\s*/).map(stripEmoji).filter(Boolean);
-            if (boldMatch[3]) kTakeaway = stripEmoji(boldMatch[3]);
+            var rest = (boldMatch[2] || "").trim();
+            if (rest.charAt(0) === "（") {
+              // Source block runs from the first "（" to the LAST "）":
+              // sources may contain nested full-width parens, e.g.
+              // "TechCrunch：AI（RSS） · 已核验原文 · 重要度 4 · 12-10".
+              // The old (?:（([^）]+)）) regex stopped at the inner "）"
+              // and leaked the tail ("· 重要度 4 · 12-10）") into the
+              // takeaway, leaving an unmatched "）" on the rendered page.
+              var lastClose = rest.lastIndexOf("）");
+              if (lastClose > 0) {
+                kSources = rest.slice(1, lastClose).split(/\s*\/\s*/).map(stripEmoji).filter(Boolean);
+                var tail = rest.slice(lastClose + 1).trim();
+                if (tail) kTakeaway = stripEmoji(tail);
+              } else {
+                kTakeaway = stripEmoji(rest);
+              }
+            } else if (rest) {
+              kTakeaway = stripEmoji(rest);
+            }
           } else {
             // Whole-line Markdown link, e.g. the per-group index:
             // [群名 · 今日 N 件事](groups/g-<id>.html)

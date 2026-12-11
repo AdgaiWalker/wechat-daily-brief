@@ -10,6 +10,38 @@
     return node;
   }
 
+  // Lucide icons (ISC, https://lucide.dev) inlined as SVG: the icon carries
+  // the meaning so a text label is not needed. Only the three icons the
+  // metrics block uses are bundled here; add more only when a new metric
+  // needs one.
+  var LUCIDE_ICONS = {
+    star: '<path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" />',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" />',
+    "message-square": '<path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />'
+  };
+
+  function lucideIcon(name) {
+    var holder = document.createElement("span");
+    holder.innerHTML = '<svg class="metric-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + LUCIDE_ICONS[name] + "</svg>";
+    return holder.firstChild;
+  }
+
+  // Meta/index sections never supply summary headlines: the first two used
+  // to leak "今日无单一主线" and the ~400-char 公开摘要 paragraph into a
+  // single dense "本期精选" line.
+  var META_SUMMARY_SECTIONS = ["今日主线", "公开摘要", "按群日报", "热榜信号", "待办", "日程"];
+
+  function pickSummaryTitles(doc) {
+    var out = [];
+    doc.sections.forEach(function (s) {
+      if (META_SUMMARY_SECTIONS.indexOf(s.title) >= 0) return;
+      s.items.forEach(function (it) {
+        if (out.length < 3 && it.title) out.push(it.title);
+      });
+    });
+    return out;
+  }
+
   function renderHeader(doc, options) {
     var mode = (options && options.mode) || "personal";
     var header = el("header", "brief-header");
@@ -44,14 +76,23 @@
     }
     header.appendChild(top);
 
-    var summaryText = mode === "share"
-      ? (doc.shareSummary || ("本期精选：" + doc.sections.reduce(function (acc, s) {
-          s.items.slice(0, 2).forEach(function (it) { if (acc.length < 3) acc.push(it.title); });
-          return acc;
-        }, []).join("；") + "。"))
-      : doc.summaryLine;
-    if (summaryText) {
-      header.appendChild(el("p", "brief-summary-line", summaryText));
+    if (mode === "share") {
+      if (doc.shareSummary) {
+        header.appendChild(el("p", "brief-summary-line", doc.shareSummary));
+      } else {
+        // One headline per line, three lines max — never one dense paragraph.
+        var summaryTitles = pickSummaryTitles(doc);
+        if (summaryTitles.length) {
+          var sumList = el("ul", "brief-summary-list");
+          sumList.setAttribute("aria-label", "本期精选");
+          summaryTitles.forEach(function (t) {
+            sumList.appendChild(el("li", "brief-summary-item", t));
+          });
+          header.appendChild(sumList);
+        }
+      }
+    } else if (doc.summaryLine) {
+      header.appendChild(el("p", "brief-summary-line", doc.summaryLine));
     }
 
     var metrics = el("div", "brief-metrics");
@@ -67,28 +108,48 @@
       metrics.appendChild(wrap);
     }
 
-    if (mode !== "share") {
+    if (mode === "share") {
+      // Two tiers, no tag cloud: one big primary number (精选 total, Lucide
+      // star icon) + one quiet secondary row (来源, Lucide icons). The old
+      // block duplicated every section count here (24 items); each section
+      // head already shows its own "N 条", so the duplicates only made a
+      // cloud and are dropped. Text labels are replaced by icons; the
+      // aria-label keeps the meaning for assistive tech.
+      metrics.classList.add("brief-metrics-share");
+      var totalPub = doc.sections.reduce(function (n, s) { return n + s.items.length; }, 0);
+      var primary = el("div", "metric-primary");
+      primary.appendChild(lucideIcon("star"));
+      primary.appendChild(el("span", "metric-primary-val ux-tabular", String(totalPub)));
+      primary.setAttribute("aria-label", "精选 " + totalPub + " 条");
+      metrics.appendChild(primary);
+      if (doc.activeGroups || doc.rawMessages) {
+        var scan = el("div", "metric-secondary");
+        scan.appendChild(lucideIcon("users"));
+        scan.appendChild(el("span", "metric-val ux-tabular", String(doc.activeGroups)));
+        scan.appendChild(lucideIcon("message-square"));
+        scan.appendChild(el("span", "metric-val ux-tabular", String(doc.rawMessages)));
+        scan.setAttribute("aria-label", "来源 " + doc.activeGroups + " 群 " + doc.rawMessages + " 条");
+        metrics.appendChild(scan);
+      }
+    } else {
       addMetric("待办", doc.todos.length, "metric-todo");
       addMetric("日程", doc.schedules.length);
-    } else {
-      var totalPub = doc.sections.reduce(function (n, s) { return n + s.items.length; }, 0);
-      addMetric("精选", totalPub);
-    }
-    doc.sections.forEach(function (sec) {
-      addMetric(sec.title, sec.items.length);
-    });
-    if (doc.activeGroups || doc.rawMessages) {
-      var scanWrap = el("span", "metric-item");
-      scanWrap.appendChild(document.createTextNode((mode === "share" ? "来源 " : "扫描 ")));
-      var gVal = el("span", "metric-val ux-tabular", String(doc.activeGroups));
-      gVal.setAttribute("data-tabular", "true");
-      scanWrap.appendChild(gVal);
-      scanWrap.appendChild(document.createTextNode(" 群 / "));
-      var mVal = el("span", "metric-val ux-tabular", String(doc.rawMessages));
-      mVal.setAttribute("data-tabular", "true");
-      scanWrap.appendChild(mVal);
-      scanWrap.appendChild(document.createTextNode(" 条"));
-      metrics.appendChild(scanWrap);
+      doc.sections.forEach(function (sec) {
+        addMetric(sec.title, sec.items.length);
+      });
+      if (doc.activeGroups || doc.rawMessages) {
+        var scanWrap = el("span", "metric-item");
+        scanWrap.appendChild(document.createTextNode((mode === "share" ? "来源 " : "扫描 ")));
+        var gVal = el("span", "metric-val ux-tabular", String(doc.activeGroups));
+        gVal.setAttribute("data-tabular", "true");
+        scanWrap.appendChild(gVal);
+        scanWrap.appendChild(document.createTextNode(" 群 / "));
+        var mVal = el("span", "metric-val ux-tabular", String(doc.rawMessages));
+        mVal.setAttribute("data-tabular", "true");
+        scanWrap.appendChild(mVal);
+        scanWrap.appendChild(document.createTextNode(" 条"));
+        metrics.appendChild(scanWrap);
+      }
     }
     header.appendChild(metrics);
 

@@ -250,9 +250,12 @@ def render_from_markdown(
     css = css_text if css_text is not None else CSS_PATH.read_text(encoding="utf-8")
     share_override = (
         "\n:root { color-scheme: light; }\n"
-        ".brief-stage { max-width: 460px; padding: 28px 22px 32px; }\n"
-        ".brief-tools { max-width: 460px; }\n"
-        ".onboard-panel { max-width: 460px; }\n"
+        ".brief-stage { padding: 28px 22px 32px; }\n"
+        # Desktop: content column 60-70% of the viewport (15-20% margin each
+        # side); below 1024px the base fluid layout applies (no squeeze).
+        "@media (min-width: 1024px) {\n"
+        "  .brief-stage, .brief-tools, .onboard-panel { width: 68%; max-width: 1200px; }\n"
+        "}\n"
         ".brief-title { font-size: 24px; }\n"
         ".item-trigger { cursor: default; padding: 4px 2px; }\n"
         ".item-trigger:hover .item-title-text { color: var(--brief-ink); }\n"
@@ -293,10 +296,15 @@ def build_share_html(data: dict[str, Any]) -> str:
     ins, hot, tech = data.get("insights") or [], data.get("hotspots") or [], data.get("tech") or []
     explicit = redact_sensitive(data.get("share_summary") or "")
     if explicit:
-        summary = html.escape(explicit, quote=True)
+        summary_block = f'<p class="su">{html.escape(explicit, quote=True)}</p>'
     else:
         titles = [redact_sensitive(it.get("title") or "") for sec in (ins, hot, tech) for it in sec[:2] if it.get("title")]
-        summary = html.escape(("本期精选：" + "；".join(titles[:3]) + "。") if titles else "跨群精选干货、热点与技术观察。", quote=True)
+        if titles:
+            # One headline per line — never one dense "；"-joined paragraph.
+            items = "".join(f"<li>{html.escape(t, quote=True)}</li>" for t in titles[:3])
+            summary_block = f'<ul class="su">{items}</ul>'
+        else:
+            summary_block = '<p class="su">跨群精选干货、热点与技术观察。</p>'
 
     stats = data.get("stats") or {}
     raw_msgs, active_groups = int(stats.get("raw_messages") or 0), int(stats.get("active_groups") or 0)
@@ -334,6 +342,7 @@ def build_share_html(data: dict[str, Any]) -> str:
         f'.kk{{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.04em;color:#6b7280;font-variant-numeric:tabular-nums}}'
         f'h1{{margin:6px 0 8px;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:#111317;font-variant-numeric:tabular-nums}}'
         f'.su{{margin:0 0 14px;font-size:13px;line-height:1.65;color:#4b5563}}'
+        f'ul.su{{list-style:none;padding:0}}ul.su li{{margin-bottom:4px}}'
         f'.mt{{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#6b7280;font-variant-numeric:tabular-nums}}'
         f'.mt strong{{color:#111317;font-weight:600}}.ss{{margin-top:24px}}'
         f'.sd{{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:6px;border-bottom:1px solid rgba(15,23,42,.22)}}'
@@ -346,7 +355,7 @@ def build_share_html(data: dict[str, Any]) -> str:
         f'.ft{{margin-top:24px;padding-top:12px;border-top:.5px solid rgba(15,23,42,.12);display:flex;justify-content:space-between;font-size:11px;color:#7a8190;font-variant-numeric:tabular-nums}}'
         f'</style></head><body><main class="sc"><header class="hr">'
         f'<div class="kk"><span>AI 资讯每日蒸馏</span><span>{ws} - {we}</span></div>'
-        f'<h1>{date_str}</h1><p class="su">{summary}</p>'
+        f'<h1>{date_str}</h1>{summary_block}'
         f'<div class="mt"><span>精选 <strong>{len(ins)+len(hot)+len(tech)}</strong> 条</span>'
         f'<span>干货 <strong>{len(ins)}</strong></span><span>热点 <strong>{len(hot)}</strong></span>'
         f'<span>技术 <strong>{len(tech)}</strong></span>'

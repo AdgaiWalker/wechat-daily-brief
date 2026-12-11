@@ -73,6 +73,10 @@ html, body {
 .brief-title { margin: 4px 0 0; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; overflow-wrap: anywhere; }
 .brief-summary-line { margin: 0; color: var(--brief-ink-secondary); font-size: 14px; overflow-wrap: anywhere; }
 
+/* Share summary as one headline per line (never one dense paragraph). */
+.brief-summary-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; color: var(--brief-ink-secondary); font-size: 14px; }
+.brief-summary-item { overflow-wrap: anywhere; line-height: 1.6; }
+
 .primary-cta {
   display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 104px; padding: 0 14px;
   border: var(--ux-ring-hairline) solid var(--ux-border-strong); border-radius: var(--ux-radius-inner);
@@ -84,6 +88,16 @@ html, body {
 .brief-metrics { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 2px; font-size: 13px; color: var(--brief-ink-secondary); }
 .metric-item { display: inline-flex; align-items: baseline; gap: 5px; }
 .metric-val { font-weight: 600; color: var(--brief-ink); }
+
+/* Share metrics: two tiers, no tag cloud. Primary number is big; the
+   secondary row is quiet. Lucide icons replace text labels. */
+.brief-metrics-share { flex-direction: column; align-items: flex-start; gap: 6px; }
+.metric-primary { display: inline-flex; align-items: center; gap: 8px; color: var(--brief-ink); }
+.metric-primary-val { font-size: 28px; font-weight: 700; line-height: 1.1; }
+.metric-secondary { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--brief-ink-muted); }
+.metric-secondary .metric-val { color: var(--brief-ink-secondary); }
+.metric-icon { width: 16px; height: 16px; flex: 0 0 auto; }
+.metric-primary .metric-icon { width: 20px; height: 20px; }
 
 .controls-drawer { margin-top: 16px; padding: 14px; background: var(--brief-surface-subtle); display: flex; flex-direction: column; gap: 12px; }
 .controls-drawer[hidden], .ai-drawer[hidden], .fallback-panel[hidden], .item-evidence[hidden], .item-row[hidden] { display: none; }
