@@ -157,6 +157,7 @@ html, body {
 .item-trigger:hover .item-title-text { color: var(--brief-accent); }
 .item-title-line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .item-title-text { font-weight: 600; font-size: 15px; color: var(--brief-ink); overflow-wrap: anywhere; transition: color var(--ux-dur-snap) var(--ux-ease-out); }
+a.item-title-text { text-decoration: underline; text-underline-offset: 2px; }
 .item-priority { font-size: 11px; font-weight: 600; color: var(--brief-urgent); background: var(--brief-urgent-soft); padding: 1px 6px; border-radius: 4px; white-space: nowrap; }
 .item-takeaway { font-size: 14px; color: var(--brief-ink-secondary); overflow-wrap: anywhere; }
 .item-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--brief-ink-muted); }
@@ -791,6 +792,18 @@ html, body {
     return cleaned;
   }
 
+  // Same-site relative links, e.g. the per-group daily pages (groups/g-<id>.html).
+  // safeUrl deliberately stays http(s)-only; this is the narrow allowance for
+  // index links that point at pages on this same site.
+  function safeSiteUrl(url) {
+    var raw = String(url == null ? "" : url).replace(/^ +| +$/g, "");
+    if (!raw || CTRL_RE.test(raw)) return "";
+    var cleaned = stripEmoji(raw);
+    if (/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(cleaned)) return cleaned;
+    if (/^groups\/g-[a-z0-9]+\.html$/.test(cleaned)) return cleaned;
+    return "";
+  }
+
   function cleanId(raw, fallback) {
     var s = stripEmoji(raw).replace(/[^a-zA-Z0-9_-]/g, "-").replace(/^-+|-+$/g, "");
     return s || fallback;
@@ -986,13 +999,22 @@ html, body {
         } else {
           var kSources = [];
           var boldMatch = body.match(/^\*\*(.+?)\*\*(?:（([^）]+)）)?\s*(.*)$/);
-          var kTitle, kTakeaway = "";
+          var kTitle, kTakeaway = "", kLinks = [];
           if (boldMatch) {
             kTitle = stripEmoji(boldMatch[1]);
             if (boldMatch[2]) kSources = boldMatch[2].split(/\s*\/\s*/).map(stripEmoji).filter(Boolean);
             if (boldMatch[3]) kTakeaway = stripEmoji(boldMatch[3]);
           } else {
-            kTitle = stripEmoji(body);
+            // Whole-line Markdown link, e.g. the per-group index:
+            // [群名 · 今日 N 件事](groups/g-<id>.html)
+            var mdLink = body.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+            var siteUrl = mdLink ? safeSiteUrl(mdLink[2]) : "";
+            if (mdLink && siteUrl) {
+              kTitle = stripEmoji(mdLink[1]) || "打开链接";
+              kLinks = [{ label: kTitle, url: siteUrl }];
+            } else {
+              kTitle = stripEmoji(body);
+            }
           }
           currentItem = {
             id: currentSec.key + "-" + itemSeq,
@@ -1001,7 +1023,7 @@ html, body {
             sources: kSources,
             tags: [],
             evidence: "",
-            links: []
+            links: kLinks
           };
           currentSec.items.push(currentItem);
         }
@@ -1029,6 +1051,7 @@ html, body {
     stripEmoji: stripEmoji,
     redactSensitive: redactSensitive,
     safeUrl: safeUrl,
+    safeSiteUrl: safeSiteUrl,
     cleanId: cleanId,
     parse: parse
   };
@@ -1347,7 +1370,14 @@ html, body {
         box.appendChild(idxSpan);
 
         var body = el("div", "item-trigger");
-        body.appendChild(el("span", "item-title-text", titleText));
+        var siteLinks = (item.links || []).filter(function (lk) { return lk && P.safeSiteUrl(lk.url); });
+        if (siteLinks.length) {
+          var titleLink = el("a", "item-title-text", titleText);
+          titleLink.href = P.safeSiteUrl(siteLinks[0].url);
+          body.appendChild(titleLink);
+        } else {
+          body.appendChild(el("span", "item-title-text", titleText));
+        }
         if (takeawayText) body.appendChild(el("span", "item-takeaway", takeawayText));
         var metaText = [sourcesText, tagsText].filter(Boolean).join(" · ");
         if (metaText) {
