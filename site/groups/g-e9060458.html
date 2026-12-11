@@ -81,6 +81,9 @@ html, body {
 .brief-summary-line { margin: 0; color: var(--brief-ink-secondary); font-size: 14px; overflow-wrap: anywhere; }
 
 /* Share summary as one headline per line (never one dense paragraph). */
+/* Visible "本期精选" heading above the list: plain small text in the same
+   weight/spacing family as section titles — no card, no tint, no color. */
+.brief-summary-title { margin: 2px 0 0; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--brief-ink); }
 .brief-summary-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; color: var(--brief-ink-secondary); font-size: 14px; }
 .brief-summary-item { overflow-wrap: anywhere; line-height: 1.6; }
 
@@ -708,8 +711,12 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
         // One headline per line, three lines max — never one dense paragraph.
         var summaryTitles = pickSummaryTitles(doc);
         if (summaryTitles.length) {
+          var sumHead = el("h2", "brief-summary-title", "本期精选");
+          sumHead.id = "brief-summary-title";
+          header.appendChild(sumHead);
           var sumList = el("ul", "brief-summary-list");
           sumList.setAttribute("aria-label", "本期精选");
+          sumList.setAttribute("aria-labelledby", "brief-summary-title");
           summaryTitles.forEach(function (t) {
             sumList.appendChild(el("li", "brief-summary-item", t));
           });
