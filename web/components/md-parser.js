@@ -22,6 +22,32 @@
     return cleaned;
   }
 
+  // Same-site relative links, e.g. the per-group daily pages (groups/g-<id>.html).
+  // safeUrl deliberately stays http(s)-only; this is the narrow allowance for
+  // index links that point at pages on this same site.
+  function safeSiteUrl(url) {
+    var raw = String(url == null ? "" : url).replace(/^ +| +$/g, "");
+    if (!raw || CTRL_RE.test(raw)) return "";
+    var cleaned = stripEmoji(raw);
+    if (/^https?:\/\/[^\s/$.?#].[^\s]*$/i.test(cleaned)) return cleaned;
+    if (/^groups\/g-[a-z0-9]+\.html$/.test(cleaned)) return cleaned;
+    return "";
+  }
+
+  // Inline Markdown links inside a title/takeaway, e.g. "……——[头条](https://...)".
+  // Rendered titles must never show raw "[label](url)" syntax: keep the label
+  // as plain text and carry the URL as a real link (title anchor in share
+  // mode, evidence link otherwise).
+  function extractInlineLinks(text, links) {
+    var out = String(text == null ? "" : text);
+    out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, label, url) {
+      var u = safeUrl(url);
+      if (u) links.push({ label: stripEmoji(label) || "打开链接", url: u });
+      return stripEmoji(label);
+    });
+    return out;
+  }
+
   function cleanId(raw, fallback) {
     var s = stripEmoji(raw).replace(/[^a-zA-Z0-9_-]/g, "-").replace(/^-+|-+$/g, "");
     return s || fallback;
@@ -217,22 +243,31 @@
         } else {
           var kSources = [];
           var boldMatch = body.match(/^\*\*(.+?)\*\*(?:（([^）]+)）)?\s*(.*)$/);
-          var kTitle, kTakeaway = "";
+          var kTitle, kTakeaway = "", kLinks = [];
           if (boldMatch) {
             kTitle = stripEmoji(boldMatch[1]);
             if (boldMatch[2]) kSources = boldMatch[2].split(/\s*\/\s*/).map(stripEmoji).filter(Boolean);
             if (boldMatch[3]) kTakeaway = stripEmoji(boldMatch[3]);
           } else {
-            kTitle = stripEmoji(body);
+            // Whole-line Markdown link, e.g. the per-group index:
+            // [群名 · 今日 N 件事](groups/g-<id>.html)
+            var mdLink = body.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/);
+            var siteUrl = mdLink ? safeSiteUrl(mdLink[2]) : "";
+            if (mdLink && siteUrl) {
+              kTitle = stripEmoji(mdLink[1]) || "打开链接";
+              kLinks = [{ label: kTitle, url: siteUrl }];
+            } else {
+              kTitle = stripEmoji(body);
+            }
           }
           currentItem = {
             id: currentSec.key + "-" + itemSeq,
-            title: kTitle,
-            takeaway: kTakeaway,
+            title: extractInlineLinks(kTitle, kLinks),
+            takeaway: kTakeaway ? extractInlineLinks(kTakeaway, kLinks) : "",
             sources: kSources,
             tags: [],
             evidence: "",
-            links: []
+            links: kLinks
           };
           currentSec.items.push(currentItem);
         }
@@ -260,6 +295,7 @@
     stripEmoji: stripEmoji,
     redactSensitive: redactSensitive,
     safeUrl: safeUrl,
+    safeSiteUrl: safeSiteUrl,
     cleanId: cleanId,
     parse: parse
   };

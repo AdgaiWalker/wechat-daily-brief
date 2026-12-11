@@ -51,7 +51,14 @@
         box.appendChild(idxSpan);
 
         var body = el("div", "item-trigger");
-        body.appendChild(el("span", "item-title-text", titleText));
+        var siteLinks = (item.links || []).filter(function (lk) { return lk && P.safeSiteUrl(lk.url); });
+        if (siteLinks.length) {
+          var titleLink = el("a", "item-title-text", titleText);
+          titleLink.href = P.safeSiteUrl(siteLinks[0].url);
+          body.appendChild(titleLink);
+        } else {
+          body.appendChild(el("span", "item-title-text", titleText));
+        }
         if (takeawayText) body.appendChild(el("span", "item-takeaway", takeawayText));
         var metaText = [sourcesText, tagsText].filter(Boolean).join(" · ");
         if (metaText) {
