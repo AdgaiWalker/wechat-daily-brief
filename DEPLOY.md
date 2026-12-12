@@ -13,9 +13,10 @@
 | 输出目录 | `site`（里面是 `index.html`、`404.html`、`groups/`） |
 | 线上地址 | `https://report.goodloop.si/`（Cloudflare 上 proxied CNAME → `wechat-daily-brief.pages.dev`，域名状态 active） |
 | 发布触发 | 推到 `main` → Pages 自动构建发布；未触发时可在 Pages 面板手动触发一次 |
+| 每日自动渲染 | 仓库自带 GitHub Actions workflow（`.github/workflows/daily-brief.yml`，2026-12-12 补上）：每天 08:39（Asia/Shanghai）或 push `briefs/*.md` 时，把 `briefs/<今天日期>.md` 渲染成脱敏分享版 `site/index.html` 并提交回 `main`，Pages 随即部署；不需要任何密钥 |
 | 最近一次成功部署 | 2026-12-11（线上已是当日新版） |
 
-仓库里**没有** `wrangler.toml`、没有 GitHub Actions、没有构建脚本——部署就是“把 `site/` 目录原样发布”。任何写了构建命令的部署说明都是编的。
+仓库里**没有** `wrangler.toml`、没有构建脚本——部署就是“把 `site/` 目录原样发布”。任何写了构建命令的部署说明都是编的。GitHub Actions 只负责把 `briefs/` 里的日报 Markdown 渲染成 `site/index.html`，不参与 Pages 构建。
 
 ## 路径 A：Fork 后在 Cloudflare 面板接管（推荐，10 分钟）
 
@@ -38,9 +39,17 @@
 
 **验证部署成功的标准：**
 
-- [ ] `https://<你的项目名>.pages.dev` 能打开，标题含当日日期
+- [ ] `https://<你的项目名>.pages.dev` 能打开，标题含日报日期（Fork 时是仓库自带示例日报的日期，不要求是今天——日期对得上你推的那份日报即可）
 - [ ] 页面能正常滚动、无空白区块
 - [ ] 改动 `site/index.html` 后推到 `main`，几分钟内线上跟着变（自动构建生效）
+
+## 两条发布路径（分主次，别混用）
+
+站部署好之后，每天更新内容有两条路：
+
+- **推荐：推 `briefs/YYYY-MM-DD.md`，走 workflow。** 把合成好的日报 Markdown 按日期命名放进 `briefs/` 并 push 到 `main`，`.github/workflows/daily-brief.yml` 自动渲染脱敏分享版到 `site/index.html` 并提交，Pages 随即部署（每天 08:39 Asia/Shanghai 也会定时跑一次）。先想验证渲染，可用仓库自带的脱敏样本 `briefs/sample.md` 本地跑一遍（见 README 快速开始），样本不会被 workflow 当成当日日报发布。
+- **备选：自己渲染后直接推 `site/index.html`。** 本地跑 `scripts/render_daily_brief.py` 生成 HTML，手动提交 `site/`。适合想完全控制页面、或 workflow 不可用时。
+- **不会互相覆盖的规则：** workflow 只在 `briefs/<今天日期>.md` 存在时才渲染并覆盖 `site/index.html`；当天没有对应 Markdown 时它直接跳过，不动 `site/`。所以走备选路径的那天，不要同时往 `briefs/` 放当天的 Markdown——放了，workflow 渲染的版本会覆盖你手动推的版本。同一天只选一条路。
 
 ## 路径 B：本地预览（不部署，先看一眼）
 

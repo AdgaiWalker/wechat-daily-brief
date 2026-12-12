@@ -88,6 +88,12 @@
 ├── INTERACTION_LEDGER.md              # 界面交互活账本
 ├── INVARIANTS.md                      # 10 条形式化不变量与证明（含零内存注入边界）
 ├── config.example.json                # 分层群白名单配置示例（复制后填你自己的）
+├── .github/
+│   └── workflows/
+│       └── daily-brief.yml            # 每日自动渲染发布：briefs/<今天>.md → site/index.html
+├── briefs/
+│   ├── README.md                      # 每日日报 Markdown 放这里（YYYY-MM-DD.md）
+│   └── sample.md                      # 脱敏样本（虚构内容，先跑它验证渲染）
 ├── assets/
 │   └── brief-motion.css               # 零外部依赖极简动效样式
 ├── web/
@@ -167,23 +173,50 @@ rm -rf ~/Documents/wechat-daily-brief/ ~/.config/wechat-daily-brief.json
 
 ## 快速开始（给已经读完上面的人）
 
+**依赖：纯 Python 标准库。** `scripts/render_daily_brief.py` 与 `scripts/collect_daily_brief.py` 只 import 标准库（argparse、json、re、sqlite3 等），不需要 `pip install` 任何东西；Python 3.10+ 即可。前端组件零依赖（`web/components/`），不需要 Node。
+
+### 第一条路：不用微信，先跑样本（推荐先走这条）
+
+不需要 Mac、不需要微信、不需要任何账号，先验证渲染链路通不通：
+
+```bash
+# 1. 用仓库自带的脱敏样本渲染一遍（虚构内容，无真实群名/人名）
+python3 scripts/render_daily_brief.py --md briefs/sample.md
+
+# 2. 打开生成的 HTML 看页面是否正常
+open ~/Documents/wechat-daily-brief/2026-01-01.html   # Linux 用 xdg-open
+
+# 3. 跑测试
+python3 -m unittest discover -s tests -v
+```
+
+样本能出页面 = 模板链路可用。然后把你自己的日报 Markdown 按 `briefs/YYYY-MM-DD.md` 命名放进 `briefs/` 并 push（见下面“两条发布路径”），或先按 [DEPLOY.md](DEPLOY.md) 把站部署起来。
+
+### 第二条路：接微信源（可选）
+
+> ⚠️ 下面命令里的 `2026-12-07` 是示例日期，**换成你实际要采集的那天**，三处日期保持一致。
+
 ```bash
 # 1. 复制示例配置到本机私有目录，填你自己的群名（别提交真实群名或密钥）
 cp config.example.json ~/.config/wechat-daily-brief.json
 chmod 600 ~/.config/wechat-daily-brief.json
 
 # 2. 本地只读采集逻辑日素材包（前一日 03:30 -> 当日 03:30，加 --until-now 可顺延至当前时间）
+#    注意把 2026-12-07 换成你的日期
 python3 scripts/collect_daily_brief.py --date 2026-12-07 --until-now
 
 # 3. 由模型读取 ~/Documents/wechat-daily-brief/sources/2026-12-07-pack.md
-#    生成 ~/Documents/wechat-daily-brief/2026-12-07.md
+#    生成 ~/Documents/wechat-daily-brief/2026-12-07.md（日期同样替换）
 
 # 4. 一步渲染组件化离线 HTML、Markdown 与脱敏分享长图 PNG
 python3 scripts/render_daily_brief.py --md ~/Documents/wechat-daily-brief/2026-12-07.md
-
-# 5. 跑测试
-python3 -m unittest discover -s tests -v
 ```
+
+### 两条发布路径（分主次，别混用）
+
+- **推荐：推 `briefs/YYYY-MM-DD.md`，走 workflow。** push 到 `main` 后，`.github/workflows/daily-brief.yml` 自动渲染脱敏分享版到 `site/index.html` 并提交，Cloudflare Pages 随即部署；每天 08:39（Asia/Shanghai）也会定时跑一次。你只管合成 Markdown，渲染发布全自动。
+- **备选：自己渲染后直接推 `site/index.html`。** 本地跑 `render_daily_brief.py` 生成 HTML，手动提交 `site/`。适合想完全控制页面、或 workflow 不可用时。
+- **不会互相覆盖的规则：** workflow 只在 `briefs/<今天日期>.md` 存在时才渲染并覆盖 `site/index.html`；当天没有对应 Markdown 时它直接跳过，不动 `site/`。所以走备选路径的那天，不要同时往 `briefs/` 放当天的 Markdown——放了，workflow 渲染的版本会覆盖你手动推的版本。同一天只选一条路。
 
 部署到线上见 [DEPLOY.md](DEPLOY.md)；从零到第一份日报的完整步骤见 [SETUP.md](SETUP.md)。
 

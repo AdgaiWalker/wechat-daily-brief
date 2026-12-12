@@ -70,11 +70,13 @@ chmod 600 ~/.config/wechat-daily-brief.json
 - 采集是只读的：`collect_daily_brief.py` 只读已解密的本地 SQLite vault，按 `03:30` 逻辑日切分；**严禁 Frida / 内存注入 / 拉起微信**——脚本做不到，也不要试。
 - 微信源的采集命令（`--date` 指定逻辑日，`--until-now` 可顺延至当前时间）：
 
+> ⚠️ 下面命令里的 `2026-12-07` 是示例日期，**换成你实际要采集的那天**，本页几处日期保持一致。
+
 ```bash
 python3 scripts/collect_daily_brief.py --date 2026-12-07 --until-now
 ```
 
-产物是私有素材包 `~/Documents/wechat-daily-brief/sources/2026-12-07-pack.md`（权限 `0700/0600`，只存你自己的电脑）。
+产物是私有素材包 `~/Documents/wechat-daily-brief/sources/2026-12-07-pack.md`（权限 `0700/0600`，只存你自己的电脑；文件名里的日期随 `--date` 变）。
 
 ## 第 4 步：生成第一份日报（约 30 分钟）—— 模型做 + 你核对
 

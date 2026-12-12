@@ -4,6 +4,8 @@
 仓库自带的 GitHub Actions workflow（`.github/workflows/daily-brief.yml`）会自动把它
 渲染成脱敏分享版 `site/index.html` 并提交，Cloudflare Pages 随即部署。
 
+`sample.md` 是脱敏样本（虚构内容，无真实群名/人名）：先用它本地跑一遍渲染验证链路（见仓库 README 快速开始）。它的文件名不是日期格式，不会被 workflow 当成当日日报发布。
+
 注意：
 
 - 只放**已经合成、可以对外**的日报 Markdown。原始素材包、私聊、学校群内容永远不要进仓库。
