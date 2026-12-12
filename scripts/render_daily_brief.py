@@ -24,6 +24,7 @@ COMPONENT_FILES = (
     "brief-header.js",
     "brief-action-list.js",
     "brief-section.js",
+    "brief-nine-screen.js",
     "brief-controls.js",
     "brief-app.js",
     "brief-tools-hub.js",

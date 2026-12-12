@@ -45,6 +45,9 @@
 
     doc.sections.forEach(function (sec) {
       var customFn = customSectionRenderers[sec.key] || customSectionRenderers[sec.title];
+      if (!customFn && sec.title && sec.title.indexOf("九屏幕") === 0 && C.NineScreen) {
+        customFn = C.NineScreen.render;
+      }
       var secEl = customFn ? customFn(sec, { mode: mode, doc: doc }) : C.Section.render(sec, { mode: mode });
       if (secEl) stageEl.appendChild(secEl);
     });

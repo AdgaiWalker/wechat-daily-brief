@@ -14,6 +14,7 @@
 
 - **每天一份围绕你自己的日报**：11 栏以内、必读 + 值得做，每条能点回原文，不拿旧内容顶今天的日期。
 - **值得做清单**：从当日信息里挑出可动手的条目，带证据、难度、价值——情报的终点是改变一个决定，不是多读一篇。
+- **九屏幕问题分析**：只给今日第一条值得做的事做一屏 TRIZ 九屏幕（超系统/系统/子系统 × 过去/现在/未来）；每格必须是资源、重定义或动作，产不出就空格，宁缺毋滥。规则见 [docs/nine-screen.md](docs/nine-screen.md)。
 - **按群日报**：你选中的群各出一页，主日报只留索引；私聊与学校群永远不对外。
 - **一键截长图**：整份日报存成一张长图，分享到任何地方。
 - **数据全在你手里**：静态站、无账号系统、无服务端数据库；导出就是复制文件夹，删除就是删文件夹。
@@ -28,7 +29,7 @@
 | 数据 | 在平台服务器 | 在你自己的电脑和仓库 |
 | 失败时 | 旧内容继续推 | 如实写「今日未生成」 |
 
-> 诚实标注：九屏幕问题分析（TRIZ 超系统/系统/子系统）正在 Thompson 自己的日报上验证，**尚未同步进本模板**；语音口喷、内部版密码门、WhatsApp 推送为自用件，模板不含。见 [VERIFICATION-GAPS.md](VERIFICATION-GAPS.md) G13/G14。
+> 诚实标注：九屏幕问题分析已同步进本模板（生成规则 + 渲染组件，见 [docs/nine-screen.md](docs/nine-screen.md)）；语音口喷、内部版密码门、WhatsApp 推送为自用件，模板不含。见 [VERIFICATION-GAPS.md](VERIFICATION-GAPS.md) G13/G14。
 
 ---
 
@@ -122,8 +123,11 @@
 │   ├── template.html                  # 可迁移 HTML 外壳（内嵌 text/markdown 源）
 │   └── components/                    # 零依赖前端组件：解析、顶栏、待办、板块、
 │       │                             # 抽屉、长图、入职问答（brief-onboarding.js）、
-│       │                             # 内外视图（brief-auth.js）等
+│       │                             # 内外视图（brief-auth.js）、九屏幕（brief-nine-screen.js）等
 │       └── vendor/html2canvas.min.js  # 一键截长图
+├── docs/
+│   ├── cost.md                        # 每用户每天运行成本估算
+│   └── nine-screen.md                 # 九屏幕生成规则（宁缺毋滥、中心格决定）
 ├── scripts/
 │   ├── collect_daily_brief.py         # 0-Token 本地只读归档与降噪（只读 Yichen vault，
 │   │                                  # 03:30 逻辑日切分；严禁内存注入 / Frida / 拉起微信）
@@ -134,7 +138,7 @@
 │   ├── 404.html
 │   └── groups/                        # 按群日报页（只给白名单里的群出，主日报只留索引）
 └── tests/
-    └── test_daily_brief_properties.py # 12 项随机属性测试与零内存注入静态守卫
+    └── test_daily_brief_properties.py # 13 项随机属性测试与零内存注入静态守卫
 ```
 
 ## 三段式架构（技术上一句话）

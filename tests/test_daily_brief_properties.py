@@ -19,7 +19,9 @@ import os
 from pathlib import Path
 import random
 import re
+import shutil
 import stat
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -594,7 +596,7 @@ class TestDailyBriefProperties(unittest.TestCase):
             self.assertNotIn("\u2029", md_blocks[0])
 
             comp_blocks = re.findall(r'<script data-component="([^"]+)">(.*?)</script>', html_out, re.DOTALL)
-            self.assertEqual(len(comp_blocks), 12, f"Expected 12 modular component scripts, found {len(comp_blocks)}")
+            self.assertEqual(len(comp_blocks), 13, f"Expected 13 modular component scripts, found {len(comp_blocks)}")
 
             # No raw injected XSS tags in HTML or Share HTML
             for rendered in (html_out, share_out):
@@ -763,6 +765,71 @@ class TestDailyBriefProperties(unittest.TestCase):
                 self.assertEqual(len(m), 1)
                 self.assertNotIn("</", m[0])
                 self.assertNotIn("<!--", m[0])
+
+
+    # ------------------------------------------------------------------
+    # Property 12: Nine-Screen (TRIZ) Template Wiring
+    # ------------------------------------------------------------------
+    def test_nine_screen_template_wiring(self) -> None:
+        # Component ships in the template and is embedded by the renderer,
+        # with its ns- CSS; the app dispatches 九屏幕 sections to it.
+        self.assertIn("brief-nine-screen.js", self.render.COMPONENT_FILES)
+        self.assertTrue((SKILL_DIR / "web/components/brief-nine-screen.js").is_file())
+        for selector in (".ns-grid", ".ns-cell-center", ".ns-cell-empty", ".ns-tag"):
+            self.assertIn(selector, self.css_text)
+
+        sample_md = (SKILL_DIR / "briefs/sample.md").read_text(encoding="utf-8")
+        self.assertIn("## 九屏幕 · 今日第一条", sample_md)
+
+        personal_html = self.render.render_from_markdown(sample_md, mode="personal", css_text=self.css_text)
+        share_html = self.render.render_from_markdown(sample_md, mode="share", css_text=self.css_text)
+        for h in (personal_html, share_html):
+            self.assertIn('data-component="brief-nine-screen.js"', h)
+            self.assertIn("九屏幕 · 今日第一条", h)
+            self.assertIn("决定：先测", h)
+        # Nine-screen present in share mode must not weaken todo/schedule stripping.
+        self.assertNotIn("示例待办", share_html)
+        self.assertNotIn("示例日程", share_html)
+
+        # Parse contract, exercised with the real JS when node is available:
+        # 3-9 cell subset with centre decision parses; missing centre,
+        # missing decision, and out-of-order cells are rejected (null).
+        node = shutil.which("node")
+        if not node:
+            self.skipTest("node not available for nine-screen parse contract")
+        harness = (
+            "global.window = global;"
+            "require(process.argv[2]);"
+            "require(process.argv[1]);"
+            # The shipped sample must parse as a 5-cell subset via the real md-parser.
+            "const fs = require('fs');"
+            "const doc = global.BriefMdParser.parse(fs.readFileSync(process.argv[3], 'utf8'));"
+            "const sampleSec = doc.sections.find(s => s.title.indexOf('九屏幕') === 0);"
+            "const sampleParsed = global.BriefComponents.NineScreen.parseCells(sampleSec);"
+            "if (!sampleParsed || sampleParsed.count !== 5) process.exit(6);"
+            "const parse = global.BriefComponents.NineScreen.parseCells;"
+            "const sec = titles => ({title:'九屏幕 · 今日第一条',"
+            " items: titles.map(t => ({title: t, links: []}))});"
+            "const ok = parse(sec(['超系统·现在：[资源] 甲',"
+            " '系统·现在：[重定义] 真问题不是甲而是乙；决定：先测。最小第一步：丙',"
+            " '子系统·未来：[动作] 丁，成本 0 元、10 分钟']));"
+            "if (!ok || ok.count !== 3 || !ok.cells[4]) process.exit(2);"
+            "const noCentre = parse(sec(['超系统·现在：[资源] 甲',"
+            " '系统·过去：[资源] 乙', '子系统·现在：[资源] 丙']));"
+            "if (noCentre) process.exit(3);"
+            "const noDecision = parse(sec(['超系统·现在：[资源] 甲',"
+            " '系统·现在：[重定义] 乙', '子系统·现在：[资源] 丙']));"
+            "if (noDecision) process.exit(4);"
+            "const outOfOrder = parse(sec(['系统·现在：[重定义] 甲；决定：做',"
+            " '超系统·现在：[资源] 乙', '子系统·现在：[资源] 丙']));"
+            "if (outOfOrder) process.exit(5);"
+        )
+        proc = subprocess.run(
+            [node, "-e", harness, str(SKILL_DIR / "web/components/brief-nine-screen.js"),
+             str(SKILL_DIR / "web/components/md-parser.js"), str(SKILL_DIR / "briefs/sample.md")],
+            capture_output=True, text=True, timeout=30,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stderr)
 
 
 if __name__ == "__main__":
