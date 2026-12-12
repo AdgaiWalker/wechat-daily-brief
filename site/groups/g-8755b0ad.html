@@ -312,6 +312,28 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
 .onboard-panel .item-title-text { font-weight: 600; }
 .onboard-panel .item-meta { margin-top: 4px; font-size: 12px; color: var(--brief-ink-secondary); }
 
+/* Nine-screen (TRIZ) grid: ns- prefixed only, no existing selectors changed.
+   Desktop 3x3; <=640px single column keeping row/column labels per cell.
+   Plain grid/flex/colors only so html2canvas can capture the long shot. */
+.ns-axis { margin: 0 0 12px; font-size: 12px; color: var(--brief-ink-muted); overflow-wrap: anywhere; }
+.ns-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.ns-cell { background: var(--brief-surface-subtle); border: 1px solid var(--ux-border-subtle); border-radius: 12px; padding: 14px 14px 12px; min-width: 0; }
+.ns-pos { font-size: 12px; color: var(--brief-ink-muted); letter-spacing: 0.04em; margin-bottom: 8px; }
+.ns-tag { color: #9a6a1f; border: 1px solid #e2cf9f; border-radius: 999px; padding: 0 7px; margin-left: 6px; letter-spacing: 0; }
+.ns-fact { margin: 0 0 10px; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.ns-links { margin: 0 0 10px; font-size: 12px; }
+.ns-link { color: var(--brief-accent); text-decoration: none; border-bottom: 1px solid var(--ux-border-strong); margin-right: 10px; overflow-wrap: anywhere; }
+.ns-so { margin: 0; background: #fdf3e0; border-left: 3px solid #d99a26; border-radius: 0 8px 8px 0; padding: 9px 11px; font-size: 14px; font-weight: 600; line-height: 1.6; color: #1d1d1b; overflow-wrap: anywhere; }
+.ns-cell-center { background: #1d1d1b; border-color: #1d1d1b; color: #f6f5f2; }
+.ns-cell-center .ns-pos { color: #b8b4a8; }
+.ns-cell-center .ns-fact { font-size: 15px; }
+.ns-cell-center .ns-so { background: #d99a26; border-left-color: #f6f5f2; }
+.ns-cell-center .ns-link { color: #f0c97a; }
+@media (max-width: 640px) {
+  .ns-grid { grid-template-columns: 1fr; gap: 10px; }
+  .ns-cell { padding: 14px; }
+}
+
 :root { color-scheme: light; }
 @media (min-width: 1025px) {
   .brief-stage { padding: 28px 22px 32px; }
@@ -1283,6 +1305,123 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
 })(window);
 
 </script>
+<script data-component="brief-nine-screen.js">
+/* Nine-screen (TRIZ) section renderer: "## 九屏幕 · 今日第一条".
+   Strict validation: exactly 9 cells in fixed order, each with a
+   "。所以：" separator, centre cell with "决定：". Any violation returns
+   null so the whole section is omitted and the rest of the page renders
+   normally — a broken nine-screen must never block the daily brief. */
+(function (global) {
+  "use strict";
+  global.BriefComponents = global.BriefComponents || {};
+
+  var ROWS = ["父系统", "子系统", "子子系统"];
+  var COLS = ["过去", "现在", "未来"];
+  // Fixed cell names in reading order; future column carries the 推演 mark.
+  var EXPECTED = [];
+  ROWS.forEach(function (row) {
+    COLS.forEach(function (col) {
+      EXPECTED.push(row + "·" + col + (col === "未来" ? "（推演）" : ""));
+    });
+  });
+  var SEP = "。所以：";
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  // Returns array of 9 {name, fact, so, links} or null when invalid.
+  function parseCells(secData) {
+    var items = (secData && secData.items) || [];
+    if (items.length !== 9) return null;
+    var cells = [];
+    for (var i = 0; i < 9; i++) {
+      var item = items[i];
+      if (!item || item.takeaway || item.evidence) return null;
+      var raw = String(item.title || "").trim();
+      var prefix = EXPECTED[i] + "：";
+      if (raw.indexOf(prefix) !== 0) return null;
+      var rest = raw.slice(prefix.length).trim();
+      var first = rest.indexOf(SEP);
+      if (first <= 0) return null;
+      if (rest.indexOf(SEP, first + SEP.length) !== -1) return null;
+      var fact = rest.slice(0, first).trim();
+      var so = rest.slice(first + SEP.length).trim();
+      if (!fact || !so) return null;
+      if (fact.indexOf("所以：") !== -1) return null;
+      cells.push({
+        name: EXPECTED[i],
+        fact: fact.replace(/\*\*/g, ""),
+        so: so.replace(/\*\*/g, ""),
+        links: item.links || []
+      });
+    }
+    if (!/决定：(做|不做|先测)/.test(cells[4].so)) return null;
+    return cells;
+  }
+
+  function renderNineScreen(secData, options) {
+    var P = global.BriefMdParser;
+    var mode = (options && options.mode) || "personal";
+    var clean = mode === "share" ? P.redactSensitive : P.stripEmoji;
+    var cells;
+    try {
+      cells = parseCells(secData);
+    } catch (_) {
+      return null;
+    }
+    if (!cells) return null;
+
+    var sec = el("section", "section-block ns-section");
+    sec.id = "section-nine-screen";
+    sec.setAttribute("aria-label", secData.title);
+
+    var head = el("div", "section-head");
+    head.appendChild(el("h2", "section-title", clean(secData.title)));
+    var sub = el("span", "section-sub", "9 格");
+    head.appendChild(sub);
+    sec.appendChild(head);
+    sec.appendChild(el("p", "ns-axis", "横轴：过去 → 现在 → 未来　·　纵轴：父系统 → 子系统 → 子子系统　·　每格：事实 + 所以"));
+
+    var grid = el("div", "ns-grid");
+    cells.forEach(function (cell, idx) {
+      var row = ROWS[Math.floor(idx / 3)];
+      var col = COLS[idx % 3];
+      var isCenter = idx === 4;
+      var box = el("div", "ns-cell" + (isCenter ? " ns-cell-center" : ""));
+      var pos = el("div", "ns-pos", (isCenter ? "中心 · " : "") + row + " · " + col);
+      if (col === "未来") pos.appendChild(el("span", "ns-tag", "推演"));
+      box.appendChild(pos);
+      box.appendChild(el("p", "ns-fact", clean(cell.fact) + "。"));
+      var validLinks = (cell.links || []).filter(function (lk) { return lk && P.safeUrl(lk.url); });
+      if (validLinks.length) {
+        var lkWrap = el("p", "ns-links");
+        validLinks.forEach(function (lk) {
+          var a = el("a", "ns-link", clean(lk.label || "打开链接"));
+          a.href = P.safeUrl(lk.url);
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          lkWrap.appendChild(a);
+        });
+        box.appendChild(lkWrap);
+      }
+      box.appendChild(el("p", "ns-so", "所以：" + clean(cell.so)));
+      grid.appendChild(box);
+    });
+    sec.appendChild(grid);
+    return sec;
+  }
+
+  global.BriefComponents.NineScreen = { render: renderNineScreen, parseCells: parseCells };
+  if (typeof global.BriefComponents.registerSection === "function") {
+    global.BriefComponents.registerSection("九屏幕 · 今日第一条", renderNineScreen);
+  }
+})(window);
+
+</script>
 <script data-component="brief-controls.js">
 /* On-Demand Controls, AI Prompt Guard, Markdown Loader & Fallback Component */
 (function (global) {
@@ -1622,6 +1761,9 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
 
     doc.sections.forEach(function (sec) {
       var customFn = customSectionRenderers[sec.key] || customSectionRenderers[sec.title];
+      if (!customFn && sec.title && sec.title.indexOf("九屏幕") === 0 && C.NineScreen) {
+        customFn = C.NineScreen.render;
+      }
       var secEl = customFn ? customFn(sec, { mode: mode, doc: doc }) : C.Section.render(sec, { mode: mode });
       if (secEl) stageEl.appendChild(secEl);
     });
