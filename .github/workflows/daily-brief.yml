@@ -1,0 +1,74 @@
+name: daily-brief
+
+on:
+  schedule:
+    - cron: "39 0 * * *"
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "briefs/*.md"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-brief
+  cancel-in-progress: false
+
+jobs:
+  render-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 找当日日报 Markdown（没有就跳过，不拿旧的顶）
+        id: find
+        run: |
+          TODAY="$(TZ=Asia/Shanghai date +%F)"
+          MD="briefs/${TODAY}.md"
+          if [ -f "$MD" ]; then
+            echo "md=$MD" >> "$GITHUB_OUTPUT"
+            echo "found $MD"
+          else
+            echo "::warning::briefs/${TODAY}.md 不存在，今天跳过发布（不拿旧日报顶今天的日期）。"
+            echo "md=" >> "$GITHUB_OUTPUT"
+          fi
+      - name: 渲染脱敏分享版到 site/index.html
+        if: steps.find.outputs.md != ''
+        env:
+          MD: ${{ steps.find.outputs.md }}
+        run: |
+          python3 - "$MD" <<'PY'
+          import sys
+          from pathlib import Path
+          md_path = Path(sys.argv[1])
+          sys.path.insert(0, "scripts")
+          from render_daily_brief import render_from_markdown
+          md = md_path.read_text(encoding="utf-8")
+          css = Path("assets/brief-motion.css").read_text(encoding="utf-8")
+          title = "微信每日日报"
+          for line in md.splitlines():
+              if line.startswith("# "):
+                  title = line[2:].strip()
+                  break
+          html = render_from_markdown(md, mode="share", css_text=css, page_title=title)
+          out = Path("site/index.html")
+          out.parent.mkdir(parents=True, exist_ok=True)
+          out.write_text(html, encoding="utf-8")
+          print(f"wrote {out} from {md_path}")
+          PY
+      - name: 提交 site/ 更新
+        if: steps.find.outputs.md != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/index.html
+          if git diff --cached --quiet; then
+            echo "no changes"
+            exit 0
+          fi
+          git commit -m "daily brief: $(basename "${{ steps.find.outputs.md }}" .md) (auto-render)"
+          git push
