@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-brief-mode="share" data-brief-date="2026-12-11">
+<html lang="zh-CN" data-brief-mode="share" data-brief-date="2026-12-13">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>小晚不在这个群 · 每日群报 · 2026-12-11</title>
+  <title>小晚不在这个群 · 每日群报 · 2026-12-13</title>
   <style>
 /* Personal WeChat Daily Brief — Minimal UX Motion Guard Editorial Spec */
 
@@ -312,6 +312,29 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
 .onboard-panel .item-title-text { font-weight: 600; }
 .onboard-panel .item-meta { margin-top: 4px; font-size: 12px; color: var(--brief-ink-secondary); }
 
+/* Nine-screen (TRIZ) grid: ns- prefixed only, no existing selectors changed.
+   Desktop 3x3; <=640px single column keeping row/column labels per cell.
+   Plain grid/flex/colors only so html2canvas can capture the long shot. */
+.ns-axis { margin: 0 0 12px; font-size: 12px; color: var(--brief-ink-muted); overflow-wrap: anywhere; }
+.ns-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.ns-cell { background: var(--brief-surface-subtle); border: 1px solid var(--ux-border-subtle); border-radius: 12px; padding: 14px 14px 12px; min-width: 0; }
+.ns-pos { font-size: 12px; color: var(--brief-ink-muted); letter-spacing: 0.04em; margin-bottom: 8px; }
+.ns-tag { color: #9a6a1f; border: 1px solid #e2cf9f; border-radius: 999px; padding: 0 7px; margin-left: 6px; letter-spacing: 0; }
+.ns-fact { margin: 0 0 10px; font-size: 14px; line-height: 1.65; overflow-wrap: anywhere; }
+.ns-links { margin: 0 0 10px; font-size: 12px; }
+.ns-link { color: var(--brief-accent); text-decoration: none; border-bottom: 1px solid var(--ux-border-strong); margin-right: 10px; overflow-wrap: anywhere; }
+.ns-so { margin: 0; background: #fdf3e0; border-left: 3px solid #d99a26; border-radius: 0 8px 8px 0; padding: 9px 11px; font-size: 14px; font-weight: 600; line-height: 1.6; color: #1d1d1b; overflow-wrap: anywhere; }
+.ns-cell-center { background: #1d1d1b; border-color: #1d1d1b; color: #f6f5f2; }
+.ns-cell-center .ns-pos { color: #b8b4a8; }
+.ns-cell-center .ns-fact { font-size: 15px; }
+.ns-cell-center .ns-so { background: #d99a26; border-left-color: #f6f5f2; }
+.ns-cell-center .ns-link { color: #f0c97a; }
+.ns-cell-empty { opacity: 0.45; border-style: dashed; background: transparent; }
+@media (max-width: 640px) {
+  .ns-grid { grid-template-columns: 1fr; gap: 10px; }
+  .ns-cell { padding: 14px; }
+}
+
 :root { color-scheme: light; }
 @media (min-width: 1025px) {
   .brief-stage { padding: 28px 22px 32px; }
@@ -337,43 +360,31 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
   <section id="onboard-panel" class="onboard-panel" hidden></section>
   <main class="brief-stage" id="brief-stage"></main>
   <noscript>
-    <pre class="fallback-pre"># 小晚不在这个群 · 每日群报 · 2026-12-11
+    <pre class="fallback-pre"># 小晚不在这个群 · 每日群报 · 2026-12-13
 
 ## 今日要事 (4)
-
-- **一人公司控制台：多 Agent 自动接力的工作台思路**（来源：12-10 12:32）
-  - 小晚不在同步分享控制台搭建思路，多设备状态、多 Agent 协作与多平台排期集成进一个专属工作台。
-- **超绝 AI 人声复刻技巧**（来源：12-10 13:38）
-  - 小晚不在 @所有人分享人声复刻技巧，评论区附带中文与英文配音效果。
-- **HappyWan 实测：480P 直出 + 站内超分，单条成本砍掉 58%**（来源：12-10 20:35）
-  - 小晚不在分享 4 点实测：找切入点、稳定出片、省钱方法、充值避坑。
-- **群友确认 HappyWan 是阿里出的新模型**（来源：12-10 16:11）
-  - Placebo 提问后确认，HappyWan 为阿里推出的新模型。
+- 小晚不在分享与玉伯老师的直播切片，称昨晚刚剪出来（12-12 10:45）
+- 小晚不在转发观点：拿到 GPT-6.3 后第一件最应该干的事是升级自己的生产力（12-12 12:42）
+- 围绕「离开一个使用了很久的 AI 产品会失去什么、模型变聪明了那我们呢」展开讨论，Dora 追问有哪些东西真正长在了自己身上，小晚不在表示优化完自己的东西就去做想做的事、不再凑热闹（12-12 13:47）
+- 小晚不在分享口播视频博主用 GPT-6.3 做市场调研的帖子，称连搜带拆字幕扒评论跑完 10 次后余额原封不动，并附免费接口信息（12-12 20:24）
 
 ## 群友画像 (2)
-
-- **小晚不在**：群主，当日三条核心分享全部出自她，控制台、人声复刻、HappyWan 各一。
-- **Placebo**：追问 HappyWan 出处，确认其为阿里新模型。
+- 小晚不在：本群主要输出者，分享直播切片、6.3 生产力观点与市场调研案例
+- Dora：对话者，把话题从工具升级推进到「什么真正长在自己身上」
 </pre>
   </noscript>
   <script type="text/markdown" id="brief-md-source">
-# 小晚不在这个群 · 每日群报 · 2026-12-11
+# 小晚不在这个群 · 每日群报 · 2026-12-13
 
 ## 今日要事 (4)
-
-- **一人公司控制台：多 Agent 自动接力的工作台思路**（来源：12-10 12:32）
-  - 小晚不在同步分享控制台搭建思路，多设备状态、多 Agent 协作与多平台排期集成进一个专属工作台。
-- **超绝 AI 人声复刻技巧**（来源：12-10 13:38）
-  - 小晚不在 @所有人分享人声复刻技巧，评论区附带中文与英文配音效果。
-- **HappyWan 实测：480P 直出 + 站内超分，单条成本砍掉 58%**（来源：12-10 20:35）
-  - 小晚不在分享 4 点实测：找切入点、稳定出片、省钱方法、充值避坑。
-- **群友确认 HappyWan 是阿里出的新模型**（来源：12-10 16:11）
-  - Placebo 提问后确认，HappyWan 为阿里推出的新模型。
+- 小晚不在分享与玉伯老师的直播切片，称昨晚刚剪出来（12-12 10:45）
+- 小晚不在转发观点：拿到 GPT-6.3 后第一件最应该干的事是升级自己的生产力（12-12 12:42）
+- 围绕「离开一个使用了很久的 AI 产品会失去什么、模型变聪明了那我们呢」展开讨论，Dora 追问有哪些东西真正长在了自己身上，小晚不在表示优化完自己的东西就去做想做的事、不再凑热闹（12-12 13:47）
+- 小晚不在分享口播视频博主用 GPT-6.3 做市场调研的帖子，称连搜带拆字幕扒评论跑完 10 次后余额原封不动，并附免费接口信息（12-12 20:24）
 
 ## 群友画像 (2)
-
-- **小晚不在**：群主，当日三条核心分享全部出自她，控制台、人声复刻、HappyWan 各一。
-- **Placebo**：追问 HappyWan 出处，确认其为阿里新模型。
+- 小晚不在：本群主要输出者，分享直播切片、6.3 生产力观点与市场调研案例
+- Dora：对话者，把话题从工具升级推进到「什么真正长在自己身上」
 
   </script>
   <script data-component="md-parser.js">
@@ -1273,6 +1284,154 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
 })(window);
 
 </script>
+<script data-component="brief-nine-screen.js">
+/* Nine-screen (TRIZ system operator) section renderer: "## 九屏幕 · 今日第一条".
+   Revised 2026-12-12: the screen exists to analyse a problem — find ignored
+   resources, redefine the problem, name an executable action. Cells that
+   cannot produce one of those are omitted, never filled with speculation.
+   New cell format: "- <格名>：[资源|重定义|动作] <内容>。" Centre cell must
+   carry "决定：做|不做|先测". At least centre + 2 other cells, otherwise the
+   whole section is omitted. The old 9-cell "。所以：" format still parses so
+   re-rendering older briefs does not break. Any violation returns null and
+   the rest of the page renders normally. */
+(function (global) {
+  "use strict";
+  global.BriefComponents = global.BriefComponents || {};
+
+  var ROWS = ["超系统", "系统", "子系统"];
+  var COLS = ["过去", "现在", "未来"];
+  var NAMES = [];
+  ROWS.forEach(function (row) {
+    COLS.forEach(function (col) { NAMES.push(row + "·" + col); });
+  });
+  var SEP = "。所以：";
+  var TYPES = ["资源", "重定义", "动作"];
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  // Returns {cells: {index: {type, body, so, links}}, count} or null.
+  function parseCells(secData) {
+    var items = (secData && secData.items) || [];
+    if (items.length < 3 || items.length > 9) return null;
+    var cells = {};
+    var lastIdx = -1;
+    // Row names settled 2026-12-12: 超系统/系统/子系统. Older briefs used
+    // 父系统/子系统/子子系统; map those onto the new rows when re-rendering.
+    var oldStyle = items.some(function (it) {
+      return /^(父系统|子子系统)·/.test(String((it && it.title) || "").trim());
+    });
+    for (var i = 0; i < items.length; i++) {
+      var item = items[i];
+      if (!item || item.takeaway || item.evidence) return null;
+      var raw = String(item.title || "").trim();
+      var m = raw.match(/^([^：]+)：([\s\S]+)$/);
+      if (!m) return null;
+      var name = m[1].replace(/（推演）$/, "").trim();
+      if (oldStyle) {
+        name = name.replace(/^子子系统/, "\u0001")
+                   .replace(/^父系统/, "超系统")
+                   .replace(/^子系统(?=·)/, "系统")
+                   .replace(/^\u0001/, "子系统");
+      }
+      var idx = NAMES.indexOf(name);
+      if (idx === -1 || idx <= lastIdx || cells[idx]) return null;
+      lastIdx = idx;
+      var rest = m[2].trim();
+      var type = null, body = rest, so = null;
+      var tm = rest.match(/^\[(资源|重定义|动作)\]\s*([\s\S]+)$/);
+      if (tm) {
+        type = tm[1];
+        body = tm[2].trim();
+      } else if (items.length === 9) {
+        // Legacy format (full 9 cells only): "<事实>。所以：<行动>。"
+        var first = rest.indexOf(SEP);
+        if (first <= 0) return null;
+        if (rest.indexOf(SEP, first + SEP.length) !== -1) return null;
+        body = rest.slice(0, first).trim();
+        so = rest.slice(first + SEP.length).trim();
+        if (!so) return null;
+      }
+      if (!body) return null;
+      cells[idx] = {
+        type: type,
+        body: body.replace(/\*\*/g, ""),
+        so: so ? so.replace(/\*\*/g, "") : null,
+        links: item.links || []
+      };
+    }
+    var center = cells[4];
+    if (!center) return null;
+    var centerText = center.body + (center.so || "");
+    if (!/决定：(做|不做|先测)/.test(centerText)) return null;
+    return { cells: cells, count: items.length };
+  }
+
+  function renderNineScreen(secData, options) {
+    var P = global.BriefMdParser;
+    var mode = (options && options.mode) || "personal";
+    var clean = mode === "share" ? P.redactSensitive : P.stripEmoji;
+    var parsed;
+    try {
+      parsed = parseCells(secData);
+    } catch (_) {
+      return null;
+    }
+    if (!parsed) return null;
+
+    var sec = el("section", "section-block ns-section");
+    sec.id = "section-nine-screen";
+    sec.setAttribute("aria-label", secData.title);
+
+    var head = el("div", "section-head");
+    head.appendChild(el("h2", "section-title", clean(secData.title)));
+    head.appendChild(el("span", "section-sub", parsed.count + " 格"));
+    sec.appendChild(head);
+    sec.appendChild(el("p", "ns-axis", "横轴：过去 → 现在 → 未来　·　纵轴：超系统 → 系统 → 子系统　·　每格：资源 / 重定义 / 动作，空格即无据"));
+
+    var grid = el("div", "ns-grid");
+    for (var idx = 0; idx < 9; idx++) {
+      var row = ROWS[Math.floor(idx / 3)];
+      var col = COLS[idx % 3];
+      var isCenter = idx === 4;
+      var cell = parsed.cells[idx];
+      var box = el("div", "ns-cell" + (isCenter ? " ns-cell-center" : "") + (cell ? "" : " ns-cell-empty"));
+      var pos = el("div", "ns-pos", (isCenter ? "中心 · " : "") + row + " · " + col);
+      if (cell && cell.type) pos.appendChild(el("span", "ns-tag", cell.type));
+      box.appendChild(pos);
+      if (cell) {
+        box.appendChild(el("p", "ns-fact", clean(cell.body)));
+        var validLinks = (cell.links || []).filter(function (lk) { return lk && P.safeUrl(lk.url); });
+        if (validLinks.length) {
+          var lkWrap = el("p", "ns-links");
+          validLinks.forEach(function (lk) {
+            var a = el("a", "ns-link", clean(lk.label || "打开链接"));
+            a.href = P.safeUrl(lk.url);
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            lkWrap.appendChild(a);
+          });
+          box.appendChild(lkWrap);
+        }
+        if (cell.so) box.appendChild(el("p", "ns-so", "所以：" + clean(cell.so)));
+      }
+      grid.appendChild(box);
+    }
+    sec.appendChild(grid);
+    return sec;
+  }
+
+  global.BriefComponents.NineScreen = { render: renderNineScreen, parseCells: parseCells };
+  if (typeof global.BriefComponents.registerSection === "function") {
+    global.BriefComponents.registerSection("九屏幕 · 今日第一条", renderNineScreen);
+  }
+})(window);
+
+</script>
 <script data-component="brief-controls.js">
 /* On-Demand Controls, AI Prompt Guard, Markdown Loader & Fallback Component */
 (function (global) {
@@ -1612,6 +1771,9 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
 
     doc.sections.forEach(function (sec) {
       var customFn = customSectionRenderers[sec.key] || customSectionRenderers[sec.title];
+      if (!customFn && sec.title && sec.title.indexOf("九屏幕") === 0 && C.NineScreen) {
+        customFn = C.NineScreen.render;
+      }
       var secEl = customFn ? customFn(sec, { mode: mode, doc: doc }) : C.Section.render(sec, { mode: mode });
       if (secEl) stageEl.appendChild(secEl);
     });

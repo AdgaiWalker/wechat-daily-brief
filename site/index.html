@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-brief-mode="share" data-brief-date="2026-12-12">
+<html lang="zh-CN" data-brief-mode="share" data-brief-date="2026-12-13">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>每日日报 · 2026-12-12</title>
+  <title>每日日报 · 2026-12-13</title>
   <style>
 /* Personal WeChat Daily Brief — Minimal UX Motion Guard Editorial Spec */
 
@@ -329,6 +329,7 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
 .ns-cell-center .ns-fact { font-size: 15px; }
 .ns-cell-center .ns-so { background: #d99a26; border-left-color: #f6f5f2; }
 .ns-cell-center .ns-link { color: #f0c97a; }
+.ns-cell-empty { opacity: 0.45; border-style: dashed; background: transparent; }
 @media (max-width: 640px) {
   .ns-grid { grid-template-columns: 1fr; gap: 10px; }
   .ns-cell { padding: 14px; }
@@ -359,495 +360,551 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
   <section id="onboard-panel" class="onboard-panel" hidden></section>
   <main class="brief-stage" id="brief-stage"></main>
   <noscript>
-    <pre class="fallback-pre"># 每日日报 · 2026-12-12
+    <pre class="fallback-pre"># 每日日报 · 2026-12-13
 
-- 时间窗口：`2026-12-11 03:30:00` -&gt; `2026-12-12 08:39:50`
-- 扫描统计：15 群 / 3441 条 / 568 条保留
+- 时间窗口：`2026-12-12 03:30:00` -&gt; `2026-12-13 08:40:04`
+- 扫描统计：15 群 / 4135 条 / 688 条保留
 - 来源：微信 15 群 + AI HOT + 公共网页搜索
 
 ## 今日主线
 
-今日无单一主线
+美联储加息25个基点，借贷成本升破4%，融资环境进一步收紧
 
 ## 公开摘要
 
-美联储本周反而加息，与特朗普呼吁“大幅”降息的要求方向相反；美国联邦存款保险公司12月10日批准州银行子公司发行稳定币的最终规则，要求两天内兑付并设定500万美元资本要求。英伟达将改为向云服务商交付完整计算机系统并保留所有权，同时要求披露所有终端用户，OpenAI发布的GPT-6.3 Astra在网络安全能力上达到Critical门槛，中国教育部则发布了面向在校学生的AI素养框架。已核验数据显示，66款微型SaaS月收入中位数为4373美元、最高9952美元且无一破万美元，而20款AI开发者工具中位数为12823美元、最高55628美元且11款破万美元。Meta发布的PSIVal基准首版含37个场景，用于评测智能体在数周至数月内达成个人目标的能力，最强模型通过率仅27.6%。
+美联储一致投票加息25个基点，借贷成本本轮首次升破4%，FDIC同时敲定州银行发行稳定币规则。特朗普称美中贸易休战将延长，但材料未说明延长期限或具体条件。OpenAI发布旗舰模型GPT-6.3 Astra，新增持久推理与原生音视频理解，系统卡显示其网络安全能力达到Critical门槛、生化能力达到High门槛；Anthropic则因内部Model 7越过预警阈值，将自动化AI研究的灾难性风险评级上调至“uncertain”。OpenAI 11月几乎全部季度目标未达成，其中一项指标差42%，但仍瞄准2027年IPO。国内落地方面，2026年11月23日发布的文章称，中国联通FDE模式已助力桐昆集团生产效率提升36%。
 
 ## 九屏幕 · 今日第一条
 
-- 父系统·过去：用Claude Code搭建的应用有了公开收入榜，已有[37款提供支付核验收入证明](https://opcreport.cn/opc-report-2026-12-11-2000/)，AI写应用开始能被真实收入核验，不再只靠故事。所以：你骑的是“一人用AI做小产品、收入可核验”这波浪：选方向先查收入证据，没有支付核验数据的方向不进你的小产品线。
-- 父系统·现在：已核验的[20款AI开发者工具](https://whyitearns.com/answers/ai-developer-tools-revenue)中位月收入12823美元、11款破万美元；已核验的[66款微型SaaS](https://whyitearns.com/answers/micro-saas-ideas-with-revenue)中位月收入4373美元、无一破万美元，钱在开发者工具这边，不在泛微型SaaS那边。所以：你往开发者付费工具站，避开泛微型SaaS；下一步先拆那11款破万美元的工具卖给哪类开发者、收什么钱，再定你的切口。
-- 父系统·未来（推演）：收入榜和支付核验若继续公开，开发者选方向会从听故事转向查数据，谁先把收入证据做成入口，谁先拿到这批人。所以：这是跳板，不是死胡同：你这周做的东西必须留收入证据入口，日后接你的小产品线；做成没有证据入口的普通工具，就等于把跳板做成死胡同。
-- 子系统·过去：变了的是收入开始可核验：37款Claude Code应用提供支付核验收入证明，20款AI开发者工具与66款微型SaaS的中位月收入差距已被公开量化，12823美元对4373美元。所以：窗口正在开、而且是现在：数据刚能查，你用一周MVP抢先占“给开发者看收入证据”的位置；等榜单人人会查，这点信息差就没了。
-- 子系统·现在：**开发者缺可核验收入的轻量AI工具方向**（15/15；难度：低（Claude Code加Vercel一周可出MVP）；价值：高（中位月收入12823美元且11款破万美元））20款AI开发者工具中位月收入12823美元，11款破万美元；37款Claude Code应用提供支付核验收入证明。所以：决定：先测，不直接全押。最小第一步：今天列3个候选方向，每条必须挂一条已核验收入证据，挂不上的当场删，只留1个进本周MVP。
-- 子系统·未来（推演）：不做，你的小产品线继续靠感觉选题；做了，测出付费意愿就多一条有收入证据背书的方向线，测不出也只亏一周。所以：截止定在7天内：MVP上线并判定去留，拖过这一周的代价是继续用感觉选题，同时37款榜单样本还在变多，你的信息差每天都在缩小。
-- 子子系统·过去：现成零件你都有：Muse电脑（VM）、Mac、Cloudflare Pages加GitHub发布链、日报站，以及Claude Code和Vercel经验。所以：服务器、发布链、展示站都不用新建，这周你的时间只花在两件事上：选方向的收入证据，和工具本身。
-- 子子系统·现在：最小可测的一块就是中心选出的那1个方向，难度原文：低（Claude Code加Vercel一周可出MVP）。所以：这周只做一步：用Claude Code加Vercel把这1个方向做成能打开、能点证据链接的单页MVP，7天内上线判定；不加登录，不加支付。
-- 子子系统·未来（推演）：这一块测出付费意愿，就长成你小产品线的第一个收费工具；测不出，它沉淀成日报“值得做”的收入证据对照页，不白做。所以：现在只为将来留两样：证据链接结构和用户反馈入口，不为将来多做账号系统、支付和多工具矩阵，测出付费意愿再加。
+- 超系统·过去：[资源] 收入证据已经公开成册：[124个AI副业收入案例](https://aihustletracker.com/en/tracks/saas/)每个数字都标注证据等级和依据，选方向不必再听个案故事，可直接按证据等级筛。
+- 超系统·现在：[资源] 钱的位置已被量化：[20个AI开发者工具](https://whyitearns.com/answers/ai-developer-tools-revenue)中位月收入12850美元、11个超过1万美元；[66个微型SaaS](https://whyitearns.com/answers/micro-saas-ideas-with-revenue)中位月收入4394美元、最高9952美元未破1万美元。资源在开发者工具一侧，不在泛微型SaaS一侧。
+- 系统·现在：[重定义] 真问题不是缺想法，而是独立开发者选AI工具方向时缺可核验收入参照（14/15）。决定：先测。最小第一步：今天用三条已核验收入证据列出候选方向，挂不上收入证据的当场删，只留1个进静态站首版。
+- 子系统·过去：[资源] 现成积木已有：日报站与GitHub加Cloudflare Pages发布链都在跑，静态站上线不需要新建服务器和发布通道。
+- 子系统·现在：[动作] 做按核验收入与证据等级筛选方向的静态站首版：只放20个开发者工具与66个微型SaaS两组对照数据和证据链接，半天内可上线；难点不在建站，在持续核验数据，首版不加登录和支付。
 
 ## 今日必读 (8)
 
-- **特朗普呼吁大幅降息未获理会，美联储本周反而加息**（dukecountry.fm · 已核验原文 · 重要度 4 · 12-11）
-  - 这显示白宫施压并未改变美联储的加息决定，对美元、美股和全球资金成本都有直接影响。
-  - 原文：[dukecountry.fm](https://dukecountry.fm/2026/12/11/morning-bid-dont-fight-the-fed/)
-- **黄仁勋向美国国会表示，英伟达将改为向云服务商交付完整计算机系统并保留所有权，以防芯片转售**（TechCrunch：AI（RSS） · 已核验原文 · 重要度 4 · 12-10）
-  - 这意味着英伟达从出售芯片部件转向出售并管控整机系统，出口管制下高端算力的获取方式和云厂商采购模式可能因此改变。
-  - 原文：[TechCrunch](https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/)
-- **OpenAI 发布 GPT-6.3 Astra 系统卡，网络安全能力达到 Critical 门槛**（OpenAI：部署安全与系统卡（网页） · 已核验原文 · 重要度 4 · 12-11）
-  - 这份系统卡给出前沿模型的安全评估结论，直接关系到 GPT-6.3 Astra 能否及如何部署，对使用它的开发者和企业用户有参考价值。
-  - 原文：[OpenAI](https://deploymentsafety.openai.com/gpt-6-3-astra)
-- **中国教育部发布面向在校学生的AI素养框架**（jasonyiliu.com · 已核验原文 · 重要度 4 · 12-12）
-  - 对中国家长和学生而言，这直接关系到孩子用AI做作业时是真正理解，还是只交出正确答案。
-  - 原文：[jasonyiliu.com](https://jasonyiliu.com/en/ledger/china-ai-literacy-framework-students-parents)
-- **FDIC批准州银行子公司稳定币最终规则，要求两天内兑付并设定500万美元资本要求**（cryptocoinbeat.com · 已核验原文 · 重要度 4 · 12-12）
-  - 这是《GENIUS法案》落地的最终规则之一，意味着州银行子公司发行稳定币有了明确的兑付与资本标准，银行系稳定币将进入更受监管的阶段。
-  - 原文：[cryptocoinbeat.com](https://cryptocoinbeat.com/news)
-- **已核验的66款微型SaaS中位月收入4373美元，最高9952美元、无一破万美元**（whyitearns.com · 已核验原文 · 重要度 4 · 12-12）
-  - 它给想做小产品的读者划出了可核验的收入天花板，避免被个案暴富叙事误导。
-  - 原文：[whyitearns.com](https://whyitearns.com/answers/micro-saas-ideas-with-revenue)
-- **已核验的20款AI开发者工具中位月收入12823美元，最高55628美元、11款破万美元**（whyitearns.com · 已核验原文 · 重要度 4 · 12-12）
-  - 它说明面向开发者的AI工具已形成可核验的付费市场，对有技术背景的独立开发者是更值得优先评估的方向。
-  - 原文：[whyitearns.com](https://whyitearns.com/answers/ai-developer-tools-revenue)
-- **Meta 发布 PSIVal 基准，评测智能体在数周至数月内达成个人目标的能力**（Meta AI：Research Blog（网页） · 仅摘要核对 · 重要度 3 · 12-11）
-  - 长周期个人目标是智能体从单次任务走向日常助手的关键，当前最强模型通过率仅 27.6%，说明这一能力仍未成熟。
-  - 原文：[Meta AI](https://research.meta.ai/blog/psival)
+- **美联储一致投票加息0.25个百分点，借贷成本升破4%**（finobird.com · 已核验原文 · 重要度 5 · 日期未标注）
+  - 借贷成本本轮首次升破4%，标志着融资环境进一步收紧，美元、美股及全球资产定价都将受到影响。
+  - 原文：[finobird.com](https://finobird.com/digest/read/stock-fed-hikes-past-4-as-nvidia-faces-subpoena-2026-12-12/)
+- **特朗普称美中贸易休战将延长**（www.tmgapac.com · 已核验原文 · 重要度 4 · 日期未标注）
+  - 若休战如期延长，将延续美中贸易缓和安排，降低经贸摩擦升级对中国出口与全球供应链的冲击。
+  - 原文：[www.tmgapac.com](https://www.tmgapac.com/eng/analysis/market-insight/morning-brief-2026-12-10)
+- **OpenAI 11月几乎全部季度目标未达成，仍瞄准2027年IPO**（The Decoder：AI News（RSS） · 已核验原文 · 重要度 4 · 12-12）
+  - 头部AI公司的目标达成情况是观察AI商业化及算力投入可持续性的重要信号。
+  - 原文：[The Decoder：AI News（RSS）](https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo/)
+- **Anthropic因内部Model 7触发预警阈值上调自动化AI研究风险**（The Decoder：AI News（RSS） · 已核验原文 · 重要度 4 · 12-11）
+  - 风险评级变化反映自动化AI研究进展已进入Anthropic设定的预警区间。
+  - 原文：[The Decoder：AI News（RSS）](https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold/)
+- **OpenAI 发布 GPT-6.3 Astra，新增持久推理与原生音视频理解**（Latent Space（RSS） · 已核验原文 · 重要度 4 · 12-12）
+  - 这是 OpenAI 当前旗舰的换代发布，长时持久推理与原生音视频把竞争重点进一步推向可持续执行任务的模型形态。
+  - 原文：[Latent Space（RSS）](https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/)
+- **GPT-6.3 Astra 系统卡：网络安全达 Critical、生化能力达 High 门槛**（OpenAI：部署安全与系统卡（网页） · 已核验原文 · 重要度 4 · 12-11）
+  - 同一模型同时触及网络安全 Critical 与生化 High 门槛，提醒读者评估前沿模型时不能只看性能，也要看官方划定的风险等级。
+  - 原文：[OpenAI：部署安全与系统卡（网页）](https://deploymentsafety.openai.com/gpt-6-3-astra)
+- **美联储加息之际，FDIC敲定州银行发行稳定币规则**（phemex.com · 已核验原文 · 重要度 4 · 日期未标注）
+  - 这既把稳定币发行推进到州银行可参与的阶段，也让加密市场同时面对更高利率带来的资金压力。
+  - 原文：[phemex.com](https://phemex.com/vi/news/article/phemex-crypto-market-daily-fed-hike-pressures-crypto-as-fdic-finalizes-stablecoin-rules-dec-12-106437)
+- **中国联通FDE模式助力桐昆集团生产效率提升36%（2026-11-23）**（www.xueqiu.com · 已核验原文 · 重要度 4 · 日期未标注）
+  - 这是国内企业以驻场工程师方式推进AI落地的具体案例，可借鉴其现场交付方法。
+  - 原文：[www.xueqiu.com](https://www.xueqiu.com/3895061310/418159569)
 
-## 值得做 (2)
+## 值得做 (4)
 
-- **工厂缺驻厂落地的FDE外包服务**（难度：中（需驻厂调研与企业获客，一周难出完整MVP）；价值：高（企业付费招聘与外包需求明确）；归属：FDE）
-  - 为什么值得做：江苏企业项目制招兼职FDE，全球岗位一年从643增至5330；厦门维构互联可按诊断、问答、智能体组合交付。
-  - 建议形态：服务——驻厂诊断加知识问答加智能体交付
-  - 证据：[江苏企业以项目制招聘兼职FDE，称全球相关岗位一年从643个增至5330个](https://www.zhaopin.com/jobdetail/CC455709280J40922690613.htm)（已核验原文）；[厦门维构互联开展FDE企业AI落地服务，可按现场诊断、知识问答、智能体等组合交付](https://article.juejin.cn/post/7717536720773890057)（已核验原文）
-- **AI会员与Token价格不透明，怕买贵或余额过期**（难度：低（静态站做比价页，数据公开可整理）；价值：中（比价需求真实但直接付费意愿弱）；归属：小产品）
-  - 为什么值得做：20美元档在13个地区折合104至173元；仅DeepSeek、智谱、Kimi、LongCat现金余额明确承诺不过期。
-  - 建议形态：小产品——AI会员与Token比价工具
-  - 证据：[2026年12月全球AI会员价格索引：20美元档在13个地区折合104至173元人民币，低价区价差已不大](https://cyberdogge.com/index.php/archives/1398/)（已核验原文）；[2026年12月国内大模型Token价格对比：仅DeepSeek、智谱、Kimi、LongCat现金余额明确承诺不过期](https://lnsyyj.github.io/posts/domestic-llm-token-pricing-comparison/)（已核验原文）
+- **AI会员与Token价格多变，用户怕买贵或错过折扣**（难度：低（静态比价站可做，价格需定期更新）；价值：中（省钱需求明确，但付费意愿未验证）；归属：小产品）
+  - 为什么值得做：腾讯Token Plan于12月4日重排13个模型积分抵扣价、DeepSeek一款打3折；20美元档在13个地区折合104–173元，黑五后仍有优惠在售。
+  - 建议形态：工具——AI会员与Token价格对比及变动提醒站
+  - 证据：[12月7日核验：ChatGPT、Claude等20美元档在13个地区折合104–173元](https://cyberdogge.com/index.php/archives/1398/)（已核验原文）；[腾讯Token Plan于12月4日重排13个模型积分抵扣价，DeepSeek一款打3折](https://www.token00.com/token-plan/china-coding-plan-comparison-2026)（仅摘要核对）；[12月7日更新：黑五与网络周结束后，仍有AI优惠在售](https://howtoai.com/ai-black-friday-deals/)（仅摘要核对）
+- **企业缺能驻场把AI智能体落到业务现场的人**（难度：中（一人可启动，但需进场调研与交付）；价值：高（已有生产效率提升36%的企业案例）；归属：FDE）
+  - 为什么值得做：中国联通FDE模式助力桐昆集团生产效率提升36%；Jetson的FDE岗位已发布超14天，需核实时效。
+  - 建议形态：服务——驻场诊断加智能体落地的项目制交付
+  - 证据：[中国联通FDE模式助力桐昆集团生产效率提升36%（2026-11-23）](https://www.xueqiu.com/3895061310/418159569)（已核验原文）；[Jetson在纽约招聘Agentic Investigations方向FDE（岗位发布已超14天）](https://www.fdepulse.com/jobs/jetson-forward-deployed-engineer-fde-6f3376/)（已核验原文）
+- **Astra长时音视频任务缺效果与风险核查工具**（难度：中（需先验证接口成本与安全边界）；价值：中（新能力受关注，但付费需求尚未验证）；归属：小产品）
+  - 为什么值得做：GPT-6.3 Astra新增持久推理与原生音视频理解，Max版登Agent Arena第2；系统卡称网络安全达Critical、生化达High。
+  - 建议形态：工具——自带密钥的Astra音视频任务测试与风险提示页
+  - 证据：[OpenAI 发布 GPT-6.3 Astra，新增持久推理与原生音视频理解](https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/)（已核验原文）；[GPT-6.3 Astra 系统卡：网络安全达 Critical、生化能力达 High 门槛](https://deploymentsafety.openai.com/gpt-6-3-astra)（已核验原文）；[GPT-6.3 Astra (Max) 登上 Agent Arena Index 第 2 名](https://x.com/arena/status/2131883829619290542)（仅摘要核对）
+- **铺量AIGC号难接商单，缺人格化IP定位**（难度：中（IP定位与持续更新需运营积累）；价值：中（商单占比高但无收入金额可核验）；归属：自媒体广告）
+  - 为什么值得做：成都95后用AI做萌宠IP，广告商单占变现约七成；条目称关键是先立人格化IP而非批量生成。
+  - 建议形态：内容——人格化AI萌宠IP账号与商单植入
+  - 证据：[成都95后用AI做萌宠IP，广告商单占变现约七成](https://m.ebrun.com/727286.html)（已核验原文）
 
-## 全球重大 (1)
+## 全球重大 (2)
 
-- **特朗普呼吁大幅降息未获理会，美联储本周反而加息**（dukecountry.fm · 已核验原文 · 重要度 4 · 12-11）
-  - 摘要：12月11日路透专栏写道，特朗普呼吁“大幅”降息的要求本周未获理会。美联储本周反而加息，与总统的要求方向相反。
-  - 为什么重要：这显示白宫施压并未改变美联储的加息决定，对美元、美股和全球资金成本都有直接影响。
-  - 原文：[dukecountry.fm](https://dukecountry.fm/2026/12/11/morning-bid-dont-fight-the-fed/)
+- **美联储一致投票加息0.25个百分点，借贷成本升破4%**（finobird.com · 已核验原文 · 重要度 5 · 日期未标注）
+  - 摘要：在美联储主席凯文·沃什主持下，决策者一致投票将基准利率上调0.25个百分点。借贷成本由此升至4%以上，为本轮周期首次。
+  - 为什么重要：借贷成本本轮首次升破4%，标志着融资环境进一步收紧，美元、美股及全球资产定价都将受到影响。
+  - 原文：[finobird.com](https://finobird.com/digest/read/stock-fed-hikes-past-4-as-nvidia-faces-subpoena-2026-12-12/)
+- **特朗普称美中贸易休战将延长**（www.tmgapac.com · 已核验原文 · 重要度 4 · 日期未标注）
+  - 摘要：12月11日的市场简报称，特朗普表示美中贸易休战将延长。材料未说明延长期限或具体条件。
+  - 为什么重要：若休战如期延长，将延续美中贸易缓和安排，降低经贸摩擦升级对中国出口与全球供应链的冲击。
+  - 原文：[www.tmgapac.com](https://www.tmgapac.com/eng/analysis/market-insight/morning-brief-2026-12-10)
 
-## AI 算力 (1)
+## AI 算力 (3)
 
-- **黄仁勋向美国国会表示，英伟达将改为向云服务商交付完整计算机系统并保留所有权，以防芯片转售**（TechCrunch：AI（RSS） · 已核验原文 · 重要度 4 · 12-10）
-  - 摘要：黄仁勋本月第三次在美国国会作证时宣布，英伟达将转向端到端合规业务模式，向云服务商交付完整计算机系统而非单个部件，并保留系统所有权。英伟达还将要求披露所有终端用户，必要时须获美国商务部许可，并实地检查设备以核实合规情况。
-  - 为什么重要：这意味着英伟达从出售芯片部件转向出售并管控整机系统，出口管制下高端算力的获取方式和云厂商采购模式可能因此改变。
-  - 原文：[TechCrunch](https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/)
+- **OpenAI 11月几乎全部季度目标未达成，仍瞄准2027年IPO**（The Decoder：AI News（RSS） · 已核验原文 · 重要度 4 · 12-12）
+  - 摘要：2026年12月12日的报道援引《华尔街日报》审阅的数据称，OpenAI 11月几乎全部季度目标未达成，其中一项指标差42%。报道同时称，OpenAI仍瞄准2027年IPO。
+  - 为什么重要：头部AI公司的目标达成情况是观察AI商业化及算力投入可持续性的重要信号。
+  - 原文：[The Decoder：AI News（RSS）](https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo/)
+- **Anthropic因内部Model 7触发预警阈值上调自动化AI研究风险**（The Decoder：AI News（RSS） · 已核验原文 · 重要度 4 · 12-11）
+  - 摘要：2026年12月11日的报道称，Anthropic在内部Model 7越过预警阈值后，将自动化AI研究的灾难性风险评级上调至“uncertain”。
+  - 为什么重要：风险评级变化反映自动化AI研究进展已进入Anthropic设定的预警区间。
+  - 原文：[The Decoder：AI News（RSS）](https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold/)
+- **分析文章将TRACE Act与Anthropic联系起来并关注开源模型影响**（Hacker News：AI 热帖 · 已核验原文 · 重要度 3 · 12-11）
+  - 摘要：2026年12月11日的文章称，议员Josh Gottheimer与John Moolenaar于12月9日公布TRACE Act，其新闻稿将其定位为应对中国黑客使用AI，并提及Hugging Face。文章还提出，Anthropic首席执行官Dario Amodei希望通过该法案摧毁开源大语言模型。
+  - 为什么重要：该争议直接关系到开源大语言模型的生态与政策环境。
+  - 原文：[Hacker News：AI 热帖](https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants)
 
-## 模型与发布 (2)
+## 模型与发布 (5)
 
-- **OpenAI 发布 GPT-6.3 Astra 系统卡，网络安全能力达到 Critical 门槛**（OpenAI：部署安全与系统卡（网页） · 已核验原文 · 重要度 4 · 12-11）
-  - 摘要：OpenAI 发布 GPT-6.3 Astra，称其为最新前沿推理模型。按其 Preparedness Framework 评估，该模型在网络安全能力上达到 Critical 门槛。
-  - 为什么重要：这份系统卡给出前沿模型的安全评估结论，直接关系到 GPT-6.3 Astra 能否及如何部署，对使用它的开发者和企业用户有参考价值。
-  - 原文：[OpenAI](https://deploymentsafety.openai.com/gpt-6-3-astra)
-- **Meta 发布 PSIVal 基准，评测智能体在数周至数月内达成个人目标的能力**（Meta AI：Research Blog（网页） · 仅摘要核对 · 重要度 3 · 12-11）
-  - 摘要：Meta Superintelligence Labs 发布 PSIVal 评测基准及 Muse 模型表现，用动态模拟环境衡量智能体在数周至数月内达成个人目标的能力，首版含 37 个场景。最强模型 Muse Wonder Full 通过率仅 27.6%，单次成本 $23。
-  - 为什么重要：长周期个人目标是智能体从单次任务走向日常助手的关键，当前最强模型通过率仅 27.6%，说明这一能力仍未成熟。
-  - 原文：[Meta AI](https://research.meta.ai/blog/psival)
+- **OpenAI 发布 GPT-6.3 Astra，新增持久推理与原生音视频理解**（Latent Space（RSS） · 已核验原文 · 重要度 4 · 12-12）
+  - 摘要：OpenAI 在成立 11 周年当天发布旗舰模型 GPT-6.3 Astra，面向 Plus、Pro、Business、Enterprise、Edu 及 API 开放，定位编码、专业工作和设计。官方称其单任务成本显著低于前代，API 定价与 6.2 持平但速度提升约 25%，并新增最长 24 小时的持久推理模式及原生音频、视频理解。
+  - 为什么重要：这是 OpenAI 当前旗舰的换代发布，长时持久推理与原生音视频把竞争重点进一步推向可持续执行任务的模型形态。
+  - 原文：[Latent Space（RSS）](https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/)
+- **GPT-6.3 Astra 系统卡：网络安全达 Critical、生化能力达 High 门槛**（OpenAI：部署安全与系统卡（网页） · 已核验原文 · 重要度 4 · 12-11）
+  - 摘要：OpenAI 的系统卡称，GPT-6.3 Astra 在 Preparedness Framework 下达到网络安全能力的 Critical 门槛。其生物与化学能力与 GPT-6.2 Astra 一样达到 High 门槛，但未达到 Critical 门槛。
+  - 为什么重要：同一模型同时触及网络安全 Critical 与生化 High 门槛，提醒读者评估前沿模型时不能只看性能，也要看官方划定的风险等级。
+  - 原文：[OpenAI：部署安全与系统卡（网页）](https://deploymentsafety.openai.com/gpt-6-3-astra)
+- **GPT-6.3 Astra (Max) 登上 Agent Arena Index 第 2 名**（X：Arena (@arena) · 仅摘要核对 · 重要度 3 · 12-12）
+  - 摘要：Arena 数据显示，GPT-6.3 Astra (Max) 在 Agent Arena Index 排名第 2，前代 6.2 为第 13。OpenAI 由此成为该指数中仅次于 Anthropic 的第 2 名实验室。
+  - 为什么重要：OpenAI 的智能体排名由第 13 跃升至第 2，但仍居 Anthropic 之后，前沿实验室的智能体格局因此明显收紧。
+  - 原文：[X：Arena (@arena)](https://x.com/arena/status/2131883829619290542)
+- **Meta 发布 PSIVal，测智能体数周至数月达成个人目标的能力**（Meta AI：Research Blog（网页） · 仅摘要核对 · 重要度 3 · 12-11）
+  - 摘要：Meta Superintelligence Labs 发布 PSIVal，用动态模拟环境评测智能体在数周至数月内达成个人目标的能力，首版含 37 个场景。最强模型 Muse Wonder Full 通过率仅 27.6%，单次成本 23 美元。
+  - 为什么重要：它把智能体评测从短任务延伸到长周期个人目标，而最高 27.6% 的通过率显示这类能力仍远未成熟。
+  - 原文：[Meta AI：Research Blog（网页）](https://research.meta.ai/blog/psival)
+- **Ai2 与 Google Cloud 训练下一代 Olmo，72.6B MoE 模型预训练 14 万亿 token**（Ai2 / Allen Institute for AI（RSS） · 已核验原文 · 重要度 3 · 12-10）
+  - 摘要：下一代 Olmo 为总参数 72.6B、每 token 激活 4.1B 的混合专家模型，Ai2 与 Google Cloud 用单切片 3072 块 Cloud TPU v4 在 17.8 天内完成 14 万亿 token 预训练。其初步评测与 Olmo 3 32B 相当或更好，训练计算量减少约 70%。
+  - 为什么重要：它以明显更少的训练计算量取得不低于 Olmo 3 32B 的初步表现，为稀疏激活路线的效率价值提供了具体样本。
+  - 原文：[Ai2 / Allen Institute for AI（RSS）](https://allenai.org/blog/google-cloud-neurips)
 
 ## AI 数据 (1)
 
-- **纽约时报就 Grok 起诉 SpaceXSI，争议指向 AI 训练与数据使用**（www.lexology.com · 仅摘要核对 · 重要度 3 · 12-12）
-  - 摘要：纽约时报就 Grok 对 SpaceXSI 提起版权诉讼，争议涉及 AI 训练、网页检索与数据清洗中的版权问题。
-  - 为什么重要：它把版权争议的焦点同时指向 AI 训练、网页检索与数据清洗，关系到 AI 公司获取和使用新闻内容的方式。
-  - 原文：[lexology.com](https://www.lexology.com/library/detail.aspx?g=43794ef6-a562-41ba-a687-0ce0d9893d19)
+- **《纽约时报》就 Grok 复制新闻报道的指控起诉 SpaceX**（www.techrepublic.com · 仅摘要核对 · 重要度 3 · 日期未标注）
+  - 摘要：《纽约时报》称，Grok 复制了其新闻报道并用于学习。该报已就 Grok 涉及的版权主张起诉 SpaceX。
+  - 为什么重要：它使新闻内容能否被 AI 复制用于学习的版权边界成为具体诉讼争议，关系到训练数据来源的合规范围。
+  - 原文：[www.techrepublic.com](https://www.techrepublic.com/article/news-new-york-times-spacex-grok-copyright-lawsuit/)
 
 ## AI 教育 (1)
 
-- **中国教育部发布面向在校学生的AI素养框架**（jasonyiliu.com · 已核验原文 · 重要度 4 · 12-12）
-  - 摘要：中国教育部发布了面向在校学生的AI素养框架。文章开头讲述北京海淀一名家长的经历：孩子一道搁置多日的数学拓展题突然步骤完整、全部做对，家长随即让孩子讲清解题过程。
-  - 为什么重要：对中国家长和学生而言，这直接关系到孩子用AI做作业时是真正理解，还是只交出正确答案。
-  - 原文：[jasonyiliu.com](https://jasonyiliu.com/en/ledger/china-ai-literacy-framework-students-parents)
+- **综述称美国面向学生的AI限制正向州与工会层面转移**（sled.lighthouseadvisory.consulting · 已核验原文 · 重要度 3 · 12-01）
+  - 摘要：Lighthouse Advisory的K–12综述称，这一模式至少得到两个来源支持，相关政策现因学校类型而异。摘录还提到，马里兰州教育委员会曾讨论一项相关决议。
+  - 为什么重要：这显示AI进校园的治理正从学区层面走向更高层级，可为中国读者观察规则制定权和学校类型差异如何影响落地提供参照。
+  - 原文：[sled.lighthouseadvisory.consulting](https://sled.lighthouseadvisory.consulting/streams/k12/editions/2026-12-08?role=delivery&amp;topic=accessibility-workforce)
 
 ## Web3 (2)
 
-- **FDIC批准州银行子公司稳定币最终规则，要求两天内兑付并设定500万美元资本要求**（cryptocoinbeat.com · 已核验原文 · 重要度 4 · 12-12）
-  - 摘要：美国联邦存款保险公司（FDIC，美国银行存款保险机构）董事会12月10日批准了《GENIUS法案》下针对州银行子公司发行稳定币的最终规则。稳定币是与美元等资产挂钩的加密资产，该规则要求两天内兑付、资本要求为500万美元，且不提供转付保障。
-  - 为什么重要：这是《GENIUS法案》落地的最终规则之一，意味着州银行子公司发行稳定币有了明确的兑付与资本标准，银行系稳定币将进入更受监管的阶段。
-  - 原文：[cryptocoinbeat.com](https://cryptocoinbeat.com/news)
-- **SEC提议允许注册券商托管比特币等非证券加密资产，并设60天征求意见期**（bitstream.binary-systems.com · 已核验原文 · 重要度 3 · 12-11）
-  - 摘要：美国证券交易委员会（SEC，美国证券市场监管机构）提议出台新规，允许注册券商（有牌照的证券经纪商）托管比特币等非证券类加密资产。托管即替客户保管资产，该提议将为美国券商提供明确的联邦托管框架，并设有60天征求意见期。
-  - 为什么重要：这意味着美国券商此前缺乏明确的联邦托管框架，提议若落地将让合规券商能更直接地为客户保管加密资产。
-  - 原文：[bitstream.binary-systems.com](https://bitstream.binary-systems.com/2026/12/11/sec-proposes-broker-dealer-crypto-custody-rule-with-60-day-comment-window/)
+- **美联储加息之际，FDIC敲定州银行发行稳定币规则**（phemex.com · 已核验原文 · 重要度 4 · 日期未标注）
+  - 摘要：美国联邦储备委员会（美联储）12月9日加息25个基点（即0.25个百分点）至4.00%—4.25%，并释放2027年再加息两次的信号。美国联邦存款保险公司（FDIC）同时敲定《GENIUS法案》配套规则，允许州银行通过子公司发行稳定币（试图与美元等资产保持等值的加密代币）。
+  - 为什么重要：这既把稳定币发行推进到州银行可参与的阶段，也让加密市场同时面对更高利率带来的资金压力。
+  - 原文：[phemex.com](https://phemex.com/vi/news/article/phemex-crypto-market-daily-fed-hike-pressures-crypto-as-fdic-finalizes-stablecoin-rules-dec-12-106437)
+- **无《CLARITY法案》下，SEC与CFTC仍推进2027年加密规则**（www.tokenmarketcap.org · 已核验原文 · 重要度 3 · 日期未标注）
+  - 摘要：美国证券交易委员会（SEC）与商品期货交易委员会（CFTC）将在没有《CLARITY法案》（一项加密相关法案）的情况下，继续推进面向2027年的加密规则。
+  - 为什么重要：这意味着2027年的合规要求可能先由SEC与CFTC分别推进，法案缺席留下的空白不会等立法补齐才处理。
+  - 原文：[www.tokenmarketcap.org](https://www.tokenmarketcap.org/news/crypto-rules-sec-and-cftc-press-on-for-2027-without-clarity-act)
 
 ## 个人发展–自媒体广告 (1)
 
-- **成都95后一人一台电脑用AI制作猫咪视频，瑞幸、Prada成为其客户**（www.ebrun.com · 仅摘要核对 · 重要度 3 · 12-12）
-  - 摘要：一人一台电脑即可起步，使用Word、剪映和即梦AI制作猫咪视频，一条视频需两三天。该账号被形容为“猫界李子柒”，瑞幸、Prada都成为其客户。
-  - 为什么重要：这是一则低门槛的AI内容创业案例，把一人一台电脑的制作方法与接到瑞幸、Prada合作的结果放在一起，对想低成本起号接广告的读者有直接参考价值。
-  - 原文：[ebrun.com](https://www.ebrun.com/20261201/727286.shtml)
+- **成都95后用AI做萌宠IP，广告商单占变现约七成**（m.ebrun.com · 已核验原文 · 重要度 3 · 日期未标注）
+  - 摘要：创作者一人用Word、剪映和即梦AI制作视频，每条耗时两三天、成本约500至1000元，每月AI工具成本约1万元。账号以三只人格化猫的田园生活为主，变现约70%来自广告商单、30%来自平台激励，月入数万元。
+  - 为什么重要：对想靠AI原生账号接广告的人，这说明关键不是批量生成，而是先立人格化IP、用真实观察积累细节，形成品牌愿付费的辨识度。
+  - 原文：[m.ebrun.com](https://m.ebrun.com/727286.html)
 
 ## 个人发展–小产品 (3)
 
-- **已核验的66款微型SaaS中位月收入4373美元，最高9952美元、无一破万美元**（whyitearns.com · 已核验原文 · 重要度 4 · 12-12）
-  - 摘要：截至2026年12月11日，WhyItEarns追踪的66款微型SaaS中，月收入中位数为4373美元，最高的Cosmo为9952美元，没有一款超过1万美元。数据为TrustMRR支付核验的收入，而非利润。
-  - 为什么重要：它给想做小产品的读者划出了可核验的收入天花板，避免被个案暴富叙事误导。
-  - 原文：[whyitearns.com](https://whyitearns.com/answers/micro-saas-ideas-with-revenue)
-- **已核验的20款AI开发者工具中位月收入12823美元，最高55628美元、11款破万美元**（whyitearns.com · 已核验原文 · 重要度 4 · 12-12）
-  - 摘要：截至2026年12月11日，WhyItEarns追踪的20款AI开发者工具中，月收入中位数为12823美元，最高的Conductor为55628美元，11款超过1万美元。数据为TrustMRR支付核验的收入，而非利润。
-  - 为什么重要：它说明面向开发者的AI工具已形成可核验的付费市场，对有技术背景的独立开发者是更值得优先评估的方向。
+- **20个AI开发者工具中位月收入12850美元，11个超过1万美元**（whyitearns.com · 已核验原文 · 重要度 3 · 日期未标注）
+  - 摘要：WhyItEarns于2026-12-12更新的TrustMRR支付核验数据显示，其追踪的20个AI开发者工具月收入中位数为12850美元，最高为Conductor的55689美元。该数字为收入而非利润。
+  - 为什么重要：对选方向的独立开发者，它表明开发者工具这一细分在核验样本中过半已跨过月入1万美元，不只是小额尝试。
   - 原文：[whyitearns.com](https://whyitearns.com/answers/ai-developer-tools-revenue)
-- **用Claude Code搭建的应用有了公开收入榜，已有37款提供支付核验收入证明**（opcreport.cn · 已核验原文 · 重要度 3 · 12-12）
-  - 摘要：一个公开排行榜追踪用Claude Code搭建的应用，并展示其支付核验收入。截至12月10日，MissumAI的追踪器列出37款有收入证明的应用。
-  - 为什么重要：它让“AI写应用就能赚钱”的说法有了可查证的样本，对想尝试Vibe Coding的读者可作冷静参照。
-  - 原文：[opcreport.cn](https://opcreport.cn/opc-report-2026-12-11-2000/)
+- **66个微型SaaS中位月收入4394美元，最高者未破1万美元**（whyitearns.com · 已核验原文 · 重要度 3 · 日期未标注）
+  - 摘要：WhyItEarns于2026-12-12更新的TrustMRR支付核验数据显示，其追踪的66个微型SaaS产品月收入中位数为4394美元，最高为Cosmo的9952美元。该数字为收入而非利润。
+  - 为什么重要：它为想做微型SaaS的读者提供了更接近常态的参照：中位数有数千美元，但该样本尚无产品突破月入1万美元。
+  - 原文：[whyitearns.com](https://whyitearns.com/answers/micro-saas-ideas-with-revenue)
+- **AI工具与SaaS类汇总124个AI副业收入案例，涵盖小工具站和浏览器扩展等**（aihustletracker.com · 已核验原文 · 重要度 2 · 日期未标注）
+  - 摘要：该站称每个收入数字都标注证据等级和依据，并提醒个人结果不具典型性。其案例包括用AI构建的小工具站、浏览器扩展、移动应用和订阅软件，收费方式包括订阅、按量和一次性付费。
+  - 为什么重要：对读者而言，它的价值在于可按证据等级核对案例，而不是只凭收入数字判断方向。
+  - 原文：[aihustletracker.com](https://aihustletracker.com/en/tracks/saas/)
 
 ## 个人发展–FDE (2)
 
-- **江苏企业以项目制招聘兼职FDE，称全球相关岗位一年从643个增至5330个**（www.zhaopin.com · 已核验原文 · 重要度 3 · 12-12）
-  - 摘要：招聘称FDE模式由Palantir首创，OpenAI、Anthropic、AWS已相继组建专门的部署团队，全球相关岗位一年内从643个增至5330个，同比增长729%。招聘还称中国制造业AI落地中仅约30%的企业AI项目能跨过POC，真正规模化落地的不足5%，企业最缺能把AI落进业务里的人。
-  - 为什么重要：对想做企业AI落地的人而言，这意味着FDE已从Palantir首创的小众模式变成头部厂商跟进、岗位暴增的赛道，而制造业从POC到规模化的断层正是项目制接单的机会所在。
-  - 原文：[zhaopin.com](https://www.zhaopin.com/jobdetail/CC455709280J40922690613.htm)
-- **厦门维构互联开展FDE企业AI落地服务，可按现场诊断、知识问答、智能体等组合交付**（article.juejin.cn · 已核验原文 · 重要度 2 · 12-12）
-  - 摘要：维构互联开展FDE企业AI落地服务，FDE即Forward Deployed Engineer，中文常称前线部署工程师，服务围绕客户实际流程展开。服务可按现场诊断、企业知识问答、智能体、业务系统集成、试运行和运维交接组合，适合已有明确业务任务、希望让AI在现有岗位、数据与系统条件下可用的团队。
-  - 为什么重要：这给中国读者一个可对照的FDE外包交付清单：不是只卖模型，而是按诊断、问答、智能体、集成到试运行交接的组合把AI嵌进现有岗位与系统。
-  - 原文：[juejin.cn](https://article.juejin.cn/post/7717536720773890057)
+- **中国联通FDE模式助力桐昆集团生产效率提升36%（2026-11-23）**（www.xueqiu.com · 已核验原文 · 重要度 4 · 日期未标注）
+  - 摘要：2026-11-23发布的文章称，中国联通在2026世界互联网大会展示“FDE赋能企业全域业务智能化”，其FDE落地模式已助力桐昆集团生产效率提升36%。FDE即Forward Deployed Engineering，指工程师嵌入客户业务现场，与业务人员一起理解痛点、快速搭建并迭代落地。
+  - 为什么重要：这是国内企业以驻场工程师方式推进AI落地的具体案例，可借鉴其现场交付方法。
+  - 原文：[www.xueqiu.com](https://www.xueqiu.com/3895061310/418159569)
+- **Jetson在纽约招聘Agentic Investigations方向FDE（岗位发布已超14天）**（www.fdepulse.com · 已核验原文 · 重要度 3 · 日期未标注）
+  - 摘要：原文摘录显示，该全职、现场办公岗位位于纽约，Jetson是面向制造与供应链的AI原生controllership平台。原文同时提示岗位发布已超过14天，申请窗口可能已关闭。
+  - 为什么重要：该岗位反映FDE需求正延伸至智能体调查等企业场景，但时效性需谨慎核实。
+  - 原文：[www.fdepulse.com](https://www.fdepulse.com/jobs/jetson-forward-deployed-engineer-fde-6f3376/)
 
-## 优惠–AI 会员 (2)
+## 优惠–AI 会员 (3)
 
-- **2026年12月全球AI会员价格索引：20美元档在13个地区折合104至173元人民币，低价区价差已不大**（cyberdogge.com · 已核验原文 · 重要度 3 · 12-12）
-  - 摘要：该索引以北京时间2026年12月7日核验，覆盖ChatGPT、Claude、Gemini、Grok在13个地区的价格。20美元档折合约104–173元人民币，菲律宾、巴西、土耳其最便宜，文中称低价区已便宜得不多；中国大陆、香港不在ChatGPT与Claude的支持名单内，付款前以官网为准。
-  - 为什么重要：对想跨区订阅的读者可先用这份比价判断是否值得折腾，并先确认所在地区是否在支持名单内。
+- **腾讯Token Plan于12月4日重排13个模型积分抵扣价，DeepSeek一款打3折**（www.token00.com · 仅摘要核对 · 重要度 3 · 日期未标注）
+  - 摘要：摘要称，12月4日00:00腾讯Token Plan将13个模型的积分抵扣价同日重排，其中DeepSeek-V4.1-Flash-1017打到3折。材料未写清其他模型价格及截止时间，订阅前以官网为准。
+  - 为什么重要：国内模型的使用成本直接变化，常用该模型或腾讯Token Plan的读者应按新抵扣价重新核算用量。
+  - 原文：[www.token00.com](https://www.token00.com/token-plan/china-coding-plan-comparison-2026)
+- **12月7日核验：ChatGPT、Claude等20美元档在13个地区折合104–173元**（cyberdogge.com · 已核验原文 · 重要度 3 · 日期未标注）
+  - 摘要：资料核验时间为北京时间2026年12月7日，人民币按12月4日欧洲央行参考汇率折算、仅供比较，实际扣款以账单为准。低价区已便宜得不多，中国大陆、香港不在ChatGPT、Claude公布的支持名单内，付款前请再看官方页面。
+  - 为什么重要：靠低价区订阅的价差正在收窄，读者还需先确认地区支持名单，再决定是否订阅。
   - 原文：[cyberdogge.com](https://cyberdogge.com/index.php/archives/1398/)
-- **2026年12月国内大模型Token价格对比：仅DeepSeek、智谱、Kimi、LongCat现金余额明确承诺不过期**（lnsyyj.github.io · 已核验原文 · 重要度 3 · 12-12）
-  - 摘要：该对比把DeepSeek、智谱GLM、Kimi、通义千问、豆包、MiniMax、LongCat的按量价、资源包和包月套餐放在同一口径比较，并附各家闲时窗口。文中指出，目前只有DeepSeek、智谱、Kimi、美团LongCat的现金余额在官方文档里明确承诺不过期，且这四家的Key可直接交给程序调用。
-  - 为什么重要：这把“充值慢慢用”和包月、资源包区分为三种不同生意，怕余额过期或需长期调用API的读者可据此优先筛选。
-  - 原文：[lnsyyj.github.io](https://lnsyyj.github.io/posts/domestic-llm-token-pricing-comparison/)
+- **12月7日更新：黑五与网络周结束后，仍有AI优惠在售**（howtoai.com · 仅摘要核对 · 重要度 2 · 日期未标注）
+  - 摘要：该汇总更新于2026年12月7日，称Black Friday和Cyber Week已经结束，但仍有若干优惠在售。摘要未写清具体产品、价格和截止时间，购买前以官网为准。
+  - 为什么重要：错过黑五的读者仍可核查在售优惠，但现有信息不足以直接比价下单。
+  - 原文：[howtoai.com](https://howtoai.com/ai-black-friday-deals/)
 
-## 优惠–基建 (2)
+## 优惠–基建 (1)
 
-- **阿里云2026双十二活动12月1日至30日举行，按新客、老客、企业分池介绍服务器权益**（developer.aliyun.com · 仅摘要核对 · 重要度 3 · 12-12）
-  - 摘要：2026年阿里云双十二活动时间为12月1日至12月30日，主会场、千问AI会场、万网会场三会场联动。文章按新客、老客、企业账号分池，介绍服务器权益、百炼订阅与免费试用。
-  - 为什么重要：对计划在双十二期间购买阿里云服务器或试用百炼的读者来说，可按账号类型快速对照权益。
-  - 原文：[developer.aliyun.com](https://developer.aliyun.com/article/1795331)
-- **2026年免费云计算盘点：Oracle、谷歌提供长期免费额度，AWS新客可得100美元试用金**（vuncloud.com · 已核验原文 · 重要度 2 · 12-11）
-  - 摘要：Oracle Always Free Ampere为2个OCPU、12GB内存，两台虚拟机可在免费额度内持续运行；谷歌云e2-micro每月免费时长等于当月小时数，但仅限美国三个区域。AWS新账号注册可得100美元额度，文章提醒大额新客额度不等于永久免费机器。
-  - 为什么重要：对想低成本建站或练手云服务的读者来说，可借此区分能长期运行的免费额度与一次性试用金，避免误以为试用金就是免费机器。
+- **Vuncloud盘点2026免费云：Oracle与Google各有一款可常开的免费虚拟机**（vuncloud.com · 已核验原文 · 重要度 3 · 12-11）
+  - 摘要：Oracle Always Free Ampere为2 OCPUs、12GB；Google Cloud的e2-micro每月免费时长等于当月小时数，但仅限三个美国区域。文章提醒，大额新账户赠金不等于永久机器，并提到AWS注册时赠100美元。
+  - 为什么重要：它把长期免费额度与新账户赠金分开，读者选型时可避免把赠金误当作可长期运行的服务器。
   - 原文：[vuncloud.com](https://vuncloud.com/blog/articles/2026-12-11-global-free-cloud-resources-servers-credits-always-free/2026-12-11-global-free-cloud-resources-servers-credits-always-free.html)
 
 ## 微信干货 (4)
 
-- **语音输入成群内共识：打字跟不上脑子，口喷再回头补**（小晚不在答疑群）
-  - 核心结论：Dora 与润田聊到深度思考时打字手速跟不上脑子、打着打着脑子就断掉；小晚不在分享自己语音输入按下就开始说，闭上眼睛哔哩吧啦；润田也认同应该多口喷，把说话练到和打字一样自然。
-  - 标签：语音输入 · 口喷 · 打字手速 · 深度思考
-  - 原话依据：Dora、润田 12-11 09:37-09:43 在小晚不在答疑群讨论语音输入；小晚不在 09:41 分享语音输入习惯。
-- **海外品牌方集中投放 AI 内容博主，三个预算档位征集报名**（小晚不在答疑群）
-  - 核心结论：小晚不在转发海外品牌方集中投放需求，找能写 AI 产品实操、测评或相关内容的博主，分 200 美元以内、200–500 美元、500–1000 美元三个预算档位，名额比较多；想接单的填表报名（主页链接、粉丝量、报价、微信号与 1–3 条代表作），代表作尽量挑阅读量是粉丝量 10 到 20 倍的爆款帖。
-  - 标签：品牌投放 · AI博主 · 商单 · 报名
-  - 原话依据：小晚不在 12-11 11:49、12:10 两次 @所有人同步投放需求与报名表。
-  - 链接：品牌投放报名表 (https://mcnrwhmnjtez.feishu.cn/base/E25VbhMlNabDT2sqHL9cWU7RnOc)
-- **AI 视频带货变现路径：有人一月出 6000 单**（聪明蛋仔派对 2群 / 聪明蛋仔派对 1群）
-  - 核心结论：泥太甜瓜分享 1 群聊的变现路径：做 AI 视频带货，有人一个月出了 6000 单，单件佣金几块钱不等；轻舟补充钢材视频带货案例，评论区很多人感兴趣也算一种变现方式；群友提醒 AI 视频不投流跑不动，选品时先加商家联系方式问清能否给作品投流。
-  - 标签：AI视频带货 · 变现路径 · 投流 · 选品
-  - 原话依据：泥太甜瓜 12-11 09:54 在 2 群分享 1 群变现路径；轻舟、诗诗、danzel 随后讨论投流与选品。
-  - 链接：钢材视频带货案例 (https://v.douyin.com/-oWKOs3a1kE/)
-- **MiniMax MIM 内测模型申请入口公布，分企业与个人两条通道**（AI coding）
-  - 核心结论：月落星沉分享 MiniMax MIM 内测模型申请入口：企业/机构与个人研究人员两个通道，打开后按页面要求填写身份、研究方向和用途，提交后等官方审核；是否收费、额度和可用模型以申请页及后续协议为准；群友称 MiniMax 最近爆种了，有实力的去申请。
-  - 标签：MiniMax · MIM内测 · 申请入口 · 内测模型
-  - 原话依据：月落星沉 12-11 13:22 在 AI coding 群分享申请入口与填写说明。
-  - 链接：MiniMax MIM 企业/机构申请 (https://platform.minimax.cn/activity/MIM_Companies_Institutions)
+- **分币不掏给 GPT-6.3 做市场调研：免费接口连搜带拆字幕扒评论**（小晚不在答疑群）
+  - 核心结论：小晚不在分享用 GPT-6.3 做了一次市场调研，连搜带拆字幕扒评论跑完 10 次，后台账单显示余额原封不动；其称 100% 免费的现在仅限 Reddit、TikTok、YouTube 三个平台（17 个常用接口开源免订阅，每天免费 200 次），同一个 Key 还能按次调小红书、抖音、亚马逊等 4,200+ 接口，不绑月卡，新号送 $1 试用。赵晨随后在聪明蛋AI自媒体大弟子群称跟着首席助教又学到新知识、要把 monid 装起来。
+  - 标签：市场调研 · 免费接口 · GPT-6.3 · 数据采集
+  - 原话依据：小晚不在 12-12 20:24 在小晚不在答疑群分享调研帖；赵晨 12-12 20:55 在聪明蛋AI自媒体大弟子群回应。
+  - 链接：市场调研原帖 (https://x.com/bbkirstry/status/2131726053370363909?a=jgYXbR4FVWiBCvTCBu8&amp;s=20)
+- **与大佬建联的方法论：先做好自己的事，等链接自然到来**（小晚不在答疑群）
+  - 核心结论：小晚不在称很多人加微信不说话、只说先占个位置，她不理解占位置干什么；她的做法是先做完前面的基建、成为大佬分享过的经验的践行者甚至优秀案例，再被推荐回她们面前，不要太早、让子弹继续飞。群友补充两种可操作路径：线上看到人先等线下见面聊两句当面加、对方有社群或平价品就直接打钱，印象更深；或发现大佬有解决不了的问题时加他、提供一个技术上的解决方案。
+  - 标签：建联 · 个人IP · 基建优先 · 线下见面
+  - 原话依据：小晚不在 12-12 11:05、11:15、11:33 在小晚不在答疑群分享；枕棠 11:30 补充线下加人方法。
+- **科普视频开头与选题：前 3 秒无效话是硬伤，先拆爆款再裂变**（聪明蛋仔派对(2群)）
+  - 核心结论：十三点评群友的医生洗手科普视频：开头前 3 秒都是无效的话，抖音这个赛区前 5 秒阈值被拉得太高；叙事文案在抖音平台无效，开头应先抛反常识钩子、后面再做内容输出。选题上应先浏览 Vibe Coding 动画赛道所有选题、找出前 10 个最爆的，再按方向裂变出自己的选题、找新切口，而不是直接扔一个故事上去；方法论被大面积公开的简单事，本质已经卷到爆。
+  - 标签：科普视频 · 开头钩子 · 选题裂变 · 抖音
+  - 原话依据：十三 12-12 22:19、22:26 在聪明蛋仔派对(2群)点评群友视频；22:25 回应称新手走自己的路纯纯找死。
+- **AI 智能体代理免费带做：五位数六位数客单，私域 B 端可转交合作**（聪明蛋仔派对(2群)）
+  - 核心结论：F 称这两天有好几个群友询问 AI 智能体代理的事，决定免费带大家做；产品客单价五位数六位数都有，涉及短视频矩阵获客、AI 跨境电商、FDE 定制化服务、商业诊断；中小型博主私域 B 端客户多但能力有限无法承接的，可以交给他们合作的公司，佣金丰厚。
+  - 标签：AI智能体代理 · FDE · 私域B端 · 合作佣金
+  - 原话依据：F 12-12 13:59 在聪明蛋仔派对(2群)发布。
 
 ## 微信热点 (3)
 
-- **TRACE 与 SAFE AI 法案：开源模型或面临实名登记与重罚，MiniMax 连夜甩出磁力链接**（哈基米零号远征队）
-  - 核心结论：Ronin_Cheng 12-11 07:21-07:27 转述两项美国法案：TRACE 法案（12 月 9 日提出）将强制 Hugging Face 和 GitHub 登记上传或下载来自中国的强大开放 AI 模型、智能体或网络工具的人，平台最高罚 5 万美元、用户最高罚 1 万美元；SAFE AI 法案规定一旦 CAISI 发出调查结果函即禁止在美国发布模型权重，罚款每天 100 万至 1000 万美元。次日 07:00，投资中国转述：法案提交不到 24 小时，MiniMax 开源负责人直接下场，把自家模型与竞争对手阿里的 Qwen4、DeepSeek、GLM 全打包发了 BT 种子。
-  - 标签：TRACE法案 · SAFE AI法案 · 开源模型 · MiniMax · 磁力链接
-  - 原话依据：Ronin_Cheng 12-11 07:21-07:27 连续转述两项法案要点；投资中国 12-12 07:00 转述 MiniMax 磁力链接事件。
-- **GPT-6.3 Astra 发布，群友庆祝 OpenAI 重回顶峰**（哈基米零号远征队 / 聪明蛋仔派对 2群）
-  - 核心结论：投资中国 12-11 20:52 连发两条庆祝 GPT-6.3 Astra 到来，称终于不用受 Claude 的气；次日灰测消息称 Opus 5.6 与 krypton 都打不过 GPT-6.3 Astra；2 群梦想家补充 6.3 Astra 是 6.2 的 3 倍，价格没变但额度是 3 倍；Richard 用一个 prompt 做出沙暴行动页面，称 gpt 6.3 astra 有点东西。
-  - 标签：GPT-6.3 Astra · OpenAI · 灰测 · 额度
-  - 原话依据：投资中国 12-11 20:52、21:01 在哈基米群庆祝；Ronin_Cheng 12-12 05:04 转述灰测；梦想家、Richard 12-12 07:50-08:29 在 2 群实测。
-- **美股收盘：道指狂泻超 1500 点，AI“鬼故事”拖累纳指跌超 3%，英伟达重挫 5%**（哈基米零号远征队）
-  - 核心结论：投资中国 12-11 08:04 转帖美股收盘消息：道指狂泻超 1500 点，纳指跌超 3%，英伟达重挫 5%，存储股大跌，闪迪跌超 8%，SK 海力士跌超 6%；与当日美联储加息、英伟达风险披露升级同属一条宏观主线。
-  - 标签：美股 · 纳指 · 英伟达 · 加息
-  - 原话依据：投资中国（移动）12-11 08:04 转发美股收盘数据。
+- **GPT-6.3 Astra 全群刷屏：防御性大降、速度与额度成焦点**（哈基米零号远征队 / 小晚不在答疑群 / 聪明蛋仔派对(2群)）
+  - 核心结论：灰测消息称 Opus 5.6 和 krypton 都打不过 GPT-6.3 Astra；群友实测称其防御性掉了一大截但完成质量丝毫不减、沟通更方便，写代码速度与审美明显提升，额度消耗和 6.2sol 差不多；也有人称 gpt6.3 干活效率好低、推上的都是商单。聪明蛋仔派对(2群)宰治称并行跑了五个项目、额度还有 74%，3 倍额度无限火力，明天还有张重置卡过期。
+  - 标签：GPT-6.3 Astra · 灰测 · 防御性 · 额度重置
+  - 原话依据：Ronin_Cheng 12-12 05:04 在哈基米零号远征队转述灰测；春日祈蚕、CloudHu、QingJ、Sanvi 12-12 11:51-18:38 在小晚不在答疑群与哈基米零号远征队实测；宰治 12-12 05:49 在聪明蛋仔派对(2群)分享额度。
+- **TRACE 法案拟在 GitHub 与 Hugging Face 搞实名认证，MiniMax 把竞品模型打包发 BT 种子**（哈基米零号远征队）
+  - 核心结论：投资中国（移动）转述：美国国会刚提交《TRACE法案》，打算在 GitHub 和 Hugging Face 搞实名认证（KYC）封杀中国开源模型；不到 24 小时，MiniMax 的开源负责人直接下场，把磁力链接甩到了  上，配文只有两个字 Save it，且不光给自家模型做种，还把竞争对手阿里的 Qwen4、DeepSeek、GLM 全打包发了 BT 种子。
+  - 标签：TRACE法案 · 开源模型 · MiniMax · 磁力链接
+  - 原话依据：投资中国（移动）12-12 07:00 在哈基米零号远征队转述。
+- **《黑神话：悟空》制作人冯骥体验 GPT-6.3 Astra：真正的大冲击还没开始**（哈基米零号远征队）
+  - 核心结论：投资中国（移动）转述冯骥判断：真正的大冲击还远远没有开始、真正的大风暴还没到岸；哪怕从今天开始全球所有大模型公司停止训练、人类永远无法造出比 GPT-6.3 更聪明的 AI，接下来十年的世界依然可能发生极其剧烈的变化。同群另一条转述称 GPT-6.3 Astra 用纯代码两小时做出了堪比《流浪地球》的科幻短片，3D 影视能力快把视频模型干掉。
+  - 标签：冯骥 · GPT-6.3 Astra · 冲击判断 · 代码生成视频
+  - 原话依据：投资中国（移动）12-12 20:16、20:47 在哈基米零号远征队转述。
 
 ## 微信技术 (4)
 
-- **微信里发消息直接调用电脑上 agy cli，微信办公打通**（海哥和小伙伴们的专属会员群）
-  - 核心结论：追忆似水年华称完善了 AI 助理功能，在微信里发消息可直接调用电脑上的 agy cli 做事，电脑上有完整信息、什么工作都可以做了；做法是电脑跑后台进程，把微信消息转发给电脑上的 antigravity，结果再返回微信；群友追问安全，追忆似水年华称这是微信原生支持的东西，不是第三方 hack；海拉鲁编程客提醒微信限制多，长时间不回消息就不推送，且只能绑定某一个具体项目。
-  - 标签：微信办公 · agy cli · clawbot · antigravity
-  - 原话依据：追忆似水年华 12-11 10:04-11:43 在海哥群分享；海拉鲁编程客、文弱随后讨论限制与安全。
-  - 链接：clawbot 相关讨论 (https://x.com/Fei2411/status/2131231522619568527)
-- **春日祈蚕充 Gemini Ultra，手机对话电脑上的 orca**（小晚不在答疑群）
-  - 核心结论：春日祈蚕称最终充了 Gemini Ultra，因为把 Gemini 网页端也接了；又把 dot 接了 MCP，dot 不用 Codex 也能改本地代码和文件了；现在可以在手机上和 Gemini/dot 与电脑上的 orca 对话；群友补充 Gemini App 也可以操作本地文件。
-  - 标签：Gemini Ultra · dot · MCP · orca · 手机对话电脑
-  - 原话依据：春日祈蚕 12-11 22:52-22:55 在小晚不在答疑群分享；Stu(dy ing) 22:58 补充 Gemini App 可操作本地文件。
-- **Grok bot 做的猫咪模拟游戏小站上线**（聪明蛋仔派对 3群）
-  - 核心结论：左分享 Grok bot 给自己做的猫咪模拟游戏小站，中途让买了个域名就没管了；做法是让它读了哥飞的 X，再结合自己之前想做游戏小站的想法；群友随后称自己的 grok bot 终于能登录了，发邮件回邮件用了一个星期。
-  - 标签：Grok bot · 游戏小站 · 猫咪模拟 · 域名
-  - 原话依据：左 12-11 10:18-10:32 在 3 群分享；聪明的聪明蛋儿 20:52 补充 grok bot 登录经历。
-  - 链接：猫咪模拟游戏小站 (https://catpettingsim.com/)
-- **MiniMax 框架出全局 agent，一个入口管理所有 agent 和工作区**（AI coding）
-  - 核心结论：大熊称 MiniMax 的框架终于出了全局 agent，一个入口管理所有 agent 和工作区；Meh. 提醒全局 agent 感觉会串；群友随后讨论 minimax 订阅重置与重置卡过期自动使用的问题。
-  - 标签：MiniMax · 全局agent · 工作区 · 订阅重置
-  - 原话依据：大熊、Meh. 12-11 13:36-14:08 在 AI coding 群讨论。
+- **还没灰度到 GPT-6.3 Astra，先更新 Codex CLI 到最新版本**（小晚不在答疑群 / 聪明蛋仔派对(1群)）
+  - 核心结论：Dora 多群同步：如果你还没灰度到 6.3astra，请及时更新 codex cli 到最新版本，并给出 mac、win、npm 三种更新命令；好好吃饭睡觉补充没同步 6.3 可把一份「Codex 官方 GPT-6.3 Astra 自主发现、更新与启用提示词」文件丢给 codex 让它解决；黄啊码称如果 codex 中的 GPT 还没升级到 6.3，直接把一段内容发给 codex 让它自动升级即可、亲试好用。聪明蛋仔派对(1群)群友实测更新 cli 后就有了，也有更新了 cli 还是没有的个例。
+  - 标签：Codex CLI · GPT-6.3 Astra · 灰度 · 更新命令
+  - 原话依据：Dora 12-12 09:14、09:16 在小晚不在答疑群发布，09:29 转发至聪明蛋仔派对(1群)；好好吃饭睡觉 09:36、黄啊码（咨询付费）11:43 补充。
+  - 链接：Codex 自动升级提示词原帖 (https://x.com/ama_huangama/status/2131595730116923799)
+- **Codex 持久模式上线，Astra 上下文默认 272k**（哈基米零号远征队）
+  - 核心结论：Jamais Vu 称 Codex 现已提供持久模式（persistent mode），允许模型持续推理、反复验证，在非常复杂的开发和科学问题上可以获得更好表现，需在 Codex 设置（General）中手动打开；一分钟也很厉害了称 Astra 级别的模型上下文默认只有 272k，persistent 感觉是把 harness 中的 goal 或者 loop 功能训练到模型内部了，并发现 6.3 Astra 好像不太喜欢派遣 subagent。
+  - 标签：Codex · persistent mode · 上下文 · subagent
+  - 原话依据：Jamais Vu 12-12 09:01 在哈基米零号远征队发布；一分钟也很厉害了 13:37、14:22、14:42 补充实测。
+- **Antigravity 使用中切换 VPN 也会被封，官方申诉入口与步骤**（小晚不在答疑群）
+  - 核心结论：Dora 称在使用 agy 途中切换 VPN 也会被封；处理顺序是提交官方申诉后才去找人，打开 agy 会弹出几个按钮的验证，点某一个东西会进到网页界面、出现承诺界面，直接点提交按钮，并给出官方申诉地址。
+  - 标签：Antigravity · agy · 封号申诉 · VPN切换
+  - 原话依据：Dora 12-12 18:44、18:47、18:50、18:53 在小晚不在答疑群分享；QingJ 18:48 追问官方申诉是哪个。
+  - 链接：Antigravity 官方申诉 (https://antigravity.google.com/appeal)
+- **Tailscale 私有局域网 + Orca + Termius 构建高可用灾备网络**（聪明蛋仔派对(2群)）
+  - 核心结论：古尘分享当前工作流是 Codex 通过 Orca CLI、orca orchestration 完成，之前是在 Orca 里使用 Codex CLI 指挥其他 agent；将所有的硬件（包括手机）加入 Tailscale 私有局域网，再安装上 Orca 和 Termius（SSH 工具），就可以构建一个「高可用灾备设计」网络（High Availability &amp; Disaster Recovery）。
+  - 标签：Tailscale · Orca · Termius · 多设备协同
+  - 原话依据：古尘 12-12 21:25、21:28 在聪明蛋仔派对(2群)分享。
 
 ## 按群日报
 
 - [小晚不在答疑群 · 今日 5 件事](groups/g-8755b0ad.html)
+- [天才少年团孵化基地 · 今日 4 件事](groups/g-7051f4ad.html)
+- [小晚不在这个群 · 今日 4 件事](groups/g-42fc5ce9.html)
 - [哈基米零号远征队 · 今日 5 件事](groups/g-1444f0bb.html)
 - [聪明蛋仔派对(2群) · 今日 5 件事](groups/g-b028e53d.html)
 - [聪明蛋AI自媒体大弟子 · 今日 5 件事](groups/g-96d76b99.html)
 - [聪明蛋仔派对(1群) · 今日 5 件事](groups/g-e9060458.html)
-- [聪明蛋仔派对(3群) · 今日 4 件事](groups/g-4000f524.html)
+- [聪明蛋仔派对(3群) · 今日 5 件事](groups/g-4000f524.html)
 - [AI coding · 今日 5 件事](groups/g-79f333a3.html)
-- [海哥和小伙伴们的专属会员群 · 今日 5 件事](groups/g-8f54fd09.html)
+- [海哥和小伙伴们的专属会员群 · 今日 3 件事](groups/g-8f54fd09.html)
 
 ## 热榜信号
 
-- 今日热榜第一：中国反无人机体系有多强（头条热度 3132 万）——[头条](https://www.toutiao.com/trending/7718062578408099355/)
-- 与今日主线交叉：热榜无美联储加息／英伟达相关条目；特朗普称普京同意节日期间停火、油价重挫助力纳指反弹与全球重大栏的美联储加息同属宏观线，仅作补充参考；“数”读中央经济工作会议仍在榜——[头条](https://www.toutiao.com/trending/7717841183124308518)
-- 来源：热点看板 2026-12-12 08:40 快照（微博 30 / 头条 30 / B站 30 / 贴吧 20），仅作热度信号，未编入正文。
+- 今日热榜第一：塞尔维亚全国哀悼三天（头条热度 3923 万）——[头条](https://www.toutiao.com/trending/7716844462827376170/)
+- 与今日主线交叉：热榜无美联储加息相关条目；国际金价或将创下十多年来最大跌幅（头条热度 3550 万）与全球重大栏的加息同属宏观线，仅作补充参考——[头条](https://www.toutiao.com/trending/7718105694150951451/)
+- 来源：热点看板 2026-12-13 08:40 快照（微博 30 / 头条 30 / B站 30 / 贴吧 20），仅作热度信号，未编入正文。
 </pre>
   </noscript>
   <script type="text/markdown" id="brief-md-source">
-# 每日日报 · 2026-12-12
+# 每日日报 · 2026-12-13
 
-- 时间窗口：`2026-12-11 03:30:00` -\u003e `2026-12-12 08:39:50`
-- 扫描统计：15 群 / 3441 条 / 568 条保留
+- 时间窗口：`2026-12-12 03:30:00` -\u003e `2026-12-13 08:40:04`
+- 扫描统计：15 群 / 4135 条 / 688 条保留
 - 来源：微信 15 群 + AI HOT + 公共网页搜索
 
 ## 今日主线
 
-今日无单一主线
+美联储加息25个基点，借贷成本升破4%，融资环境进一步收紧
 
 ## 公开摘要
 
-美联储本周反而加息，与特朗普呼吁“大幅”降息的要求方向相反；美国联邦存款保险公司12月10日批准州银行子公司发行稳定币的最终规则，要求两天内兑付并设定500万美元资本要求。英伟达将改为向云服务商交付完整计算机系统并保留所有权，同时要求披露所有终端用户，OpenAI发布的GPT-6.3 Astra在网络安全能力上达到Critical门槛，中国教育部则发布了面向在校学生的AI素养框架。已核验数据显示，66款微型SaaS月收入中位数为4373美元、最高9952美元且无一破万美元，而20款AI开发者工具中位数为12823美元、最高55628美元且11款破万美元。Meta发布的PSIVal基准首版含37个场景，用于评测智能体在数周至数月内达成个人目标的能力，最强模型通过率仅27.6%。
+美联储一致投票加息25个基点，借贷成本本轮首次升破4%，FDIC同时敲定州银行发行稳定币规则。特朗普称美中贸易休战将延长，但材料未说明延长期限或具体条件。OpenAI发布旗舰模型GPT-6.3 Astra，新增持久推理与原生音视频理解，系统卡显示其网络安全能力达到Critical门槛、生化能力达到High门槛；Anthropic则因内部Model 7越过预警阈值，将自动化AI研究的灾难性风险评级上调至“uncertain”。OpenAI 11月几乎全部季度目标未达成，其中一项指标差42%，但仍瞄准2027年IPO。国内落地方面，2026年11月23日发布的文章称，中国联通FDE模式已助力桐昆集团生产效率提升36%。
 
 ## 九屏幕 · 今日第一条
 
-- 父系统·过去：用Claude Code搭建的应用有了公开收入榜，已有[37款提供支付核验收入证明](https://opcreport.cn/opc-report-2026-12-11-2000/)，AI写应用开始能被真实收入核验，不再只靠故事。所以：你骑的是“一人用AI做小产品、收入可核验”这波浪：选方向先查收入证据，没有支付核验数据的方向不进你的小产品线。
-- 父系统·现在：已核验的[20款AI开发者工具](https://whyitearns.com/answers/ai-developer-tools-revenue)中位月收入12823美元、11款破万美元；已核验的[66款微型SaaS](https://whyitearns.com/answers/micro-saas-ideas-with-revenue)中位月收入4373美元、无一破万美元，钱在开发者工具这边，不在泛微型SaaS那边。所以：你往开发者付费工具站，避开泛微型SaaS；下一步先拆那11款破万美元的工具卖给哪类开发者、收什么钱，再定你的切口。
-- 父系统·未来（推演）：收入榜和支付核验若继续公开，开发者选方向会从听故事转向查数据，谁先把收入证据做成入口，谁先拿到这批人。所以：这是跳板，不是死胡同：你这周做的东西必须留收入证据入口，日后接你的小产品线；做成没有证据入口的普通工具，就等于把跳板做成死胡同。
-- 子系统·过去：变了的是收入开始可核验：37款Claude Code应用提供支付核验收入证明，20款AI开发者工具与66款微型SaaS的中位月收入差距已被公开量化，12823美元对4373美元。所以：窗口正在开、而且是现在：数据刚能查，你用一周MVP抢先占“给开发者看收入证据”的位置；等榜单人人会查，这点信息差就没了。
-- 子系统·现在：**开发者缺可核验收入的轻量AI工具方向**（15/15；难度：低（Claude Code加Vercel一周可出MVP）；价值：高（中位月收入12823美元且11款破万美元））20款AI开发者工具中位月收入12823美元，11款破万美元；37款Claude Code应用提供支付核验收入证明。所以：决定：先测，不直接全押。最小第一步：今天列3个候选方向，每条必须挂一条已核验收入证据，挂不上的当场删，只留1个进本周MVP。
-- 子系统·未来（推演）：不做，你的小产品线继续靠感觉选题；做了，测出付费意愿就多一条有收入证据背书的方向线，测不出也只亏一周。所以：截止定在7天内：MVP上线并判定去留，拖过这一周的代价是继续用感觉选题，同时37款榜单样本还在变多，你的信息差每天都在缩小。
-- 子子系统·过去：现成零件你都有：Muse电脑（VM）、Mac、Cloudflare Pages加GitHub发布链、日报站，以及Claude Code和Vercel经验。所以：服务器、发布链、展示站都不用新建，这周你的时间只花在两件事上：选方向的收入证据，和工具本身。
-- 子子系统·现在：最小可测的一块就是中心选出的那1个方向，难度原文：低（Claude Code加Vercel一周可出MVP）。所以：这周只做一步：用Claude Code加Vercel把这1个方向做成能打开、能点证据链接的单页MVP，7天内上线判定；不加登录，不加支付。
-- 子子系统·未来（推演）：这一块测出付费意愿，就长成你小产品线的第一个收费工具；测不出，它沉淀成日报“值得做”的收入证据对照页，不白做。所以：现在只为将来留两样：证据链接结构和用户反馈入口，不为将来多做账号系统、支付和多工具矩阵，测出付费意愿再加。
+- 超系统·过去：[资源] 收入证据已经公开成册：[124个AI副业收入案例](https://aihustletracker.com/en/tracks/saas/)每个数字都标注证据等级和依据，选方向不必再听个案故事，可直接按证据等级筛。
+- 超系统·现在：[资源] 钱的位置已被量化：[20个AI开发者工具](https://whyitearns.com/answers/ai-developer-tools-revenue)中位月收入12850美元、11个超过1万美元；[66个微型SaaS](https://whyitearns.com/answers/micro-saas-ideas-with-revenue)中位月收入4394美元、最高9952美元未破1万美元。资源在开发者工具一侧，不在泛微型SaaS一侧。
+- 系统·现在：[重定义] 真问题不是缺想法，而是独立开发者选AI工具方向时缺可核验收入参照（14/15）。决定：先测。最小第一步：今天用三条已核验收入证据列出候选方向，挂不上收入证据的当场删，只留1个进静态站首版。
+- 子系统·过去：[资源] 现成积木已有：日报站与GitHub加Cloudflare Pages发布链都在跑，静态站上线不需要新建服务器和发布通道。
+- 子系统·现在：[动作] 做按核验收入与证据等级筛选方向的静态站首版：只放20个开发者工具与66个微型SaaS两组对照数据和证据链接，半天内可上线；难点不在建站，在持续核验数据，首版不加登录和支付。
 
 ## 今日必读 (8)
 
-- **特朗普呼吁大幅降息未获理会，美联储本周反而加息**（dukecountry.fm · 已核验原文 · 重要度 4 · 12-11）
-  - 这显示白宫施压并未改变美联储的加息决定，对美元、美股和全球资金成本都有直接影响。
-  - 原文：[dukecountry.fm](https://dukecountry.fm/2026/12/11/morning-bid-dont-fight-the-fed/)
-- **黄仁勋向美国国会表示，英伟达将改为向云服务商交付完整计算机系统并保留所有权，以防芯片转售**（TechCrunch：AI（RSS） · 已核验原文 · 重要度 4 · 12-10）
-  - 这意味着英伟达从出售芯片部件转向出售并管控整机系统，出口管制下高端算力的获取方式和云厂商采购模式可能因此改变。
-  - 原文：[TechCrunch](https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/)
-- **OpenAI 发布 GPT-6.3 Astra 系统卡，网络安全能力达到 Critical 门槛**（OpenAI：部署安全与系统卡（网页） · 已核验原文 · 重要度 4 · 12-11）
-  - 这份系统卡给出前沿模型的安全评估结论，直接关系到 GPT-6.3 Astra 能否及如何部署，对使用它的开发者和企业用户有参考价值。
-  - 原文：[OpenAI](https://deploymentsafety.openai.com/gpt-6-3-astra)
-- **中国教育部发布面向在校学生的AI素养框架**（jasonyiliu.com · 已核验原文 · 重要度 4 · 12-12）
-  - 对中国家长和学生而言，这直接关系到孩子用AI做作业时是真正理解，还是只交出正确答案。
-  - 原文：[jasonyiliu.com](https://jasonyiliu.com/en/ledger/china-ai-literacy-framework-students-parents)
-- **FDIC批准州银行子公司稳定币最终规则，要求两天内兑付并设定500万美元资本要求**（cryptocoinbeat.com · 已核验原文 · 重要度 4 · 12-12）
-  - 这是《GENIUS法案》落地的最终规则之一，意味着州银行子公司发行稳定币有了明确的兑付与资本标准，银行系稳定币将进入更受监管的阶段。
-  - 原文：[cryptocoinbeat.com](https://cryptocoinbeat.com/news)
-- **已核验的66款微型SaaS中位月收入4373美元，最高9952美元、无一破万美元**（whyitearns.com · 已核验原文 · 重要度 4 · 12-12）
-  - 它给想做小产品的读者划出了可核验的收入天花板，避免被个案暴富叙事误导。
-  - 原文：[whyitearns.com](https://whyitearns.com/answers/micro-saas-ideas-with-revenue)
-- **已核验的20款AI开发者工具中位月收入12823美元，最高55628美元、11款破万美元**（whyitearns.com · 已核验原文 · 重要度 4 · 12-12）
-  - 它说明面向开发者的AI工具已形成可核验的付费市场，对有技术背景的独立开发者是更值得优先评估的方向。
-  - 原文：[whyitearns.com](https://whyitearns.com/answers/ai-developer-tools-revenue)
-- **Meta 发布 PSIVal 基准，评测智能体在数周至数月内达成个人目标的能力**（Meta AI：Research Blog（网页） · 仅摘要核对 · 重要度 3 · 12-11）
-  - 长周期个人目标是智能体从单次任务走向日常助手的关键，当前最强模型通过率仅 27.6%，说明这一能力仍未成熟。
-  - 原文：[Meta AI](https://research.meta.ai/blog/psival)
+- **美联储一致投票加息0.25个百分点，借贷成本升破4%**（finobird.com · 已核验原文 · 重要度 5 · 日期未标注）
+  - 借贷成本本轮首次升破4%，标志着融资环境进一步收紧，美元、美股及全球资产定价都将受到影响。
+  - 原文：[finobird.com](https://finobird.com/digest/read/stock-fed-hikes-past-4-as-nvidia-faces-subpoena-2026-12-12/)
+- **特朗普称美中贸易休战将延长**（www.tmgapac.com · 已核验原文 · 重要度 4 · 日期未标注）
+  - 若休战如期延长，将延续美中贸易缓和安排，降低经贸摩擦升级对中国出口与全球供应链的冲击。
+  - 原文：[www.tmgapac.com](https://www.tmgapac.com/eng/analysis/market-insight/morning-brief-2026-12-10)
+- **OpenAI 11月几乎全部季度目标未达成，仍瞄准2027年IPO**（The Decoder：AI News（RSS） · 已核验原文 · 重要度 4 · 12-12）
+  - 头部AI公司的目标达成情况是观察AI商业化及算力投入可持续性的重要信号。
+  - 原文：[The Decoder：AI News（RSS）](https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo/)
+- **Anthropic因内部Model 7触发预警阈值上调自动化AI研究风险**（The Decoder：AI News（RSS） · 已核验原文 · 重要度 4 · 12-11）
+  - 风险评级变化反映自动化AI研究进展已进入Anthropic设定的预警区间。
+  - 原文：[The Decoder：AI News（RSS）](https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold/)
+- **OpenAI 发布 GPT-6.3 Astra，新增持久推理与原生音视频理解**（Latent Space（RSS） · 已核验原文 · 重要度 4 · 12-12）
+  - 这是 OpenAI 当前旗舰的换代发布，长时持久推理与原生音视频把竞争重点进一步推向可持续执行任务的模型形态。
+  - 原文：[Latent Space（RSS）](https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/)
+- **GPT-6.3 Astra 系统卡：网络安全达 Critical、生化能力达 High 门槛**（OpenAI：部署安全与系统卡（网页） · 已核验原文 · 重要度 4 · 12-11）
+  - 同一模型同时触及网络安全 Critical 与生化 High 门槛，提醒读者评估前沿模型时不能只看性能，也要看官方划定的风险等级。
+  - 原文：[OpenAI：部署安全与系统卡（网页）](https://deploymentsafety.openai.com/gpt-6-3-astra)
+- **美联储加息之际，FDIC敲定州银行发行稳定币规则**（phemex.com · 已核验原文 · 重要度 4 · 日期未标注）
+  - 这既把稳定币发行推进到州银行可参与的阶段，也让加密市场同时面对更高利率带来的资金压力。
+  - 原文：[phemex.com](https://phemex.com/vi/news/article/phemex-crypto-market-daily-fed-hike-pressures-crypto-as-fdic-finalizes-stablecoin-rules-dec-12-106437)
+- **中国联通FDE模式助力桐昆集团生产效率提升36%（2026-11-23）**（www.xueqiu.com · 已核验原文 · 重要度 4 · 日期未标注）
+  - 这是国内企业以驻场工程师方式推进AI落地的具体案例，可借鉴其现场交付方法。
+  - 原文：[www.xueqiu.com](https://www.xueqiu.com/3895061310/418159569)
 
-## 值得做 (2)
+## 值得做 (4)
 
-- **工厂缺驻厂落地的FDE外包服务**（难度：中（需驻厂调研与企业获客，一周难出完整MVP）；价值：高（企业付费招聘与外包需求明确）；归属：FDE）
-  - 为什么值得做：江苏企业项目制招兼职FDE，全球岗位一年从643增至5330；厦门维构互联可按诊断、问答、智能体组合交付。
-  - 建议形态：服务——驻厂诊断加知识问答加智能体交付
-  - 证据：[江苏企业以项目制招聘兼职FDE，称全球相关岗位一年从643个增至5330个](https://www.zhaopin.com/jobdetail/CC455709280J40922690613.htm)（已核验原文）；[厦门维构互联开展FDE企业AI落地服务，可按现场诊断、知识问答、智能体等组合交付](https://article.juejin.cn/post/7717536720773890057)（已核验原文）
-- **AI会员与Token价格不透明，怕买贵或余额过期**（难度：低（静态站做比价页，数据公开可整理）；价值：中（比价需求真实但直接付费意愿弱）；归属：小产品）
-  - 为什么值得做：20美元档在13个地区折合104至173元；仅DeepSeek、智谱、Kimi、LongCat现金余额明确承诺不过期。
-  - 建议形态：小产品——AI会员与Token比价工具
-  - 证据：[2026年12月全球AI会员价格索引：20美元档在13个地区折合104至173元人民币，低价区价差已不大](https://cyberdogge.com/index.php/archives/1398/)（已核验原文）；[2026年12月国内大模型Token价格对比：仅DeepSeek、智谱、Kimi、LongCat现金余额明确承诺不过期](https://lnsyyj.github.io/posts/domestic-llm-token-pricing-comparison/)（已核验原文）
+- **AI会员与Token价格多变，用户怕买贵或错过折扣**（难度：低（静态比价站可做，价格需定期更新）；价值：中（省钱需求明确，但付费意愿未验证）；归属：小产品）
+  - 为什么值得做：腾讯Token Plan于12月4日重排13个模型积分抵扣价、DeepSeek一款打3折；20美元档在13个地区折合104–173元，黑五后仍有优惠在售。
+  - 建议形态：工具——AI会员与Token价格对比及变动提醒站
+  - 证据：[12月7日核验：ChatGPT、Claude等20美元档在13个地区折合104–173元](https://cyberdogge.com/index.php/archives/1398/)（已核验原文）；[腾讯Token Plan于12月4日重排13个模型积分抵扣价，DeepSeek一款打3折](https://www.token00.com/token-plan/china-coding-plan-comparison-2026)（仅摘要核对）；[12月7日更新：黑五与网络周结束后，仍有AI优惠在售](https://howtoai.com/ai-black-friday-deals/)（仅摘要核对）
+- **企业缺能驻场把AI智能体落到业务现场的人**（难度：中（一人可启动，但需进场调研与交付）；价值：高（已有生产效率提升36%的企业案例）；归属：FDE）
+  - 为什么值得做：中国联通FDE模式助力桐昆集团生产效率提升36%；Jetson的FDE岗位已发布超14天，需核实时效。
+  - 建议形态：服务——驻场诊断加智能体落地的项目制交付
+  - 证据：[中国联通FDE模式助力桐昆集团生产效率提升36%（2026-11-23）](https://www.xueqiu.com/3895061310/418159569)（已核验原文）；[Jetson在纽约招聘Agentic Investigations方向FDE（岗位发布已超14天）](https://www.fdepulse.com/jobs/jetson-forward-deployed-engineer-fde-6f3376/)（已核验原文）
+- **Astra长时音视频任务缺效果与风险核查工具**（难度：中（需先验证接口成本与安全边界）；价值：中（新能力受关注，但付费需求尚未验证）；归属：小产品）
+  - 为什么值得做：GPT-6.3 Astra新增持久推理与原生音视频理解，Max版登Agent Arena第2；系统卡称网络安全达Critical、生化达High。
+  - 建议形态：工具——自带密钥的Astra音视频任务测试与风险提示页
+  - 证据：[OpenAI 发布 GPT-6.3 Astra，新增持久推理与原生音视频理解](https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/)（已核验原文）；[GPT-6.3 Astra 系统卡：网络安全达 Critical、生化能力达 High 门槛](https://deploymentsafety.openai.com/gpt-6-3-astra)（已核验原文）；[GPT-6.3 Astra (Max) 登上 Agent Arena Index 第 2 名](https://x.com/arena/status/2131883829619290542)（仅摘要核对）
+- **铺量AIGC号难接商单，缺人格化IP定位**（难度：中（IP定位与持续更新需运营积累）；价值：中（商单占比高但无收入金额可核验）；归属：自媒体广告）
+  - 为什么值得做：成都95后用AI做萌宠IP，广告商单占变现约七成；条目称关键是先立人格化IP而非批量生成。
+  - 建议形态：内容——人格化AI萌宠IP账号与商单植入
+  - 证据：[成都95后用AI做萌宠IP，广告商单占变现约七成](https://m.ebrun.com/727286.html)（已核验原文）
 
-## 全球重大 (1)
+## 全球重大 (2)
 
-- **特朗普呼吁大幅降息未获理会，美联储本周反而加息**（dukecountry.fm · 已核验原文 · 重要度 4 · 12-11）
-  - 摘要：12月11日路透专栏写道，特朗普呼吁“大幅”降息的要求本周未获理会。美联储本周反而加息，与总统的要求方向相反。
-  - 为什么重要：这显示白宫施压并未改变美联储的加息决定，对美元、美股和全球资金成本都有直接影响。
-  - 原文：[dukecountry.fm](https://dukecountry.fm/2026/12/11/morning-bid-dont-fight-the-fed/)
+- **美联储一致投票加息0.25个百分点，借贷成本升破4%**（finobird.com · 已核验原文 · 重要度 5 · 日期未标注）
+  - 摘要：在美联储主席凯文·沃什主持下，决策者一致投票将基准利率上调0.25个百分点。借贷成本由此升至4%以上，为本轮周期首次。
+  - 为什么重要：借贷成本本轮首次升破4%，标志着融资环境进一步收紧，美元、美股及全球资产定价都将受到影响。
+  - 原文：[finobird.com](https://finobird.com/digest/read/stock-fed-hikes-past-4-as-nvidia-faces-subpoena-2026-12-12/)
+- **特朗普称美中贸易休战将延长**（www.tmgapac.com · 已核验原文 · 重要度 4 · 日期未标注）
+  - 摘要：12月11日的市场简报称，特朗普表示美中贸易休战将延长。材料未说明延长期限或具体条件。
+  - 为什么重要：若休战如期延长，将延续美中贸易缓和安排，降低经贸摩擦升级对中国出口与全球供应链的冲击。
+  - 原文：[www.tmgapac.com](https://www.tmgapac.com/eng/analysis/market-insight/morning-brief-2026-12-10)
 
-## AI 算力 (1)
+## AI 算力 (3)
 
-- **黄仁勋向美国国会表示，英伟达将改为向云服务商交付完整计算机系统并保留所有权，以防芯片转售**（TechCrunch：AI（RSS） · 已核验原文 · 重要度 4 · 12-10）
-  - 摘要：黄仁勋本月第三次在美国国会作证时宣布，英伟达将转向端到端合规业务模式，向云服务商交付完整计算机系统而非单个部件，并保留系统所有权。英伟达还将要求披露所有终端用户，必要时须获美国商务部许可，并实地检查设备以核实合规情况。
-  - 为什么重要：这意味着英伟达从出售芯片部件转向出售并管控整机系统，出口管制下高端算力的获取方式和云厂商采购模式可能因此改变。
-  - 原文：[TechCrunch](https://techcrunch.com/2026/12/10/here-is-jensen-huangs-plan-to-stop-nvidia-chip-diversion/)
+- **OpenAI 11月几乎全部季度目标未达成，仍瞄准2027年IPO**（The Decoder：AI News（RSS） · 已核验原文 · 重要度 4 · 12-12）
+  - 摘要：2026年12月12日的报道援引《华尔街日报》审阅的数据称，OpenAI 11月几乎全部季度目标未达成，其中一项指标差42%。报道同时称，OpenAI仍瞄准2027年IPO。
+  - 为什么重要：头部AI公司的目标达成情况是观察AI商业化及算力投入可持续性的重要信号。
+  - 原文：[The Decoder：AI News（RSS）](https://the-decoder.com/openai-reportedly-misses-nearly-all-november-targets-while-still-eyeing-a-2027-ipo/)
+- **Anthropic因内部Model 7触发预警阈值上调自动化AI研究风险**（The Decoder：AI News（RSS） · 已核验原文 · 重要度 4 · 12-11）
+  - 摘要：2026年12月11日的报道称，Anthropic在内部Model 7越过预警阈值后，将自动化AI研究的灾难性风险评级上调至“uncertain”。
+  - 为什么重要：风险评级变化反映自动化AI研究进展已进入Anthropic设定的预警区间。
+  - 原文：[The Decoder：AI News（RSS）](https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold/)
+- **分析文章将TRACE Act与Anthropic联系起来并关注开源模型影响**（Hacker News：AI 热帖 · 已核验原文 · 重要度 3 · 12-11）
+  - 摘要：2026年12月11日的文章称，议员Josh Gottheimer与John Moolenaar于12月9日公布TRACE Act，其新闻稿将其定位为应对中国黑客使用AI，并提及Hugging Face。文章还提出，Anthropic首席执行官Dario Amodei希望通过该法案摧毁开源大语言模型。
+  - 为什么重要：该争议直接关系到开源大语言模型的生态与政策环境。
+  - 原文：[Hacker News：AI 热帖](https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants)
 
-## 模型与发布 (2)
+## 模型与发布 (5)
 
-- **OpenAI 发布 GPT-6.3 Astra 系统卡，网络安全能力达到 Critical 门槛**（OpenAI：部署安全与系统卡（网页） · 已核验原文 · 重要度 4 · 12-11）
-  - 摘要：OpenAI 发布 GPT-6.3 Astra，称其为最新前沿推理模型。按其 Preparedness Framework 评估，该模型在网络安全能力上达到 Critical 门槛。
-  - 为什么重要：这份系统卡给出前沿模型的安全评估结论，直接关系到 GPT-6.3 Astra 能否及如何部署，对使用它的开发者和企业用户有参考价值。
-  - 原文：[OpenAI](https://deploymentsafety.openai.com/gpt-6-3-astra)
-- **Meta 发布 PSIVal 基准，评测智能体在数周至数月内达成个人目标的能力**（Meta AI：Research Blog（网页） · 仅摘要核对 · 重要度 3 · 12-11）
-  - 摘要：Meta Superintelligence Labs 发布 PSIVal 评测基准及 Muse 模型表现，用动态模拟环境衡量智能体在数周至数月内达成个人目标的能力，首版含 37 个场景。最强模型 Muse Wonder Full 通过率仅 27.6%，单次成本 $23。
-  - 为什么重要：长周期个人目标是智能体从单次任务走向日常助手的关键，当前最强模型通过率仅 27.6%，说明这一能力仍未成熟。
-  - 原文：[Meta AI](https://research.meta.ai/blog/psival)
+- **OpenAI 发布 GPT-6.3 Astra，新增持久推理与原生音视频理解**（Latent Space（RSS） · 已核验原文 · 重要度 4 · 12-12）
+  - 摘要：OpenAI 在成立 11 周年当天发布旗舰模型 GPT-6.3 Astra，面向 Plus、Pro、Business、Enterprise、Edu 及 API 开放，定位编码、专业工作和设计。官方称其单任务成本显著低于前代，API 定价与 6.2 持平但速度提升约 25%，并新增最长 24 小时的持久推理模式及原生音频、视频理解。
+  - 为什么重要：这是 OpenAI 当前旗舰的换代发布，长时持久推理与原生音视频把竞争重点进一步推向可持续执行任务的模型形态。
+  - 原文：[Latent Space（RSS）](https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/)
+- **GPT-6.3 Astra 系统卡：网络安全达 Critical、生化能力达 High 门槛**（OpenAI：部署安全与系统卡（网页） · 已核验原文 · 重要度 4 · 12-11）
+  - 摘要：OpenAI 的系统卡称，GPT-6.3 Astra 在 Preparedness Framework 下达到网络安全能力的 Critical 门槛。其生物与化学能力与 GPT-6.2 Astra 一样达到 High 门槛，但未达到 Critical 门槛。
+  - 为什么重要：同一模型同时触及网络安全 Critical 与生化 High 门槛，提醒读者评估前沿模型时不能只看性能，也要看官方划定的风险等级。
+  - 原文：[OpenAI：部署安全与系统卡（网页）](https://deploymentsafety.openai.com/gpt-6-3-astra)
+- **GPT-6.3 Astra (Max) 登上 Agent Arena Index 第 2 名**（X：Arena (@arena) · 仅摘要核对 · 重要度 3 · 12-12）
+  - 摘要：Arena 数据显示，GPT-6.3 Astra (Max) 在 Agent Arena Index 排名第 2，前代 6.2 为第 13。OpenAI 由此成为该指数中仅次于 Anthropic 的第 2 名实验室。
+  - 为什么重要：OpenAI 的智能体排名由第 13 跃升至第 2，但仍居 Anthropic 之后，前沿实验室的智能体格局因此明显收紧。
+  - 原文：[X：Arena (@arena)](https://x.com/arena/status/2131883829619290542)
+- **Meta 发布 PSIVal，测智能体数周至数月达成个人目标的能力**（Meta AI：Research Blog（网页） · 仅摘要核对 · 重要度 3 · 12-11）
+  - 摘要：Meta Superintelligence Labs 发布 PSIVal，用动态模拟环境评测智能体在数周至数月内达成个人目标的能力，首版含 37 个场景。最强模型 Muse Wonder Full 通过率仅 27.6%，单次成本 23 美元。
+  - 为什么重要：它把智能体评测从短任务延伸到长周期个人目标，而最高 27.6% 的通过率显示这类能力仍远未成熟。
+  - 原文：[Meta AI：Research Blog（网页）](https://research.meta.ai/blog/psival)
+- **Ai2 与 Google Cloud 训练下一代 Olmo，72.6B MoE 模型预训练 14 万亿 token**（Ai2 / Allen Institute for AI（RSS） · 已核验原文 · 重要度 3 · 12-10）
+  - 摘要：下一代 Olmo 为总参数 72.6B、每 token 激活 4.1B 的混合专家模型，Ai2 与 Google Cloud 用单切片 3072 块 Cloud TPU v4 在 17.8 天内完成 14 万亿 token 预训练。其初步评测与 Olmo 3 32B 相当或更好，训练计算量减少约 70%。
+  - 为什么重要：它以明显更少的训练计算量取得不低于 Olmo 3 32B 的初步表现，为稀疏激活路线的效率价值提供了具体样本。
+  - 原文：[Ai2 / Allen Institute for AI（RSS）](https://allenai.org/blog/google-cloud-neurips)
 
 ## AI 数据 (1)
 
-- **纽约时报就 Grok 起诉 SpaceXSI，争议指向 AI 训练与数据使用**（www.lexology.com · 仅摘要核对 · 重要度 3 · 12-12）
-  - 摘要：纽约时报就 Grok 对 SpaceXSI 提起版权诉讼，争议涉及 AI 训练、网页检索与数据清洗中的版权问题。
-  - 为什么重要：它把版权争议的焦点同时指向 AI 训练、网页检索与数据清洗，关系到 AI 公司获取和使用新闻内容的方式。
-  - 原文：[lexology.com](https://www.lexology.com/library/detail.aspx?g=43794ef6-a562-41ba-a687-0ce0d9893d19)
+- **《纽约时报》就 Grok 复制新闻报道的指控起诉 SpaceX**（www.techrepublic.com · 仅摘要核对 · 重要度 3 · 日期未标注）
+  - 摘要：《纽约时报》称，Grok 复制了其新闻报道并用于学习。该报已就 Grok 涉及的版权主张起诉 SpaceX。
+  - 为什么重要：它使新闻内容能否被 AI 复制用于学习的版权边界成为具体诉讼争议，关系到训练数据来源的合规范围。
+  - 原文：[www.techrepublic.com](https://www.techrepublic.com/article/news-new-york-times-spacex-grok-copyright-lawsuit/)
 
 ## AI 教育 (1)
 
-- **中国教育部发布面向在校学生的AI素养框架**（jasonyiliu.com · 已核验原文 · 重要度 4 · 12-12）
-  - 摘要：中国教育部发布了面向在校学生的AI素养框架。文章开头讲述北京海淀一名家长的经历：孩子一道搁置多日的数学拓展题突然步骤完整、全部做对，家长随即让孩子讲清解题过程。
-  - 为什么重要：对中国家长和学生而言，这直接关系到孩子用AI做作业时是真正理解，还是只交出正确答案。
-  - 原文：[jasonyiliu.com](https://jasonyiliu.com/en/ledger/china-ai-literacy-framework-students-parents)
+- **综述称美国面向学生的AI限制正向州与工会层面转移**（sled.lighthouseadvisory.consulting · 已核验原文 · 重要度 3 · 12-01）
+  - 摘要：Lighthouse Advisory的K–12综述称，这一模式至少得到两个来源支持，相关政策现因学校类型而异。摘录还提到，马里兰州教育委员会曾讨论一项相关决议。
+  - 为什么重要：这显示AI进校园的治理正从学区层面走向更高层级，可为中国读者观察规则制定权和学校类型差异如何影响落地提供参照。
+  - 原文：[sled.lighthouseadvisory.consulting](https://sled.lighthouseadvisory.consulting/streams/k12/editions/2026-12-08?role=delivery&topic=accessibility-workforce)
 
 ## Web3 (2)
 
-- **FDIC批准州银行子公司稳定币最终规则，要求两天内兑付并设定500万美元资本要求**（cryptocoinbeat.com · 已核验原文 · 重要度 4 · 12-12）
-  - 摘要：美国联邦存款保险公司（FDIC，美国银行存款保险机构）董事会12月10日批准了《GENIUS法案》下针对州银行子公司发行稳定币的最终规则。稳定币是与美元等资产挂钩的加密资产，该规则要求两天内兑付、资本要求为500万美元，且不提供转付保障。
-  - 为什么重要：这是《GENIUS法案》落地的最终规则之一，意味着州银行子公司发行稳定币有了明确的兑付与资本标准，银行系稳定币将进入更受监管的阶段。
-  - 原文：[cryptocoinbeat.com](https://cryptocoinbeat.com/news)
-- **SEC提议允许注册券商托管比特币等非证券加密资产，并设60天征求意见期**（bitstream.binary-systems.com · 已核验原文 · 重要度 3 · 12-11）
-  - 摘要：美国证券交易委员会（SEC，美国证券市场监管机构）提议出台新规，允许注册券商（有牌照的证券经纪商）托管比特币等非证券类加密资产。托管即替客户保管资产，该提议将为美国券商提供明确的联邦托管框架，并设有60天征求意见期。
-  - 为什么重要：这意味着美国券商此前缺乏明确的联邦托管框架，提议若落地将让合规券商能更直接地为客户保管加密资产。
-  - 原文：[bitstream.binary-systems.com](https://bitstream.binary-systems.com/2026/12/11/sec-proposes-broker-dealer-crypto-custody-rule-with-60-day-comment-window/)
+- **美联储加息之际，FDIC敲定州银行发行稳定币规则**（phemex.com · 已核验原文 · 重要度 4 · 日期未标注）
+  - 摘要：美国联邦储备委员会（美联储）12月9日加息25个基点（即0.25个百分点）至4.00%—4.25%，并释放2027年再加息两次的信号。美国联邦存款保险公司（FDIC）同时敲定《GENIUS法案》配套规则，允许州银行通过子公司发行稳定币（试图与美元等资产保持等值的加密代币）。
+  - 为什么重要：这既把稳定币发行推进到州银行可参与的阶段，也让加密市场同时面对更高利率带来的资金压力。
+  - 原文：[phemex.com](https://phemex.com/vi/news/article/phemex-crypto-market-daily-fed-hike-pressures-crypto-as-fdic-finalizes-stablecoin-rules-dec-12-106437)
+- **无《CLARITY法案》下，SEC与CFTC仍推进2027年加密规则**（www.tokenmarketcap.org · 已核验原文 · 重要度 3 · 日期未标注）
+  - 摘要：美国证券交易委员会（SEC）与商品期货交易委员会（CFTC）将在没有《CLARITY法案》（一项加密相关法案）的情况下，继续推进面向2027年的加密规则。
+  - 为什么重要：这意味着2027年的合规要求可能先由SEC与CFTC分别推进，法案缺席留下的空白不会等立法补齐才处理。
+  - 原文：[www.tokenmarketcap.org](https://www.tokenmarketcap.org/news/crypto-rules-sec-and-cftc-press-on-for-2027-without-clarity-act)
 
 ## 个人发展–自媒体广告 (1)
 
-- **成都95后一人一台电脑用AI制作猫咪视频，瑞幸、Prada成为其客户**（www.ebrun.com · 仅摘要核对 · 重要度 3 · 12-12）
-  - 摘要：一人一台电脑即可起步，使用Word、剪映和即梦AI制作猫咪视频，一条视频需两三天。该账号被形容为“猫界李子柒”，瑞幸、Prada都成为其客户。
-  - 为什么重要：这是一则低门槛的AI内容创业案例，把一人一台电脑的制作方法与接到瑞幸、Prada合作的结果放在一起，对想低成本起号接广告的读者有直接参考价值。
-  - 原文：[ebrun.com](https://www.ebrun.com/20261201/727286.shtml)
+- **成都95后用AI做萌宠IP，广告商单占变现约七成**（m.ebrun.com · 已核验原文 · 重要度 3 · 日期未标注）
+  - 摘要：创作者一人用Word、剪映和即梦AI制作视频，每条耗时两三天、成本约500至1000元，每月AI工具成本约1万元。账号以三只人格化猫的田园生活为主，变现约70%来自广告商单、30%来自平台激励，月入数万元。
+  - 为什么重要：对想靠AI原生账号接广告的人，这说明关键不是批量生成，而是先立人格化IP、用真实观察积累细节，形成品牌愿付费的辨识度。
+  - 原文：[m.ebrun.com](https://m.ebrun.com/727286.html)
 
 ## 个人发展–小产品 (3)
 
-- **已核验的66款微型SaaS中位月收入4373美元，最高9952美元、无一破万美元**（whyitearns.com · 已核验原文 · 重要度 4 · 12-12）
-  - 摘要：截至2026年12月11日，WhyItEarns追踪的66款微型SaaS中，月收入中位数为4373美元，最高的Cosmo为9952美元，没有一款超过1万美元。数据为TrustMRR支付核验的收入，而非利润。
-  - 为什么重要：它给想做小产品的读者划出了可核验的收入天花板，避免被个案暴富叙事误导。
-  - 原文：[whyitearns.com](https://whyitearns.com/answers/micro-saas-ideas-with-revenue)
-- **已核验的20款AI开发者工具中位月收入12823美元，最高55628美元、11款破万美元**（whyitearns.com · 已核验原文 · 重要度 4 · 12-12）
-  - 摘要：截至2026年12月11日，WhyItEarns追踪的20款AI开发者工具中，月收入中位数为12823美元，最高的Conductor为55628美元，11款超过1万美元。数据为TrustMRR支付核验的收入，而非利润。
-  - 为什么重要：它说明面向开发者的AI工具已形成可核验的付费市场，对有技术背景的独立开发者是更值得优先评估的方向。
+- **20个AI开发者工具中位月收入12850美元，11个超过1万美元**（whyitearns.com · 已核验原文 · 重要度 3 · 日期未标注）
+  - 摘要：WhyItEarns于2026-12-12更新的TrustMRR支付核验数据显示，其追踪的20个AI开发者工具月收入中位数为12850美元，最高为Conductor的55689美元。该数字为收入而非利润。
+  - 为什么重要：对选方向的独立开发者，它表明开发者工具这一细分在核验样本中过半已跨过月入1万美元，不只是小额尝试。
   - 原文：[whyitearns.com](https://whyitearns.com/answers/ai-developer-tools-revenue)
-- **用Claude Code搭建的应用有了公开收入榜，已有37款提供支付核验收入证明**（opcreport.cn · 已核验原文 · 重要度 3 · 12-12）
-  - 摘要：一个公开排行榜追踪用Claude Code搭建的应用，并展示其支付核验收入。截至12月10日，MissumAI的追踪器列出37款有收入证明的应用。
-  - 为什么重要：它让“AI写应用就能赚钱”的说法有了可查证的样本，对想尝试Vibe Coding的读者可作冷静参照。
-  - 原文：[opcreport.cn](https://opcreport.cn/opc-report-2026-12-11-2000/)
+- **66个微型SaaS中位月收入4394美元，最高者未破1万美元**（whyitearns.com · 已核验原文 · 重要度 3 · 日期未标注）
+  - 摘要：WhyItEarns于2026-12-12更新的TrustMRR支付核验数据显示，其追踪的66个微型SaaS产品月收入中位数为4394美元，最高为Cosmo的9952美元。该数字为收入而非利润。
+  - 为什么重要：它为想做微型SaaS的读者提供了更接近常态的参照：中位数有数千美元，但该样本尚无产品突破月入1万美元。
+  - 原文：[whyitearns.com](https://whyitearns.com/answers/micro-saas-ideas-with-revenue)
+- **AI工具与SaaS类汇总124个AI副业收入案例，涵盖小工具站和浏览器扩展等**（aihustletracker.com · 已核验原文 · 重要度 2 · 日期未标注）
+  - 摘要：该站称每个收入数字都标注证据等级和依据，并提醒个人结果不具典型性。其案例包括用AI构建的小工具站、浏览器扩展、移动应用和订阅软件，收费方式包括订阅、按量和一次性付费。
+  - 为什么重要：对读者而言，它的价值在于可按证据等级核对案例，而不是只凭收入数字判断方向。
+  - 原文：[aihustletracker.com](https://aihustletracker.com/en/tracks/saas/)
 
 ## 个人发展–FDE (2)
 
-- **江苏企业以项目制招聘兼职FDE，称全球相关岗位一年从643个增至5330个**（www.zhaopin.com · 已核验原文 · 重要度 3 · 12-12）
-  - 摘要：招聘称FDE模式由Palantir首创，OpenAI、Anthropic、AWS已相继组建专门的部署团队，全球相关岗位一年内从643个增至5330个，同比增长729%。招聘还称中国制造业AI落地中仅约30%的企业AI项目能跨过POC，真正规模化落地的不足5%，企业最缺能把AI落进业务里的人。
-  - 为什么重要：对想做企业AI落地的人而言，这意味着FDE已从Palantir首创的小众模式变成头部厂商跟进、岗位暴增的赛道，而制造业从POC到规模化的断层正是项目制接单的机会所在。
-  - 原文：[zhaopin.com](https://www.zhaopin.com/jobdetail/CC455709280J40922690613.htm)
-- **厦门维构互联开展FDE企业AI落地服务，可按现场诊断、知识问答、智能体等组合交付**（article.juejin.cn · 已核验原文 · 重要度 2 · 12-12）
-  - 摘要：维构互联开展FDE企业AI落地服务，FDE即Forward Deployed Engineer，中文常称前线部署工程师，服务围绕客户实际流程展开。服务可按现场诊断、企业知识问答、智能体、业务系统集成、试运行和运维交接组合，适合已有明确业务任务、希望让AI在现有岗位、数据与系统条件下可用的团队。
-  - 为什么重要：这给中国读者一个可对照的FDE外包交付清单：不是只卖模型，而是按诊断、问答、智能体、集成到试运行交接的组合把AI嵌进现有岗位与系统。
-  - 原文：[juejin.cn](https://article.juejin.cn/post/7717536720773890057)
+- **中国联通FDE模式助力桐昆集团生产效率提升36%（2026-11-23）**（www.xueqiu.com · 已核验原文 · 重要度 4 · 日期未标注）
+  - 摘要：2026-11-23发布的文章称，中国联通在2026世界互联网大会展示“FDE赋能企业全域业务智能化”，其FDE落地模式已助力桐昆集团生产效率提升36%。FDE即Forward Deployed Engineering，指工程师嵌入客户业务现场，与业务人员一起理解痛点、快速搭建并迭代落地。
+  - 为什么重要：这是国内企业以驻场工程师方式推进AI落地的具体案例，可借鉴其现场交付方法。
+  - 原文：[www.xueqiu.com](https://www.xueqiu.com/3895061310/418159569)
+- **Jetson在纽约招聘Agentic Investigations方向FDE（岗位发布已超14天）**（www.fdepulse.com · 已核验原文 · 重要度 3 · 日期未标注）
+  - 摘要：原文摘录显示，该全职、现场办公岗位位于纽约，Jetson是面向制造与供应链的AI原生controllership平台。原文同时提示岗位发布已超过14天，申请窗口可能已关闭。
+  - 为什么重要：该岗位反映FDE需求正延伸至智能体调查等企业场景，但时效性需谨慎核实。
+  - 原文：[www.fdepulse.com](https://www.fdepulse.com/jobs/jetson-forward-deployed-engineer-fde-6f3376/)
 
-## 优惠–AI 会员 (2)
+## 优惠–AI 会员 (3)
 
-- **2026年12月全球AI会员价格索引：20美元档在13个地区折合104至173元人民币，低价区价差已不大**（cyberdogge.com · 已核验原文 · 重要度 3 · 12-12）
-  - 摘要：该索引以北京时间2026年12月7日核验，覆盖ChatGPT、Claude、Gemini、Grok在13个地区的价格。20美元档折合约104–173元人民币，菲律宾、巴西、土耳其最便宜，文中称低价区已便宜得不多；中国大陆、香港不在ChatGPT与Claude的支持名单内，付款前以官网为准。
-  - 为什么重要：对想跨区订阅的读者可先用这份比价判断是否值得折腾，并先确认所在地区是否在支持名单内。
+- **腾讯Token Plan于12月4日重排13个模型积分抵扣价，DeepSeek一款打3折**（www.token00.com · 仅摘要核对 · 重要度 3 · 日期未标注）
+  - 摘要：摘要称，12月4日00:00腾讯Token Plan将13个模型的积分抵扣价同日重排，其中DeepSeek-V4.1-Flash-1017打到3折。材料未写清其他模型价格及截止时间，订阅前以官网为准。
+  - 为什么重要：国内模型的使用成本直接变化，常用该模型或腾讯Token Plan的读者应按新抵扣价重新核算用量。
+  - 原文：[www.token00.com](https://www.token00.com/token-plan/china-coding-plan-comparison-2026)
+- **12月7日核验：ChatGPT、Claude等20美元档在13个地区折合104–173元**（cyberdogge.com · 已核验原文 · 重要度 3 · 日期未标注）
+  - 摘要：资料核验时间为北京时间2026年12月7日，人民币按12月4日欧洲央行参考汇率折算、仅供比较，实际扣款以账单为准。低价区已便宜得不多，中国大陆、香港不在ChatGPT、Claude公布的支持名单内，付款前请再看官方页面。
+  - 为什么重要：靠低价区订阅的价差正在收窄，读者还需先确认地区支持名单，再决定是否订阅。
   - 原文：[cyberdogge.com](https://cyberdogge.com/index.php/archives/1398/)
-- **2026年12月国内大模型Token价格对比：仅DeepSeek、智谱、Kimi、LongCat现金余额明确承诺不过期**（lnsyyj.github.io · 已核验原文 · 重要度 3 · 12-12）
-  - 摘要：该对比把DeepSeek、智谱GLM、Kimi、通义千问、豆包、MiniMax、LongCat的按量价、资源包和包月套餐放在同一口径比较，并附各家闲时窗口。文中指出，目前只有DeepSeek、智谱、Kimi、美团LongCat的现金余额在官方文档里明确承诺不过期，且这四家的Key可直接交给程序调用。
-  - 为什么重要：这把“充值慢慢用”和包月、资源包区分为三种不同生意，怕余额过期或需长期调用API的读者可据此优先筛选。
-  - 原文：[lnsyyj.github.io](https://lnsyyj.github.io/posts/domestic-llm-token-pricing-comparison/)
+- **12月7日更新：黑五与网络周结束后，仍有AI优惠在售**（howtoai.com · 仅摘要核对 · 重要度 2 · 日期未标注）
+  - 摘要：该汇总更新于2026年12月7日，称Black Friday和Cyber Week已经结束，但仍有若干优惠在售。摘要未写清具体产品、价格和截止时间，购买前以官网为准。
+  - 为什么重要：错过黑五的读者仍可核查在售优惠，但现有信息不足以直接比价下单。
+  - 原文：[howtoai.com](https://howtoai.com/ai-black-friday-deals/)
 
-## 优惠–基建 (2)
+## 优惠–基建 (1)
 
-- **阿里云2026双十二活动12月1日至30日举行，按新客、老客、企业分池介绍服务器权益**（developer.aliyun.com · 仅摘要核对 · 重要度 3 · 12-12）
-  - 摘要：2026年阿里云双十二活动时间为12月1日至12月30日，主会场、千问AI会场、万网会场三会场联动。文章按新客、老客、企业账号分池，介绍服务器权益、百炼订阅与免费试用。
-  - 为什么重要：对计划在双十二期间购买阿里云服务器或试用百炼的读者来说，可按账号类型快速对照权益。
-  - 原文：[developer.aliyun.com](https://developer.aliyun.com/article/1795331)
-- **2026年免费云计算盘点：Oracle、谷歌提供长期免费额度，AWS新客可得100美元试用金**（vuncloud.com · 已核验原文 · 重要度 2 · 12-11）
-  - 摘要：Oracle Always Free Ampere为2个OCPU、12GB内存，两台虚拟机可在免费额度内持续运行；谷歌云e2-micro每月免费时长等于当月小时数，但仅限美国三个区域。AWS新账号注册可得100美元额度，文章提醒大额新客额度不等于永久免费机器。
-  - 为什么重要：对想低成本建站或练手云服务的读者来说，可借此区分能长期运行的免费额度与一次性试用金，避免误以为试用金就是免费机器。
+- **Vuncloud盘点2026免费云：Oracle与Google各有一款可常开的免费虚拟机**（vuncloud.com · 已核验原文 · 重要度 3 · 12-11）
+  - 摘要：Oracle Always Free Ampere为2 OCPUs、12GB；Google Cloud的e2-micro每月免费时长等于当月小时数，但仅限三个美国区域。文章提醒，大额新账户赠金不等于永久机器，并提到AWS注册时赠100美元。
+  - 为什么重要：它把长期免费额度与新账户赠金分开，读者选型时可避免把赠金误当作可长期运行的服务器。
   - 原文：[vuncloud.com](https://vuncloud.com/blog/articles/2026-12-11-global-free-cloud-resources-servers-credits-always-free/2026-12-11-global-free-cloud-resources-servers-credits-always-free.html)
 
 ## 微信干货 (4)
 
-- **语音输入成群内共识：打字跟不上脑子，口喷再回头补**（小晚不在答疑群）
-  - 核心结论：Dora 与润田聊到深度思考时打字手速跟不上脑子、打着打着脑子就断掉；小晚不在分享自己语音输入按下就开始说，闭上眼睛哔哩吧啦；润田也认同应该多口喷，把说话练到和打字一样自然。
-  - 标签：语音输入 · 口喷 · 打字手速 · 深度思考
-  - 原话依据：Dora、润田 12-11 09:37-09:43 在小晚不在答疑群讨论语音输入；小晚不在 09:41 分享语音输入习惯。
-- **海外品牌方集中投放 AI 内容博主，三个预算档位征集报名**（小晚不在答疑群）
-  - 核心结论：小晚不在转发海外品牌方集中投放需求，找能写 AI 产品实操、测评或相关内容的博主，分 200 美元以内、200–500 美元、500–1000 美元三个预算档位，名额比较多；想接单的填表报名（主页链接、粉丝量、报价、微信号与 1–3 条代表作），代表作尽量挑阅读量是粉丝量 10 到 20 倍的爆款帖。
-  - 标签：品牌投放 · AI博主 · 商单 · 报名
-  - 原话依据：小晚不在 12-11 11:49、12:10 两次 @所有人同步投放需求与报名表。
-  - 链接：品牌投放报名表 (https://mcnrwhmnjtez.feishu.cn/base/E25VbhMlNabDT2sqHL9cWU7RnOc)
-- **AI 视频带货变现路径：有人一月出 6000 单**（聪明蛋仔派对 2群 / 聪明蛋仔派对 1群）
-  - 核心结论：泥太甜瓜分享 1 群聊的变现路径：做 AI 视频带货，有人一个月出了 6000 单，单件佣金几块钱不等；轻舟补充钢材视频带货案例，评论区很多人感兴趣也算一种变现方式；群友提醒 AI 视频不投流跑不动，选品时先加商家联系方式问清能否给作品投流。
-  - 标签：AI视频带货 · 变现路径 · 投流 · 选品
-  - 原话依据：泥太甜瓜 12-11 09:54 在 2 群分享 1 群变现路径；轻舟、诗诗、danzel 随后讨论投流与选品。
-  - 链接：钢材视频带货案例 (https://v.douyin.com/-oWKOs3a1kE/)
-- **MiniMax MIM 内测模型申请入口公布，分企业与个人两条通道**（AI coding）
-  - 核心结论：月落星沉分享 MiniMax MIM 内测模型申请入口：企业/机构与个人研究人员两个通道，打开后按页面要求填写身份、研究方向和用途，提交后等官方审核；是否收费、额度和可用模型以申请页及后续协议为准；群友称 MiniMax 最近爆种了，有实力的去申请。
-  - 标签：MiniMax · MIM内测 · 申请入口 · 内测模型
-  - 原话依据：月落星沉 12-11 13:22 在 AI coding 群分享申请入口与填写说明。
-  - 链接：MiniMax MIM 企业/机构申请 (https://platform.minimax.cn/activity/MIM_Companies_Institutions)
+- **分币不掏给 GPT-6.3 做市场调研：免费接口连搜带拆字幕扒评论**（小晚不在答疑群）
+  - 核心结论：小晚不在分享用 GPT-6.3 做了一次市场调研，连搜带拆字幕扒评论跑完 10 次，后台账单显示余额原封不动；其称 100% 免费的现在仅限 Reddit、TikTok、YouTube 三个平台（17 个常用接口开源免订阅，每天免费 200 次），同一个 Key 还能按次调小红书、抖音、亚马逊等 4,200+ 接口，不绑月卡，新号送 $1 试用。赵晨随后在聪明蛋AI自媒体大弟子群称跟着首席助教又学到新知识、要把 monid 装起来。
+  - 标签：市场调研 · 免费接口 · GPT-6.3 · 数据采集
+  - 原话依据：小晚不在 12-12 20:24 在小晚不在答疑群分享调研帖；赵晨 12-12 20:55 在聪明蛋AI自媒体大弟子群回应。
+  - 链接：市场调研原帖 (https://x.com/bbkirstry/status/2131726053370363909?a=jgYXbR4FVWiBCvTCBu8&s=20)
+- **与大佬建联的方法论：先做好自己的事，等链接自然到来**（小晚不在答疑群）
+  - 核心结论：小晚不在称很多人加微信不说话、只说先占个位置，她不理解占位置干什么；她的做法是先做完前面的基建、成为大佬分享过的经验的践行者甚至优秀案例，再被推荐回她们面前，不要太早、让子弹继续飞。群友补充两种可操作路径：线上看到人先等线下见面聊两句当面加、对方有社群或平价品就直接打钱，印象更深；或发现大佬有解决不了的问题时加他、提供一个技术上的解决方案。
+  - 标签：建联 · 个人IP · 基建优先 · 线下见面
+  - 原话依据：小晚不在 12-12 11:05、11:15、11:33 在小晚不在答疑群分享；枕棠 11:30 补充线下加人方法。
+- **科普视频开头与选题：前 3 秒无效话是硬伤，先拆爆款再裂变**（聪明蛋仔派对(2群)）
+  - 核心结论：十三点评群友的医生洗手科普视频：开头前 3 秒都是无效的话，抖音这个赛区前 5 秒阈值被拉得太高；叙事文案在抖音平台无效，开头应先抛反常识钩子、后面再做内容输出。选题上应先浏览 Vibe Coding 动画赛道所有选题、找出前 10 个最爆的，再按方向裂变出自己的选题、找新切口，而不是直接扔一个故事上去；方法论被大面积公开的简单事，本质已经卷到爆。
+  - 标签：科普视频 · 开头钩子 · 选题裂变 · 抖音
+  - 原话依据：十三 12-12 22:19、22:26 在聪明蛋仔派对(2群)点评群友视频；22:25 回应称新手走自己的路纯纯找死。
+- **AI 智能体代理免费带做：五位数六位数客单，私域 B 端可转交合作**（聪明蛋仔派对(2群)）
+  - 核心结论：F 称这两天有好几个群友询问 AI 智能体代理的事，决定免费带大家做；产品客单价五位数六位数都有，涉及短视频矩阵获客、AI 跨境电商、FDE 定制化服务、商业诊断；中小型博主私域 B 端客户多但能力有限无法承接的，可以交给他们合作的公司，佣金丰厚。
+  - 标签：AI智能体代理 · FDE · 私域B端 · 合作佣金
+  - 原话依据：F 12-12 13:59 在聪明蛋仔派对(2群)发布。
 
 ## 微信热点 (3)
 
-- **TRACE 与 SAFE AI 法案：开源模型或面临实名登记与重罚，MiniMax 连夜甩出磁力链接**（哈基米零号远征队）
-  - 核心结论：Ronin_Cheng 12-11 07:21-07:27 转述两项美国法案：TRACE 法案（12 月 9 日提出）将强制 Hugging Face 和 GitHub 登记上传或下载来自中国的强大开放 AI 模型、智能体或网络工具的人，平台最高罚 5 万美元、用户最高罚 1 万美元；SAFE AI 法案规定一旦 CAISI 发出调查结果函即禁止在美国发布模型权重，罚款每天 100 万至 1000 万美元。次日 07:00，投资中国转述：法案提交不到 24 小时，MiniMax 开源负责人直接下场，把自家模型与竞争对手阿里的 Qwen4、DeepSeek、GLM 全打包发了 BT 种子。
-  - 标签：TRACE法案 · SAFE AI法案 · 开源模型 · MiniMax · 磁力链接
-  - 原话依据：Ronin_Cheng 12-11 07:21-07:27 连续转述两项法案要点；投资中国 12-12 07:00 转述 MiniMax 磁力链接事件。
-- **GPT-6.3 Astra 发布，群友庆祝 OpenAI 重回顶峰**（哈基米零号远征队 / 聪明蛋仔派对 2群）
-  - 核心结论：投资中国 12-11 20:52 连发两条庆祝 GPT-6.3 Astra 到来，称终于不用受 Claude 的气；次日灰测消息称 Opus 5.6 与 krypton 都打不过 GPT-6.3 Astra；2 群梦想家补充 6.3 Astra 是 6.2 的 3 倍，价格没变但额度是 3 倍；Richard 用一个 prompt 做出沙暴行动页面，称 gpt 6.3 astra 有点东西。
-  - 标签：GPT-6.3 Astra · OpenAI · 灰测 · 额度
-  - 原话依据：投资中国 12-11 20:52、21:01 在哈基米群庆祝；Ronin_Cheng 12-12 05:04 转述灰测；梦想家、Richard 12-12 07:50-08:29 在 2 群实测。
-- **美股收盘：道指狂泻超 1500 点，AI“鬼故事”拖累纳指跌超 3%，英伟达重挫 5%**（哈基米零号远征队）
-  - 核心结论：投资中国 12-11 08:04 转帖美股收盘消息：道指狂泻超 1500 点，纳指跌超 3%，英伟达重挫 5%，存储股大跌，闪迪跌超 8%，SK 海力士跌超 6%；与当日美联储加息、英伟达风险披露升级同属一条宏观主线。
-  - 标签：美股 · 纳指 · 英伟达 · 加息
-  - 原话依据：投资中国（移动）12-11 08:04 转发美股收盘数据。
+- **GPT-6.3 Astra 全群刷屏：防御性大降、速度与额度成焦点**（哈基米零号远征队 / 小晚不在答疑群 / 聪明蛋仔派对(2群)）
+  - 核心结论：灰测消息称 Opus 5.6 和 krypton 都打不过 GPT-6.3 Astra；群友实测称其防御性掉了一大截但完成质量丝毫不减、沟通更方便，写代码速度与审美明显提升，额度消耗和 6.2sol 差不多；也有人称 gpt6.3 干活效率好低、推上的都是商单。聪明蛋仔派对(2群)宰治称并行跑了五个项目、额度还有 74%，3 倍额度无限火力，明天还有张重置卡过期。
+  - 标签：GPT-6.3 Astra · 灰测 · 防御性 · 额度重置
+  - 原话依据：Ronin_Cheng 12-12 05:04 在哈基米零号远征队转述灰测；春日祈蚕、CloudHu、QingJ、Sanvi 12-12 11:51-18:38 在小晚不在答疑群与哈基米零号远征队实测；宰治 12-12 05:49 在聪明蛋仔派对(2群)分享额度。
+- **TRACE 法案拟在 GitHub 与 Hugging Face 搞实名认证，MiniMax 把竞品模型打包发 BT 种子**（哈基米零号远征队）
+  - 核心结论：投资中国（移动）转述：美国国会刚提交《TRACE法案》，打算在 GitHub 和 Hugging Face 搞实名认证（KYC）封杀中国开源模型；不到 24 小时，MiniMax 的开源负责人直接下场，把磁力链接甩到了  上，配文只有两个字 Save it，且不光给自家模型做种，还把竞争对手阿里的 Qwen4、DeepSeek、GLM 全打包发了 BT 种子。
+  - 标签：TRACE法案 · 开源模型 · MiniMax · 磁力链接
+  - 原话依据：投资中国（移动）12-12 07:00 在哈基米零号远征队转述。
+- **《黑神话：悟空》制作人冯骥体验 GPT-6.3 Astra：真正的大冲击还没开始**（哈基米零号远征队）
+  - 核心结论：投资中国（移动）转述冯骥判断：真正的大冲击还远远没有开始、真正的大风暴还没到岸；哪怕从今天开始全球所有大模型公司停止训练、人类永远无法造出比 GPT-6.3 更聪明的 AI，接下来十年的世界依然可能发生极其剧烈的变化。同群另一条转述称 GPT-6.3 Astra 用纯代码两小时做出了堪比《流浪地球》的科幻短片，3D 影视能力快把视频模型干掉。
+  - 标签：冯骥 · GPT-6.3 Astra · 冲击判断 · 代码生成视频
+  - 原话依据：投资中国（移动）12-12 20:16、20:47 在哈基米零号远征队转述。
 
 ## 微信技术 (4)
 
-- **微信里发消息直接调用电脑上 agy cli，微信办公打通**（海哥和小伙伴们的专属会员群）
-  - 核心结论：追忆似水年华称完善了 AI 助理功能，在微信里发消息可直接调用电脑上的 agy cli 做事，电脑上有完整信息、什么工作都可以做了；做法是电脑跑后台进程，把微信消息转发给电脑上的 antigravity，结果再返回微信；群友追问安全，追忆似水年华称这是微信原生支持的东西，不是第三方 hack；海拉鲁编程客提醒微信限制多，长时间不回消息就不推送，且只能绑定某一个具体项目。
-  - 标签：微信办公 · agy cli · clawbot · antigravity
-  - 原话依据：追忆似水年华 12-11 10:04-11:43 在海哥群分享；海拉鲁编程客、文弱随后讨论限制与安全。
-  - 链接：clawbot 相关讨论 (https://x.com/Fei2411/status/2131231522619568527)
-- **春日祈蚕充 Gemini Ultra，手机对话电脑上的 orca**（小晚不在答疑群）
-  - 核心结论：春日祈蚕称最终充了 Gemini Ultra，因为把 Gemini 网页端也接了；又把 dot 接了 MCP，dot 不用 Codex 也能改本地代码和文件了；现在可以在手机上和 Gemini/dot 与电脑上的 orca 对话；群友补充 Gemini App 也可以操作本地文件。
-  - 标签：Gemini Ultra · dot · MCP · orca · 手机对话电脑
-  - 原话依据：春日祈蚕 12-11 22:52-22:55 在小晚不在答疑群分享；Stu(dy ing) 22:58 补充 Gemini App 可操作本地文件。
-- **Grok bot 做的猫咪模拟游戏小站上线**（聪明蛋仔派对 3群）
-  - 核心结论：左分享 Grok bot 给自己做的猫咪模拟游戏小站，中途让买了个域名就没管了；做法是让它读了哥飞的 X，再结合自己之前想做游戏小站的想法；群友随后称自己的 grok bot 终于能登录了，发邮件回邮件用了一个星期。
-  - 标签：Grok bot · 游戏小站 · 猫咪模拟 · 域名
-  - 原话依据：左 12-11 10:18-10:32 在 3 群分享；聪明的聪明蛋儿 20:52 补充 grok bot 登录经历。
-  - 链接：猫咪模拟游戏小站 (https://catpettingsim.com/)
-- **MiniMax 框架出全局 agent，一个入口管理所有 agent 和工作区**（AI coding）
-  - 核心结论：大熊称 MiniMax 的框架终于出了全局 agent，一个入口管理所有 agent 和工作区；Meh. 提醒全局 agent 感觉会串；群友随后讨论 minimax 订阅重置与重置卡过期自动使用的问题。
-  - 标签：MiniMax · 全局agent · 工作区 · 订阅重置
-  - 原话依据：大熊、Meh. 12-11 13:36-14:08 在 AI coding 群讨论。
+- **还没灰度到 GPT-6.3 Astra，先更新 Codex CLI 到最新版本**（小晚不在答疑群 / 聪明蛋仔派对(1群)）
+  - 核心结论：Dora 多群同步：如果你还没灰度到 6.3astra，请及时更新 codex cli 到最新版本，并给出 mac、win、npm 三种更新命令；好好吃饭睡觉补充没同步 6.3 可把一份「Codex 官方 GPT-6.3 Astra 自主发现、更新与启用提示词」文件丢给 codex 让它解决；黄啊码称如果 codex 中的 GPT 还没升级到 6.3，直接把一段内容发给 codex 让它自动升级即可、亲试好用。聪明蛋仔派对(1群)群友实测更新 cli 后就有了，也有更新了 cli 还是没有的个例。
+  - 标签：Codex CLI · GPT-6.3 Astra · 灰度 · 更新命令
+  - 原话依据：Dora 12-12 09:14、09:16 在小晚不在答疑群发布，09:29 转发至聪明蛋仔派对(1群)；好好吃饭睡觉 09:36、黄啊码（咨询付费）11:43 补充。
+  - 链接：Codex 自动升级提示词原帖 (https://x.com/ama_huangama/status/2131595730116923799)
+- **Codex 持久模式上线，Astra 上下文默认 272k**（哈基米零号远征队）
+  - 核心结论：Jamais Vu 称 Codex 现已提供持久模式（persistent mode），允许模型持续推理、反复验证，在非常复杂的开发和科学问题上可以获得更好表现，需在 Codex 设置（General）中手动打开；一分钟也很厉害了称 Astra 级别的模型上下文默认只有 272k，persistent 感觉是把 harness 中的 goal 或者 loop 功能训练到模型内部了，并发现 6.3 Astra 好像不太喜欢派遣 subagent。
+  - 标签：Codex · persistent mode · 上下文 · subagent
+  - 原话依据：Jamais Vu 12-12 09:01 在哈基米零号远征队发布；一分钟也很厉害了 13:37、14:22、14:42 补充实测。
+- **Antigravity 使用中切换 VPN 也会被封，官方申诉入口与步骤**（小晚不在答疑群）
+  - 核心结论：Dora 称在使用 agy 途中切换 VPN 也会被封；处理顺序是提交官方申诉后才去找人，打开 agy 会弹出几个按钮的验证，点某一个东西会进到网页界面、出现承诺界面，直接点提交按钮，并给出官方申诉地址。
+  - 标签：Antigravity · agy · 封号申诉 · VPN切换
+  - 原话依据：Dora 12-12 18:44、18:47、18:50、18:53 在小晚不在答疑群分享；QingJ 18:48 追问官方申诉是哪个。
+  - 链接：Antigravity 官方申诉 (https://antigravity.google.com/appeal)
+- **Tailscale 私有局域网 + Orca + Termius 构建高可用灾备网络**（聪明蛋仔派对(2群)）
+  - 核心结论：古尘分享当前工作流是 Codex 通过 Orca CLI、orca orchestration 完成，之前是在 Orca 里使用 Codex CLI 指挥其他 agent；将所有的硬件（包括手机）加入 Tailscale 私有局域网，再安装上 Orca 和 Termius（SSH 工具），就可以构建一个「高可用灾备设计」网络（High Availability & Disaster Recovery）。
+  - 标签：Tailscale · Orca · Termius · 多设备协同
+  - 原话依据：古尘 12-12 21:25、21:28 在聪明蛋仔派对(2群)分享。
 
 ## 按群日报
 
 - [小晚不在答疑群 · 今日 5 件事](groups/g-8755b0ad.html)
+- [天才少年团孵化基地 · 今日 4 件事](groups/g-7051f4ad.html)
+- [小晚不在这个群 · 今日 4 件事](groups/g-42fc5ce9.html)
 - [哈基米零号远征队 · 今日 5 件事](groups/g-1444f0bb.html)
 - [聪明蛋仔派对(2群) · 今日 5 件事](groups/g-b028e53d.html)
 - [聪明蛋AI自媒体大弟子 · 今日 5 件事](groups/g-96d76b99.html)
 - [聪明蛋仔派对(1群) · 今日 5 件事](groups/g-e9060458.html)
-- [聪明蛋仔派对(3群) · 今日 4 件事](groups/g-4000f524.html)
+- [聪明蛋仔派对(3群) · 今日 5 件事](groups/g-4000f524.html)
 - [AI coding · 今日 5 件事](groups/g-79f333a3.html)
-- [海哥和小伙伴们的专属会员群 · 今日 5 件事](groups/g-8f54fd09.html)
+- [海哥和小伙伴们的专属会员群 · 今日 3 件事](groups/g-8f54fd09.html)
 
 ## 热榜信号
 
-- 今日热榜第一：中国反无人机体系有多强（头条热度 3132 万）——[头条](https://www.toutiao.com/trending/7718062578408099355/)
-- 与今日主线交叉：热榜无美联储加息／英伟达相关条目；特朗普称普京同意节日期间停火、油价重挫助力纳指反弹与全球重大栏的美联储加息同属宏观线，仅作补充参考；“数”读中央经济工作会议仍在榜——[头条](https://www.toutiao.com/trending/7717841183124308518)
-- 来源：热点看板 2026-12-12 08:40 快照（微博 30 / 头条 30 / B站 30 / 贴吧 20），仅作热度信号，未编入正文。
+- 今日热榜第一：塞尔维亚全国哀悼三天（头条热度 3923 万）——[头条](https://www.toutiao.com/trending/7716844462827376170/)
+- 与今日主线交叉：热榜无美联储加息相关条目；国际金价或将创下十多年来最大跌幅（头条热度 3550 万）与全球重大栏的加息同属宏观线，仅作补充参考——[头条](https://www.toutiao.com/trending/7718105694150951451/)
+- 来源：热点看板 2026-12-13 08:40 快照（微博 30 / 头条 30 / B站 30 / 贴吧 20），仅作热度信号，未编入正文。
 
   </script>
   <script data-component="md-parser.js">
@@ -1748,25 +1805,27 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
 
 </script>
 <script data-component="brief-nine-screen.js">
-/* Nine-screen (TRIZ) section renderer: "## 九屏幕 · 今日第一条".
-   Strict validation: exactly 9 cells in fixed order, each with a
-   "。所以：" separator, centre cell with "决定：". Any violation returns
-   null so the whole section is omitted and the rest of the page renders
-   normally — a broken nine-screen must never block the daily brief. */
+/* Nine-screen (TRIZ system operator) section renderer: "## 九屏幕 · 今日第一条".
+   Revised 2026-12-12: the screen exists to analyse a problem — find ignored
+   resources, redefine the problem, name an executable action. Cells that
+   cannot produce one of those are omitted, never filled with speculation.
+   New cell format: "- <格名>：[资源|重定义|动作] <内容>。" Centre cell must
+   carry "决定：做|不做|先测". At least centre + 2 other cells, otherwise the
+   whole section is omitted. The old 9-cell "。所以：" format still parses so
+   re-rendering older briefs does not break. Any violation returns null and
+   the rest of the page renders normally. */
 (function (global) {
   "use strict";
   global.BriefComponents = global.BriefComponents || {};
 
-  var ROWS = ["父系统", "子系统", "子子系统"];
+  var ROWS = ["超系统", "系统", "子系统"];
   var COLS = ["过去", "现在", "未来"];
-  // Fixed cell names in reading order; future column carries the 推演 mark.
-  var EXPECTED = [];
+  var NAMES = [];
   ROWS.forEach(function (row) {
-    COLS.forEach(function (col) {
-      EXPECTED.push(row + "·" + col + (col === "未来" ? "（推演）" : ""));
-    });
+    COLS.forEach(function (col) { NAMES.push(row + "·" + col); });
   });
   var SEP = "。所以：";
+  var TYPES = ["资源", "重定义", "动作"];
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -1775,47 +1834,74 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
     return node;
   }
 
-  // Returns array of 9 {name, fact, so, links} or null when invalid.
+  // Returns {cells: {index: {type, body, so, links}}, count} or null.
   function parseCells(secData) {
     var items = (secData && secData.items) || [];
-    if (items.length !== 9) return null;
-    var cells = [];
-    for (var i = 0; i < 9; i++) {
+    if (items.length < 3 || items.length > 9) return null;
+    var cells = {};
+    var lastIdx = -1;
+    // Row names settled 2026-12-12: 超系统/系统/子系统. Older briefs used
+    // 父系统/子系统/子子系统; map those onto the new rows when re-rendering.
+    var oldStyle = items.some(function (it) {
+      return /^(父系统|子子系统)·/.test(String((it && it.title) || "").trim());
+    });
+    for (var i = 0; i < items.length; i++) {
       var item = items[i];
       if (!item || item.takeaway || item.evidence) return null;
       var raw = String(item.title || "").trim();
-      var prefix = EXPECTED[i] + "：";
-      if (raw.indexOf(prefix) !== 0) return null;
-      var rest = raw.slice(prefix.length).trim();
-      var first = rest.indexOf(SEP);
-      if (first <= 0) return null;
-      if (rest.indexOf(SEP, first + SEP.length) !== -1) return null;
-      var fact = rest.slice(0, first).trim();
-      var so = rest.slice(first + SEP.length).trim();
-      if (!fact || !so) return null;
-      if (fact.indexOf("所以：") !== -1) return null;
-      cells.push({
-        name: EXPECTED[i],
-        fact: fact.replace(/\*\*/g, ""),
-        so: so.replace(/\*\*/g, ""),
+      var m = raw.match(/^([^：]+)：([\s\S]+)$/);
+      if (!m) return null;
+      var name = m[1].replace(/（推演）$/, "").trim();
+      if (oldStyle) {
+        name = name.replace(/^子子系统/, "\u0001")
+                   .replace(/^父系统/, "超系统")
+                   .replace(/^子系统(?=·)/, "系统")
+                   .replace(/^\u0001/, "子系统");
+      }
+      var idx = NAMES.indexOf(name);
+      if (idx === -1 || idx <= lastIdx || cells[idx]) return null;
+      lastIdx = idx;
+      var rest = m[2].trim();
+      var type = null, body = rest, so = null;
+      var tm = rest.match(/^\[(资源|重定义|动作)\]\s*([\s\S]+)$/);
+      if (tm) {
+        type = tm[1];
+        body = tm[2].trim();
+      } else if (items.length === 9) {
+        // Legacy format (full 9 cells only): "<事实>。所以：<行动>。"
+        var first = rest.indexOf(SEP);
+        if (first <= 0) return null;
+        if (rest.indexOf(SEP, first + SEP.length) !== -1) return null;
+        body = rest.slice(0, first).trim();
+        so = rest.slice(first + SEP.length).trim();
+        if (!so) return null;
+      }
+      if (!body) return null;
+      cells[idx] = {
+        type: type,
+        body: body.replace(/\*\*/g, ""),
+        so: so ? so.replace(/\*\*/g, "") : null,
         links: item.links || []
-      });
+      };
     }
-    if (!/决定：(做|不做|先测)/.test(cells[4].so)) return null;
-    return cells;
+    var center = cells[4];
+    if (!center) return null;
+    var centerText = center.body + (center.so || "");
+    if (!/决定：(做|不做|先测)/.test(centerText)) return null;
+    return { cells: cells, count: items.length };
   }
 
   function renderNineScreen(secData, options) {
     var P = global.BriefMdParser;
     var mode = (options && options.mode) || "personal";
     var clean = mode === "share" ? P.redactSensitive : P.stripEmoji;
-    var cells;
+    var parsed;
     try {
-      cells = parseCells(secData);
+      parsed = parseCells(secData);
     } catch (_) {
       return null;
     }
-    if (!cells) return null;
+    if (!parsed) return null;
 
     var sec = el("section", "section-block ns-section");
     sec.id = "section-nine-screen";
@@ -1823,36 +1909,38 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
 
     var head = el("div", "section-head");
     head.appendChild(el("h2", "section-title", clean(secData.title)));
-    var sub = el("span", "section-sub", "9 格");
-    head.appendChild(sub);
+    head.appendChild(el("span", "section-sub", parsed.count + " 格"));
     sec.appendChild(head);
-    sec.appendChild(el("p", "ns-axis", "横轴：过去 → 现在 → 未来　·　纵轴：父系统 → 子系统 → 子子系统　·　每格：事实 + 所以"));
+    sec.appendChild(el("p", "ns-axis", "横轴：过去 → 现在 → 未来　·　纵轴：超系统 → 系统 → 子系统　·　每格：资源 / 重定义 / 动作，空格即无据"));
 
     var grid = el("div", "ns-grid");
-    cells.forEach(function (cell, idx) {
+    for (var idx = 0; idx < 9; idx++) {
       var row = ROWS[Math.floor(idx / 3)];
       var col = COLS[idx % 3];
       var isCenter = idx === 4;
-      var box = el("div", "ns-cell" + (isCenter ? " ns-cell-center" : ""));
+      var cell = parsed.cells[idx];
+      var box = el("div", "ns-cell" + (isCenter ? " ns-cell-center" : "") + (cell ? "" : " ns-cell-empty"));
       var pos = el("div", "ns-pos", (isCenter ? "中心 · " : "") + row + " · " + col);
-      if (col === "未来") pos.appendChild(el("span", "ns-tag", "推演"));
+      if (cell && cell.type) pos.appendChild(el("span", "ns-tag", cell.type));
       box.appendChild(pos);
-      box.appendChild(el("p", "ns-fact", clean(cell.fact) + "。"));
-      var validLinks = (cell.links || []).filter(function (lk) { return lk && P.safeUrl(lk.url); });
-      if (validLinks.length) {
-        var lkWrap = el("p", "ns-links");
-        validLinks.forEach(function (lk) {
-          var a = el("a", "ns-link", clean(lk.label || "打开链接"));
-          a.href = P.safeUrl(lk.url);
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          lkWrap.appendChild(a);
-        });
-        box.appendChild(lkWrap);
+      if (cell) {
+        box.appendChild(el("p", "ns-fact", clean(cell.body)));
+        var validLinks = (cell.links || []).filter(function (lk) { return lk && P.safeUrl(lk.url); });
+        if (validLinks.length) {
+          var lkWrap = el("p", "ns-links");
+          validLinks.forEach(function (lk) {
+            var a = el("a", "ns-link", clean(lk.label || "打开链接"));
+            a.href = P.safeUrl(lk.url);
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            lkWrap.appendChild(a);
+          });
+          box.appendChild(lkWrap);
+        }
+        if (cell.so) box.appendChild(el("p", "ns-so", "所以：" + clean(cell.so)));
       }
-      box.appendChild(el("p", "ns-so", "所以：" + clean(cell.so)));
       grid.appendChild(box);
-    });
+    }
     sec.appendChild(grid);
     return sec;
   }
