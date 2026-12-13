@@ -167,6 +167,13 @@ html, body {
   border-right: 2px solid var(--brief-bg); border-bottom: 2px solid var(--brief-bg); transform: rotate(40deg) translate(-1px, -1px);
 }
 
+.fav-btn {
+  flex: 0 0 36px; width: 36px; height: 36px; min-width: 36px; min-height: 36px; padding: 0;
+  border: none; background: transparent; cursor: pointer; font-size: 18px; line-height: 1;
+  color: var(--brief-ink-muted); display: inline-flex; align-items: center; justify-content: center;
+}
+.fav-btn[aria-pressed="true"] { color: var(--brief-accent); }
+
 .item-trigger {
   flex: 1 1 auto; min-width: 0; min-height: 36px; padding: 6px 4px; border: none; background: transparent;
   color: inherit; text-align: left; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 3px;
@@ -1246,8 +1253,16 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
       var evId = "ev-" + iid;
       var evidenceText = P.stripEmoji(item.evidence || "");
       li.setAttribute("data-search", [titleText, takeawayText, sourcesText, tagsText, evidenceText].join(" ").toLowerCase());
+      li.setAttribute("data-title", titleText);
+      li.setAttribute("data-tags", (item.tags || []).map(P.stripEmoji).filter(Boolean).join(","));
 
       var line = el("div", "item-line");
+      var fav = el("button", "fav-btn", "☆");
+      fav.type = "button";
+      fav.setAttribute("aria-pressed", "false");
+      fav.setAttribute("aria-label", "收藏");
+      fav.title = "收藏";
+      line.appendChild(fav);
       var trig = el("button", "item-trigger");
       trig.type = "button";
       trig.setAttribute("aria-expanded", "false");
@@ -1763,6 +1778,70 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
     writeJson("wechat_brief_episodes_v1", list);
   }
 
+  /* Behavior loop: favorite/expand/link events feed next-day topic weights.
+     Only the authenticated internal page reports (cookie is scoped to
+     /internal); share/local copies never send. Unsent events queue in
+     localStorage and flush on the next internal visit, so nothing is lost
+     while the endpoint is unavailable. */
+  var BEHAVIOR_QUEUE = "wechat_brief_behavior_queue_v1";
+  var FAVORITES_KEY = "wechat_brief_favorites_v1";
+
+  function behaviorEnabled() {
+    return location.pathname.indexOf("/internal") === 0;
+  }
+
+  function flushBehavior() {
+    if (!behaviorEnabled()) return;
+    var queue = readJson(BEHAVIOR_QUEUE, []);
+    if (!queue.length) return;
+    var batch = queue.slice(0, 50);
+    fetch("/internal/behavior", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ events: batch }),
+      credentials: "same-origin",
+      keepalive: true
+    }).then(function (r) {
+      if (!r.ok) return;
+      var rest = readJson(BEHAVIOR_QUEUE, []).slice(batch.length);
+      writeJson(BEHAVIOR_QUEUE, rest);
+      if (rest.length) flushBehavior();
+    }).catch(function () {});
+  }
+
+  function logBehavior(date, type, row) {
+    if (!row) return;
+    var ev = {
+      ts: new Date().toISOString(),
+      date: date,
+      type: type,
+      section: row.getAttribute("data-section") || "",
+      item: row.getAttribute("data-item-id") || "",
+      title: (row.getAttribute("data-title") || "").slice(0, 200),
+      tags: (row.getAttribute("data-tags") || "").split(",").filter(Boolean).slice(0, 8)
+    };
+    var queue = readJson(BEHAVIOR_QUEUE, []);
+    queue.push(ev);
+    if (queue.length > 500) queue = queue.slice(queue.length - 500);
+    writeJson(BEHAVIOR_QUEUE, queue);
+    flushBehavior();
+  }
+
+  function favKey(date, row) {
+    return date + "|" + (row.getAttribute("data-section") || "") + "|" +
+      (row.getAttribute("data-item-id") || "");
+  }
+
+  function syncFavButtons(stageEl, date) {
+    var favs = readJson(FAVORITES_KEY, {});
+    stageEl.querySelectorAll(".fav-btn").forEach(function (btn) {
+      var row = btn.closest(".item-row");
+      var on = Boolean(row && favs[favKey(date, row)]);
+      btn.setAttribute("aria-pressed", String(on));
+      btn.textContent = on ? "★" : "☆";
+    });
+  }
+
   function mount(stageEl, mdText, options) {
     var P = global.BriefMdParser;
     var C = global.BriefComponents;
@@ -1952,8 +2031,11 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
 
     ctx.customNotes.forEach(prependCustomTodo);
     ctx.syncTodoCounters = syncTodoCounters;
+    ctx.stageEl = stageEl;
     activeCtx = ctx;
     syncTodoCounters();
+    syncFavButtons(stageEl, doc.date);
+    flushBehavior();
 
     if (!globalEventsBound) {
       globalEventsBound = true;
@@ -1968,6 +2050,35 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
           logEpisode(activeCtx.doc.date, "ui.todo_toggle", tid + ":" + Boolean(activeCtx.doneMap[tid]));
           return;
         }
+        var favBtn = e.target && e.target.closest ? e.target.closest(".fav-btn") : null;
+        if (favBtn) {
+          var favRow = favBtn.closest(".item-row");
+          if (favRow) {
+            var favs = readJson(FAVORITES_KEY, {});
+            var key = favKey(activeCtx.doc.date, favRow);
+            var nowOn = !favs[key];
+            if (nowOn) {
+              favs[key] = {
+                ts: new Date().toISOString(),
+                title: favRow.getAttribute("data-title") || "",
+                section: favRow.getAttribute("data-section") || "",
+                tags: (favRow.getAttribute("data-tags") || "").split(",").filter(Boolean)
+              };
+            } else {
+              delete favs[key];
+            }
+            writeJson(FAVORITES_KEY, favs);
+            syncFavButtons(activeCtx.stageEl, activeCtx.doc.date);
+            logBehavior(activeCtx.doc.date, nowOn ? "favorite" : "unfavorite", favRow);
+            logEpisode(activeCtx.doc.date, "ui.favorite", key + ":" + nowOn);
+          }
+          return;
+        }
+        var link = e.target && e.target.closest ? e.target.closest(".evidence-link") : null;
+        if (link) {
+          logBehavior(activeCtx.doc.date, "link", link.closest(".item-row"));
+          return;
+        }
         var trig = e.target && e.target.closest ? e.target.closest(".item-trigger") : null;
         if (trig && trig.tagName === "BUTTON") {
           var evId = trig.getAttribute("aria-controls");
@@ -1977,6 +2088,7 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
             evEl.hidden = !willOpen;
             trig.setAttribute("aria-expanded", String(willOpen));
             logEpisode(activeCtx.doc.date, "ui.item_expand", evId + ":" + willOpen);
+            if (willOpen) logBehavior(activeCtx.doc.date, "expand", trig.closest(".item-row"));
           }
         }
       });
