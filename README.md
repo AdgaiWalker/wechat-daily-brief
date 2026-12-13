@@ -93,7 +93,7 @@
 1:30–2:00  打开你的站，核对第一份日报：每条能点回原文
 ```
 
-以上时间为估算，尚未实测；陌生人测试 0 人跑过，见 VERIFICATION-GAPS.md G6。
+以上时间为估算，尚未实测；陌生人测试 0 人跑过（2026-12-13 只做过内部预演：样本渲染与 13 项测试跑通），见 VERIFICATION-GAPS.md G6。
 
 完整分步说明见 **[SETUP.md](SETUP.md)**。2 小时的定义是：**从没见过这个系统的人，零帮助，跑出第一份属于他自己的日报**——这是本产品的验收标准，不是口号。
 
@@ -199,7 +199,7 @@ rm -rf ~/Documents/wechat-daily-brief/ ~/.config/wechat-daily-brief.json
 
 ## 快速开始（给已经读完上面的人）
 
-**依赖：纯 Python 标准库。** `scripts/render_daily_brief.py` 与 `scripts/collect_daily_brief.py` 只 import 标准库（argparse、json、re、sqlite3 等），不需要 `pip install` 任何东西；Python 3.10+ 即可。前端组件零依赖（`web/components/`），不需要 Node。
+**依赖：Python 3.10+ 标准库。** `scripts/render_daily_brief.py` 与 `scripts/collect_daily_brief.py` 只 import 标准库（argparse、json、re、sqlite3 等），不需要 `pip install` 任何东西。前端组件零依赖（`web/components/`），不需要 Node。唯一例外：默认生成的脱敏分享长图 PNG 需要本机有 Chrome / Chromium；没有就给渲染命令加 `--no-screenshot`（下面样本命令已加），HTML 照常生成。
 
 ### 第一条路：不用微信，先跑样本（推荐先走这条）
 
@@ -207,17 +207,18 @@ rm -rf ~/Documents/wechat-daily-brief/ ~/.config/wechat-daily-brief.json
 
 ```bash
 # 1. 用仓库自带的脱敏样本渲染一遍（虚构内容，无真实群名/人名）
-# --no-screenshot：跳过 PNG 截图（截图需要本机 Chrome/Chromium，没有也不影响出页面）
+#    --no-screenshot：不生成分享长图 PNG，因此不需要 Chrome/Chromium；
+#    想连长图一起生成且本机有 Chrome，去掉这个参数即可
 python3 scripts/render_daily_brief.py --md briefs/sample.md --no-screenshot
 
 # 2. 打开生成的 HTML 看页面是否正常
 open ~/Documents/wechat-daily-brief/2026-01-01.html   # Linux 用 xdg-open
 
-# 3. 跑测试
+# 3. 跑测试（13 项，约 90 秒，跑得慢是正常的，不要中途杀掉）
 python3 -m unittest discover -s tests -v
 ```
 
-样本能出页面 = 模板链路可用。然后把你自己的日报 Markdown 按 `briefs/YYYY-MM-DD.md` 命名放进 `briefs/` 并 push（见下面“两条发布路径”），或先按 [DEPLOY.md](DEPLOY.md) 把站部署起来。
+样本能出页面 = 模板链路可用。然后把你自己的日报 Markdown 按 `briefs/YYYY-MM-DD.md` 命名放进 `briefs/` 并 push（见下面“发布路径”），或先按 [DEPLOY.md](DEPLOY.md) 把站部署起来。
 
 ### 第二条路：接微信源（可选）
 
@@ -235,15 +236,16 @@ python3 scripts/collect_daily_brief.py --date 2026-12-07 --until-now
 # 3. 由模型读取 ~/Documents/wechat-daily-brief/sources/2026-12-07-pack.md
 #    生成 ~/Documents/wechat-daily-brief/2026-12-07.md（日期同样替换）
 
-# 4. 一步渲染组件化离线 HTML、Markdown 与脱敏分享长图 PNG
+# 4. 一步渲染组件化离线 HTML、Markdown 与脱敏分享长图 PNG（长图需要 Chrome/Chromium，
+#    没有就加 --no-screenshot；产物在 ~/Documents/wechat-daily-brief/ 下，是含待办/日程的个人版）
 python3 scripts/render_daily_brief.py --md ~/Documents/wechat-daily-brief/2026-12-07.md
 ```
 
-### 两条发布路径（分主次，别混用）
+### 发布路径
 
 - **推荐：推 `briefs/YYYY-MM-DD.md`，走 workflow。** push 到 `main` 后，`.github/workflows/daily-brief.yml` 自动渲染脱敏分享版到 `site/index.html` 并提交，Cloudflare Pages 随即部署；每天 08:39（Asia/Shanghai）也会定时跑一次。你只管合成 Markdown，渲染发布全自动。
-- **备选：自己渲染后直接推 `site/index.html`。** 本地跑 `render_daily_brief.py` 生成 HTML，手动提交 `site/`。适合想完全控制页面、或 workflow 不可用时。
-- **不会互相覆盖的规则：** workflow 只在 `briefs/<今天日期>.md` 存在时才渲染并覆盖 `site/index.html`；当天没有对应 Markdown 时它直接跳过，不动 `site/`。所以走备选路径的那天，不要同时往 `briefs/` 放当天的 Markdown——放了，workflow 渲染的版本会覆盖你手动推的版本。同一天只选一条路。
+- **不要把本地渲染的 HTML 直接推成 `site/index.html`。** 本地 `render_daily_brief.py` 产物在 `~/Documents/wechat-daily-brief/<日期>.html`，是**个人版**，含待办与日程；公开站只能放 workflow 渲染的脱敏分享版。workflow 不可用时就等它恢复，或手动在 GitHub Actions 页面触发 `daily-brief` workflow，不要用个人版顶替。
+- **不会互相覆盖的规则：** workflow 只在 `briefs/<今天日期>.md` 存在时才渲染并覆盖 `site/index.html`；当天没有对应 Markdown 时它直接跳过，不动 `site/`。文件名日期不是今天（Asia/Shanghai）的 Markdown 不会被发布。
 
 部署到线上见 [DEPLOY.md](DEPLOY.md)；从零到第一份日报的完整步骤见 [SETUP.md](SETUP.md)。
 

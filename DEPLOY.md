@@ -34,7 +34,7 @@
 2. 打开 Cloudflare 面板 → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**。
 3. 选 GitHub，授权 Cloudflare 读取你的仓库（只读授权给这一个 Fork 仓库即可），选中你 Fork 出来的 `wechat-daily-brief`。
 4. 生产分支填 `main`。**Framework preset 选 None（或留空）。Build command 留空。Build output directory 填 `site`。** 这三项填错站就跑不起来；对照上表核对。
-5. 点 **Save and Deploy**。第一次部署 1–3 分钟。成功后你会得到一个 `https://<你的项目名>.pages.dev` 地址，打开它，应该看到一份日报（Fork 时仓库里 `site/index.html` 是 Thompson 2026-12-11 的那份——**那是他的示例内容，不是你的日报**；换成你自己的见 [SETUP.md](SETUP.md)）。
+5. 点 **Save and Deploy**。第一次部署 1–3 分钟。成功后你会得到一个 `https://<你的项目名>.pages.dev` 地址，打开它，应该看到一份日报（Fork 时仓库里 `site/index.html` 是 Thompson 自带的那份——**那是他的内容，不是你的日报**；换成你自己的见 [SETUP.md](SETUP.md)）。
 6. （可选）绑你自己的域名：在 Pages 项目 → **Custom domains** → **Set up a custom domain**，按提示加一条 CNAME 到 `<你的项目名>.pages.dev`，在你的域名 DNS 处做同样一条记录；Cloudflare 侧用 proxied（橙色云朵）即可。Thompson 的 `report.goodloop.si` 就是这么绑的。
 
 **验证部署成功的标准：**
@@ -43,13 +43,13 @@
 - [ ] 页面能正常滚动、无空白区块
 - [ ] 改动 `site/index.html` 后推到 `main`，几分钟内线上跟着变（自动构建生效）
 
-## 两条发布路径（分主次，别混用）
+## 发布路径
 
-站部署好之后，每天更新内容有两条路：
+站部署好之后，每天这样更新内容：
 
 - **推荐：推 `briefs/YYYY-MM-DD.md`，走 workflow。** 把合成好的日报 Markdown 按日期命名放进 `briefs/` 并 push 到 `main`，`.github/workflows/daily-brief.yml` 自动渲染脱敏分享版到 `site/index.html` 并提交，Pages 随即部署（每天 08:39 Asia/Shanghai 也会定时跑一次）。先想验证渲染，可用仓库自带的脱敏样本 `briefs/sample.md` 本地跑一遍（见 README 快速开始），样本不会被 workflow 当成当日日报发布。
-- **备选：自己渲染后直接推 `site/index.html`。** 本地跑 `scripts/render_daily_brief.py` 生成 HTML，手动提交 `site/`。适合想完全控制页面、或 workflow 不可用时。
-- **不会互相覆盖的规则：** workflow 只在 `briefs/<今天日期>.md` 存在时才渲染并覆盖 `site/index.html`；当天没有对应 Markdown 时它直接跳过，不动 `site/`。所以走备选路径的那天，不要同时往 `briefs/` 放当天的 Markdown——放了，workflow 渲染的版本会覆盖你手动推的版本。同一天只选一条路。
+- **不要把本地渲染的 HTML 直接推成 `site/index.html`。** 本地 `scripts/render_daily_brief.py` 产物在 `~/Documents/wechat-daily-brief/<日期>.html`，是含待办/日程的个人版；公开站只能放 workflow 渲染的脱敏分享版。workflow 不可用时手动在 GitHub Actions 页面触发 `daily-brief`，不要用个人版顶替。
+- **不会互相覆盖的规则：** workflow 只在 `briefs/<今天日期>.md` 存在时才渲染并覆盖 `site/index.html`；当天没有对应 Markdown 时它直接跳过，不动 `site/`。文件名日期不是今天（Asia/Shanghai）的 Markdown 不会被发布。
 
 ## 路径 B：本地预览（不部署，先看一眼）
 
