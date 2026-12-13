@@ -207,7 +207,8 @@ rm -rf ~/Documents/wechat-daily-brief/ ~/.config/wechat-daily-brief.json
 
 ```bash
 # 1. 用仓库自带的脱敏样本渲染一遍（虚构内容，无真实群名/人名）
-python3 scripts/render_daily_brief.py --md briefs/sample.md
+# --no-screenshot：跳过 PNG 截图（截图需要本机 Chrome/Chromium，没有也不影响出页面）
+python3 scripts/render_daily_brief.py --md briefs/sample.md --no-screenshot
 
 # 2. 打开生成的 HTML 看页面是否正常
 open ~/Documents/wechat-daily-brief/2026-01-01.html   # Linux 用 xdg-open
