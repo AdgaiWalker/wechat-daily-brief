@@ -1766,7 +1766,15 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
       var evidenceText = P.stripEmoji(item.evidence || "");
       li.setAttribute("data-search", [titleText, takeawayText, sourcesText, tagsText, evidenceText].join(" ").toLowerCase());
       li.setAttribute("data-title", titleText);
-      li.setAttribute("data-tags", (item.tags || []).map(P.stripEmoji).filter(Boolean).join(","));
+      // Section key is cleanId(title): Chinese titles collapse to "sec", so
+      // behavior events must carry the real title, not the key.
+      li.setAttribute("data-section", secData.title || secKey);
+      var behaviorTags = (item.tags || []).map(P.stripEmoji).filter(Boolean);
+      var firstSource = ((item.sources || [])[0] || "").split(/[：:·]/)[0].trim();
+      if (firstSource && !/重要度|已核验|^\d/.test(firstSource)) {
+        behaviorTags.push("来源:" + P.stripEmoji(firstSource));
+      }
+      li.setAttribute("data-tags", behaviorTags.join(","));
 
       var line = el("div", "item-line");
       var fav = el("button", "fav-btn", "☆");
@@ -2323,6 +2331,15 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
 
   function logBehavior(date, type, row) {
     if (!row) return;
+    if (type === "expand" || type === "link") {
+      // Once per item per day: repeated opens must not inflate weights.
+      var seenKey = "wechat_brief_behavior_seen_" + date;
+      var seen = readJson(seenKey, {});
+      var seenId = type + "|" + favKey(date, row);
+      if (seen[seenId]) return;
+      seen[seenId] = 1;
+      writeJson(seenKey, seen);
+    }
     var ev = {
       ts: new Date().toISOString(),
       date: date,
