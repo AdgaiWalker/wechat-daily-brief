@@ -1794,7 +1794,7 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
       credentials: "same-origin",
       keepalive: true
     }).then(function (r) {
-      if (!r.ok) return;
+      if (r.status !== 204) return; // login page is 200; only 204 means stored
       var rest = readJson(BEHAVIOR_QUEUE, []).slice(batch.length);
       writeJson(BEHAVIOR_QUEUE, rest);
       if (rest.length) flushBehavior();
