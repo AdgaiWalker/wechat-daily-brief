@@ -160,6 +160,13 @@ html, body {
   border-right: 2px solid var(--brief-bg); border-bottom: 2px solid var(--brief-bg); transform: rotate(40deg) translate(-1px, -1px);
 }
 
+.fav-btn {
+  flex: 0 0 36px; width: 36px; height: 36px; min-width: 36px; min-height: 36px; padding: 0;
+  border: none; background: transparent; cursor: pointer; font-size: 18px; line-height: 1;
+  color: var(--brief-ink-muted); display: inline-flex; align-items: center; justify-content: center;
+}
+.fav-btn[aria-pressed="true"] { color: var(--brief-accent); }
+
 .item-trigger {
   flex: 1 1 auto; min-width: 0; min-height: 36px; padding: 6px 4px; border: none; background: transparent;
   color: inherit; text-align: left; font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 3px;
@@ -326,4 +333,32 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
 @media (max-width: 640px) {
   .ns-grid { grid-template-columns: 1fr; gap: 10px; }
   .ns-cell { padding: 14px; }
+}
+
+/* Information architecture layers (2026-12-14): 判断 / 世界 / 与我有关 /
+   社群 / 信号. Hierarchy by spacing and size only — no cards, no tint.
+   Group head 15px with Lucide icon; section heads stay 13px inside. */
+.brief-group-nav { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px; }
+.group-nav-link {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px;
+  border: var(--ux-ring-hairline) solid var(--ux-border-subtle); border-radius: 999px;
+  color: var(--brief-ink-secondary); font-size: 13px; font-weight: 500; text-decoration: none;
+}
+.group-nav-link:hover { color: var(--brief-accent); border-color: var(--brief-accent); background: var(--brief-accent-soft); }
+.group-icon { width: 16px; height: 16px; flex: 0 0 auto; }
+.brief-group { margin-top: 48px; scroll-margin-top: 16px; }
+.brief-group .section-block { margin-top: 26px; }
+.group-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  padding-bottom: 10px; border-bottom: 2px solid var(--ux-border-strong);
+}
+.group-title {
+  margin: 0; display: inline-flex; align-items: center; gap: 8px;
+  font-size: 16px; font-weight: 700; letter-spacing: 0.04em; color: var(--brief-ink);
+}
+.group-title .group-icon { width: 18px; height: 18px; }
+.section-prose-block .section-head { border-bottom: none; padding-bottom: 4px; }
+.section-prose { margin: 0 0 8px; font-size: 15px; line-height: 1.7; color: var(--brief-ink-secondary); overflow-wrap: anywhere; }
+@media (max-width: 1024px) {
+  .group-nav-link { min-height: 44px; }
 }

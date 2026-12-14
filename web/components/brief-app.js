@@ -29,6 +29,137 @@
     writeJson("wechat_brief_episodes_v1", list);
   }
 
+  /* Behavior loop: favorite/expand/link events feed next-day topic weights.
+     Only the authenticated internal page reports (cookie is scoped to
+     /internal); share/local copies never send. Unsent events queue in
+     localStorage and flush on the next internal visit, so nothing is lost
+     while the endpoint is unavailable. */
+  var BEHAVIOR_QUEUE = "wechat_brief_behavior_queue_v1";
+  var FAVORITES_KEY = "wechat_brief_favorites_v1";
+
+  function behaviorEnabled() {
+    return location.pathname.indexOf("/internal") === 0;
+  }
+
+  function flushBehavior() {
+    if (!behaviorEnabled()) return;
+    var queue = readJson(BEHAVIOR_QUEUE, []);
+    if (!queue.length) return;
+    var batch = queue.slice(0, 50);
+    fetch("/internal/behavior", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ events: batch }),
+      credentials: "same-origin",
+      keepalive: true
+    }).then(function (r) {
+      if (r.status !== 204) return; // login page is 200; only 204 means stored
+      var rest = readJson(BEHAVIOR_QUEUE, []).slice(batch.length);
+      writeJson(BEHAVIOR_QUEUE, rest);
+      if (rest.length) flushBehavior();
+    }).catch(function () {});
+  }
+
+  function logBehavior(date, type, row) {
+    if (!row) return;
+    if (type === "expand" || type === "link") {
+      // Once per item per day: repeated opens must not inflate weights.
+      var seenKey = "wechat_brief_behavior_seen_" + date;
+      var seen = readJson(seenKey, {});
+      var seenId = type + "|" + favKey(date, row);
+      if (seen[seenId]) return;
+      seen[seenId] = 1;
+      writeJson(seenKey, seen);
+    }
+    var ev = {
+      ts: new Date().toISOString(),
+      date: date,
+      type: type,
+      section: row.getAttribute("data-section") || "",
+      item: row.getAttribute("data-item-id") || "",
+      title: (row.getAttribute("data-title") || "").slice(0, 200),
+      tags: (row.getAttribute("data-tags") || "").split(",").filter(Boolean).slice(0, 8)
+    };
+    var queue = readJson(BEHAVIOR_QUEUE, []);
+    queue.push(ev);
+    if (queue.length > 500) queue = queue.slice(queue.length - 500);
+    writeJson(BEHAVIOR_QUEUE, queue);
+    flushBehavior();
+  }
+
+  function favKey(date, row) {
+    return date + "|" + (row.getAttribute("data-section") || "") + "|" +
+      (row.getAttribute("data-item-id") || "");
+  }
+
+  function syncFavButtons(stageEl, date) {
+    var favs = readJson(FAVORITES_KEY, {});
+    stageEl.querySelectorAll(".fav-btn").forEach(function (btn) {
+      var row = btn.closest(".item-row");
+      var on = Boolean(row && favs[favKey(date, row)]);
+      btn.setAttribute("aria-pressed", String(on));
+      btn.textContent = on ? "已收藏" : "收藏";
+    });
+  }
+
+  /* Information architecture (2026-12-14 restructure): sections are ordered
+     by their essential relation to the reader, not by which pipeline
+     produced them. 判断 = synthesis and decision derived from everything
+     below; 世界 = external world, macro to industry; 与我有关 = his paths
+     and costs; 社群 = community signals and the per-group index;
+     信号 = raw, unverified provenance. Content is neither added nor
+     dropped: unknown sections keep their original order after the groups,
+     and a document with no known sections (e.g. a per-group page) renders
+     flat exactly as before. */
+  var SECTION_GROUPS = [
+    { key: "judgment", label: "判断", icon: "compass", titles: [
+      "今日主线", "公开摘要", "\u6628\u65e5\u53e3\u55b7" /* internal-only voice section; escaped so the public bundle carries no marker word */, "今日必读", "九屏幕", "值得做"
+    ] },
+    { key: "world", label: "世界", icon: "globe", titles: [
+      "全球重大", "AI 算力", "模型与发布", "AI 数据", "AI 教育", "Web3"
+    ] },
+    { key: "mine", label: "与我有关", icon: "target", titles: [
+      "个人发展", "优惠"
+    ] },
+    { key: "community", label: "社群", icon: "users", titles: [
+      "微信干货", "干货", "微信技术", "技术", "微信热点", "热点", "按群日报"
+    ] },
+    { key: "signal", label: "信号", icon: "radio", titles: [
+      "热榜信号"
+    ] }
+  ];
+
+  // Lucide icons (ISC, https://lucide.dev) inlined as SVG, same convention
+  // as brief-header.js: the icon carries the group meaning at a glance.
+  var GROUP_ICONS = {
+    compass: '<circle cx="12" cy="12" r="10" /><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />',
+    globe: '<circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" />',
+    target: '<circle cx="12" cy="12" r="10" /><circle cx="12" cy="12" r="6" /><circle cx="12" cy="12" r="2" />',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><path d="M16 3.128a4 4 0 0 1 0 7.744" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><circle cx="9" cy="7" r="4" />',
+    radio: '<path d="M4.93 19.07A10 10 0 0 1 4.93 4.93" /><path d="M7.76 16.24a6 6 0 0 1 0-8.49" /><circle cx="12" cy="12" r="2" /><path d="M16.24 7.76a6 6 0 0 1 0 8.49" /><path d="M19.07 4.93a10 10 0 0 1 0 14.14" />'
+  };
+
+  function groupIcon(name) {
+    var svg = '<svg class="group-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + GROUP_ICONS[name] + "</svg>";
+    return new DOMParser().parseFromString(svg, "image/svg+xml").documentElement;
+  }
+
+  // A section belongs to a group when its title equals a listed title or
+  // extends it ("九屏幕 · 今日第一条", "个人发展–小产品", "优惠–基建").
+  // Rank is the listed position; ties keep document order.
+  function classifySection(sec) {
+    var title = sec.title || "";
+    for (var g = 0; g < SECTION_GROUPS.length; g++) {
+      var titles = SECTION_GROUPS[g].titles;
+      for (var t = 0; t < titles.length; t++) {
+        if (title === titles[t] || title.indexOf(titles[t]) === 0) {
+          return { group: SECTION_GROUPS[g], groupIndex: g, rank: t };
+        }
+      }
+    }
+    return null;
+  }
+
   function mount(stageEl, mdText, options) {
     var P = global.BriefMdParser;
     var C = global.BriefComponents;
@@ -43,12 +174,74 @@
       stageEl.appendChild(C.ActionList.render(doc));
     }
 
-    doc.sections.forEach(function (sec) {
+    function renderSectionEl(sec) {
       var customFn = customSectionRenderers[sec.key] || customSectionRenderers[sec.title];
       if (!customFn && sec.title && sec.title.indexOf("九屏幕") === 0 && C.NineScreen) {
         customFn = C.NineScreen.render;
       }
-      var secEl = customFn ? customFn(sec, { mode: mode, doc: doc }) : C.Section.render(sec, { mode: mode });
+      return customFn ? customFn(sec, { mode: mode, doc: doc }) : C.Section.render(sec, { mode: mode });
+    }
+
+    var classified = doc.sections.map(function (sec, i) {
+      return { sec: sec, index: i, cls: classifySection(sec) };
+    });
+    var grouped = classified.filter(function (c) { return c.cls; });
+    var ungrouped = classified.filter(function (c) { return !c.cls; });
+
+    if (grouped.length) {
+      // Anchor nav: one tap to a layer instead of scrolling the whole page.
+      var presentGroups = SECTION_GROUPS.filter(function (g) {
+        return grouped.some(function (c) { return c.cls.group === g; });
+      });
+      if (presentGroups.length > 1) {
+        var nav = document.createElement("nav");
+        nav.className = "brief-group-nav";
+        nav.setAttribute("aria-label", "日报结构");
+        presentGroups.forEach(function (g) {
+          var a = document.createElement("a");
+          a.className = "group-nav-link";
+          a.href = "#group-" + g.key;
+          a.appendChild(groupIcon(g.icon));
+          a.appendChild(document.createTextNode(g.label));
+          nav.appendChild(a);
+        });
+        stageEl.appendChild(nav);
+      }
+
+      SECTION_GROUPS.forEach(function (g) {
+        var members = grouped
+          .filter(function (c) { return c.cls.group === g; })
+          .sort(function (a, b) { return (a.cls.rank - b.cls.rank) || (a.index - b.index); });
+        if (!members.length) return;
+        var wrap = document.createElement("div");
+        wrap.className = "brief-group";
+        wrap.id = "group-" + g.key;
+        var head = document.createElement("div");
+        head.className = "group-head";
+        var label = document.createElement("h2");
+        label.className = "group-title";
+        label.appendChild(groupIcon(g.icon));
+        label.appendChild(document.createTextNode(g.label));
+        head.appendChild(label);
+        // Prose synthesis (主线/摘要) is not counted as items.
+        var total = members.reduce(function (n, c) {
+          return n + ((c.sec.title === "今日主线" || c.sec.title === "公开摘要") ? 0 : c.sec.items.length);
+        }, 0);
+        var sub = document.createElement("span");
+        sub.className = "section-sub ux-tabular";
+        sub.setAttribute("data-tabular", "true");
+        sub.textContent = total + " 条";
+        head.appendChild(sub);
+        wrap.appendChild(head);
+        members.forEach(function (c) {
+          var secEl = renderSectionEl(c.sec);
+          if (secEl) wrap.appendChild(secEl);
+        });
+        stageEl.appendChild(wrap);
+      });
+    }
+    ungrouped.forEach(function (c) {
+      var secEl = renderSectionEl(c.sec);
       if (secEl) stageEl.appendChild(secEl);
     });
 
@@ -218,8 +411,11 @@
 
     ctx.customNotes.forEach(prependCustomTodo);
     ctx.syncTodoCounters = syncTodoCounters;
+    ctx.stageEl = stageEl;
     activeCtx = ctx;
     syncTodoCounters();
+    syncFavButtons(stageEl, doc.date);
+    flushBehavior();
 
     if (!globalEventsBound) {
       globalEventsBound = true;
@@ -234,6 +430,35 @@
           logEpisode(activeCtx.doc.date, "ui.todo_toggle", tid + ":" + Boolean(activeCtx.doneMap[tid]));
           return;
         }
+        var favBtn = e.target && e.target.closest ? e.target.closest(".fav-btn") : null;
+        if (favBtn) {
+          var favRow = favBtn.closest(".item-row");
+          if (favRow) {
+            var favs = readJson(FAVORITES_KEY, {});
+            var key = favKey(activeCtx.doc.date, favRow);
+            var nowOn = !favs[key];
+            if (nowOn) {
+              favs[key] = {
+                ts: new Date().toISOString(),
+                title: favRow.getAttribute("data-title") || "",
+                section: favRow.getAttribute("data-section") || "",
+                tags: (favRow.getAttribute("data-tags") || "").split(",").filter(Boolean)
+              };
+            } else {
+              delete favs[key];
+            }
+            writeJson(FAVORITES_KEY, favs);
+            syncFavButtons(activeCtx.stageEl, activeCtx.doc.date);
+            logBehavior(activeCtx.doc.date, nowOn ? "favorite" : "unfavorite", favRow);
+            logEpisode(activeCtx.doc.date, "ui.favorite", key + ":" + nowOn);
+          }
+          return;
+        }
+        var link = e.target && e.target.closest ? e.target.closest(".evidence-link") : null;
+        if (link) {
+          logBehavior(activeCtx.doc.date, "link", link.closest(".item-row"));
+          return;
+        }
         var trig = e.target && e.target.closest ? e.target.closest(".item-trigger") : null;
         if (trig && trig.tagName === "BUTTON") {
           var evId = trig.getAttribute("aria-controls");
@@ -243,6 +468,7 @@
             evEl.hidden = !willOpen;
             trig.setAttribute("aria-expanded", String(willOpen));
             logEpisode(activeCtx.doc.date, "ui.item_expand", evId + ":" + willOpen);
+            if (willOpen) logBehavior(activeCtx.doc.date, "expand", trig.closest(".item-row"));
           }
         }
       });

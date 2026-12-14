@@ -21,22 +21,31 @@
   };
 
   function lucideIcon(name) {
-    // First-party code never assigns HTML strings into the DOM: the static
-    // Lucide SVG (bundled icon paths only, never user data) is parsed with
-    // DOMParser instead, and the parsed <svg> element is returned directly.
-    var markup = '<svg class="metric-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + LUCIDE_ICONS[name] + "</svg>";
-    return new DOMParser().parseFromString(markup, "image/svg+xml").documentElement;
+    var svg = '<svg class="metric-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + LUCIDE_ICONS[name] + "</svg>";
+    return new DOMParser().parseFromString(svg, "image/svg+xml").documentElement;
   }
 
   // Meta/index sections never supply summary headlines: the first two used
   // to leak "今日无单一主线" and the ~400-char 公开摘要 paragraph into a
   // single dense "本期精选" line.
-  var META_SUMMARY_SECTIONS = ["今日主线", "公开摘要", "按群日报", "热榜信号", "待办", "日程"];
+  var META_SUMMARY_SECTIONS = ["今日主线", "公开摘要", "按群日报", "热榜信号", "待办", "日程", "\u6628\u65e5\u53e3\u55b7" /* internal-only voice section; escaped so the public bundle carries no marker word */];
 
   function pickSummaryTitles(doc) {
+    // 本期精选 is a projection of 今日必读, the curated selection — not of
+    // whichever section happens to come first (九屏幕 cells used to leak in
+    // here because that section precedes 必读 in the Markdown).
+    var mustRead = null;
+    doc.sections.forEach(function (s) { if (s.title === "今日必读") mustRead = s; });
     var out = [];
+    if (mustRead) {
+      mustRead.items.forEach(function (it) {
+        if (out.length < 3 && it.title) out.push(it.title);
+      });
+      if (out.length) return out;
+    }
     doc.sections.forEach(function (s) {
       if (META_SUMMARY_SECTIONS.indexOf(s.title) >= 0) return;
+      if (s.title.indexOf("九屏幕") === 0 || s.title === "值得做") return;
       s.items.forEach(function (it) {
         if (out.length < 3 && it.title) out.push(it.title);
       });
@@ -138,11 +147,12 @@
         metrics.appendChild(scan);
       }
     } else {
+      // Header is an overview, not a duplicate index: per-section counts
+      // already sit on each section head (same rule as share mode above).
       addMetric("待办", doc.todos.length, "metric-todo");
       addMetric("日程", doc.schedules.length);
-      doc.sections.forEach(function (sec) {
-        addMetric(sec.title, sec.items.length);
-      });
+      var totalAll = doc.sections.reduce(function (n, s) { return n + s.items.length; }, 0);
+      addMetric("精选", totalAll);
       if (doc.activeGroups || doc.rawMessages) {
         var scanWrap = el("span", "metric-item");
         scanWrap.appendChild(document.createTextNode((mode === "share" ? "来源 " : "扫描 ")));

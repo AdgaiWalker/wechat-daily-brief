@@ -18,12 +18,27 @@
     sec.id = "section-" + secKey;
     sec.setAttribute("aria-label", secData.title);
 
+    // Synthesis prose (今日主线/公开摘要) is a paragraph, not a list item:
+    // no item count, no row chrome. Same words, presented as what they are.
+    var isProse = secData.title === "今日主线" || secData.title === "公开摘要";
+    if (isProse) sec.classList.add("section-prose-block");
+
     var head = el("div", "section-head");
     head.appendChild(el("h2", "section-title", secData.title));
-    var sub = el("span", "section-sub ux-tabular", secData.items.length + " 条");
-    sub.setAttribute("data-tabular", "true");
-    head.appendChild(sub);
+    if (!isProse) {
+      var sub = el("span", "section-sub ux-tabular", secData.items.length + " 条");
+      sub.setAttribute("data-tabular", "true");
+      head.appendChild(sub);
+    }
     sec.appendChild(head);
+
+    if (isProse && secData.items.length) {
+      secData.items.forEach(function (item) {
+        var text = mode === "share" ? P.redactSensitive(item.title) : P.stripEmoji(item.title);
+        if (text) sec.appendChild(el("p", "section-prose", text));
+      });
+      return sec;
+    }
 
     if (!secData.items.length) {
       sec.appendChild(el("p", "empty-note", "本期暂无高信号条目。"));
@@ -75,8 +90,24 @@
       var evId = "ev-" + iid;
       var evidenceText = P.stripEmoji(item.evidence || "");
       li.setAttribute("data-search", [titleText, takeawayText, sourcesText, tagsText, evidenceText].join(" ").toLowerCase());
+      li.setAttribute("data-title", titleText);
+      // Section key is cleanId(title): Chinese titles collapse to "sec", so
+      // behavior events must carry the real title, not the key.
+      li.setAttribute("data-section", secData.title || secKey);
+      var behaviorTags = (item.tags || []).map(P.stripEmoji).filter(Boolean);
+      var firstSource = ((item.sources || [])[0] || "").split(/[：:·]/)[0].trim();
+      if (firstSource && !/重要度|已核验|^\d/.test(firstSource)) {
+        behaviorTags.push("来源:" + P.stripEmoji(firstSource));
+      }
+      li.setAttribute("data-tags", behaviorTags.join(","));
 
       var line = el("div", "item-line");
+      var fav = el("button", "fav-btn", "收藏");
+      fav.type = "button";
+      fav.setAttribute("aria-pressed", "false");
+      fav.setAttribute("aria-label", "收藏");
+      fav.title = "收藏";
+      line.appendChild(fav);
       var trig = el("button", "item-trigger");
       trig.type = "button";
       trig.setAttribute("aria-expanded", "false");

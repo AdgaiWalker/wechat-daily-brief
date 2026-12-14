@@ -888,9 +888,8 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
   };
 
   function lucideIcon(name) {
-    var holder = document.createElement("span");
-    holder.innerHTML = '<svg class="metric-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + LUCIDE_ICONS[name] + "</svg>";
-    return holder.firstChild;
+    var svg = '<svg class="metric-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + LUCIDE_ICONS[name] + "</svg>";
+    return new DOMParser().parseFromString(svg, "image/svg+xml").documentElement;
   }
 
   // Meta/index sections never supply summary headlines: the first two used
@@ -1305,7 +1304,7 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
       li.setAttribute("data-tags", behaviorTags.join(","));
 
       var line = el("div", "item-line");
-      var fav = el("button", "fav-btn", "☆");
+      var fav = el("button", "fav-btn", "收藏");
       fav.type = "button";
       fav.setAttribute("aria-pressed", "false");
       fav.setAttribute("aria-label", "收藏");
@@ -1895,7 +1894,7 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
       var row = btn.closest(".item-row");
       var on = Boolean(row && favs[favKey(date, row)]);
       btn.setAttribute("aria-pressed", String(on));
-      btn.textContent = on ? "★" : "☆";
+      btn.textContent = on ? "已收藏" : "收藏";
     });
   }
 
@@ -1937,9 +1936,8 @@ a.item-title-text { display: inline-flex; align-items: center; min-height: 36px;
   };
 
   function groupIcon(name) {
-    var holder = document.createElement("span");
-    holder.innerHTML = '<svg class="group-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + GROUP_ICONS[name] + "</svg>";
-    return holder.firstChild;
+    var svg = '<svg class="group-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + GROUP_ICONS[name] + "</svg>";
+    return new DOMParser().parseFromString(svg, "image/svg+xml").documentElement;
   }
 
   // A section belongs to a group when its title equals a listed title or
