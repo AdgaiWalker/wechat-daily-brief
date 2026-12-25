@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "groups": [
     {
       "name": "小晚不在答疑群🥣",
@@ -12,11 +12,6 @@
       "retained": 120
     },
     {
-      "name": "小晚不在这个群🥣😋",
-      "slug": "g-42fc5ce9",
-      "retained": 1
-    },
-    {
       "name": "聪明蛋仔派对(2群)",
       "slug": "g-b028e53d",
       "retained": 120
@@ -24,27 +19,27 @@
     {
       "name": "聪明蛋AI自媒体大弟子",
       "slug": "g-96d76b99",
-      "retained": 120
+      "retained": 78
     },
     {
       "name": "聪明蛋仔派对(1群)",
       "slug": "g-e9060458",
-      "retained": 55
+      "retained": 17
     },
     {
       "name": "聪明蛋仔派对(3群)",
       "slug": "g-4000f524",
-      "retained": 120
+      "retained": 85
     },
     {
       "name": "AI coding: The future is ours ！",
       "slug": "g-79f333a3",
-      "retained": 104
+      "retained": 40
     },
     {
       "name": "海哥和小伙伴们的专属会员群",
       "slug": "g-8f54fd09",
-      "retained": 4
+      "retained": 44
     }
   ]
 }
